@@ -1,11 +1,438 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Nusantara — Katalog Resep Masakan Indonesia</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D336B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFF2F2' font-family='Georgia,serif' font-size='16' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Katalog resep masakan Nusantara dengan filter bahan & waktu masak, mode baca langkah memasak interaktif, dan daftar belanja otomatis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style/style.css" />
 </head>
 <body>
-    
+  <!-- Navbar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigasi Utama">
+      <a href="beranda.html" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3c4.5 0 8 3 8 7.5 0 3.2-1.8 5.5-4.5 6.8V20H8.5v-2.7C5.8 16 4 13.7 4 10.5 4 6 7.5 3 12 3z"/><path d="M8 20h8"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Dapur Nusantara</span>
+          <span class="brand-subtitle">Masak Gampang · Gizi Seimbang</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="beranda.html" class="nav-link active">Beranda</a></li>
+        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+        <li><a href="member.html" class="nav-link">Member</a></li>
+        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-action-btn" id="navSavedBtn" title="Filter resep tersimpan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-action-label">Tersimpan</span>
+          <span class="badge-count" id="savedCountBadge">0</span>
+        </button>
+        <button type="button" class="nav-action-btn nav-action-btn--primary" id="openShoppingBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+          <span class="nav-action-label">Daftar Belanja</span>
+          <span class="badge-count" id="shoppingCountBadge">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero & Search Banner -->
+  <section class="hero-section">
+    <div class="container hero-inner">
+      <div>
+        <span class="hero-eyebrow">Inspirasi Harian · 12+ Resep Autentik Daerah</span>
+        <h1 class="hero-title">Masak Sajian Nusantara Praktis &amp; Menggugah Selera</h1>
+        <p class="hero-desc">
+          Temukan resep rumahan teruji dari Sabang sampai Merauke. Saring berdasarkan bahan di kulkas, waktu masak tersedia, baca panduan step-by-step, lalu siapkan daftar belanja dalam satu klik.
+        </p>
+
+        <form class="hero-search-form" id="heroSearchForm" role="search">
+          <svg class="hero-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input
+            type="search"
+            id="recipeSearchInput"
+            class="hero-search-input"
+            placeholder="Cari menu atau bahan (mis. Rendang, Soto, Ayam, Tempe)..."
+            aria-label="Cari resep atau bahan masakan"
+          />
+          <button type="button" class="hero-search-clear" id="searchClearBtn" aria-label="Hapus kata kunci" hidden>×</button>
+          <button type="submit" class="btn btn-primary btn-sm">Cari Resep</button>
+        </form>
+
+        <div class="hero-quick-tags">
+          <span class="hero-quick-label">Populer:</span>
+          <button type="button" class="quick-pill" data-quick-query="Rendang">Rendang</button>
+          <button type="button" class="quick-pill" data-quick-query="Soto">Soto Lamongan</button>
+          <button type="button" class="quick-pill" data-quick-query="Nasi Goreng">Nasi Goreng</button>
+          <button type="button" class="quick-pill" data-quick-query="Tempe">Tempe Orek</button>
+          <button type="button" class="quick-pill" data-quick-query="Bali">Khas Bali</button>
+        </div>
+      </div>
+
+      <aside class="hero-showcase" aria-label="Sorotan Resep Pilihan">
+        <div class="hero-showcase-media">
+          <img src="./assets/recipes/rendang.png" alt="Rendang Daging Sapi Minang" />
+          <span class="hero-showcase-tag">Pilihan Teruji Nusantara</span>
+        </div>
+        <div class="hero-showcase-body">
+          <div>
+            <div class="hero-showcase-title">Rendang Daging Sapi Minang</div>
+            <div class="hero-showcase-meta">Sumatera Barat · 120 mnt · ★ 4.9</div>
+          </div>
+          <button type="button" class="hero-showcase-cta" id="heroShowcaseBtn">Buka Resep</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Horizontal Category Strip -->
+  <section class="category-strip-section" aria-label="Kategori Hidangan">
+    <div class="container">
+      <div class="category-strip">
+        <button type="button" class="category-pill active" data-category="Semua">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Semua Menu
+        </button>
+        <button type="button" class="category-pill" data-category="Nasi & Mie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13h16a8 8 0 0 1-16 0z"/><path d="M8 10c0-2 1.5-3 1.5-5M12 10c0-2 1.5-3 1.5-5M16 10c0-2 1.5-3 1.5-5"/></svg>
+          Nasi &amp; Mie
+        </button>
+        <button type="button" class="category-pill" data-category="Sup & Soto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18v1a8 8 0 0 1-16 0v-1z"/><path d="M7 20h10"/></svg>
+          Sup &amp; Soto
+        </button>
+        <button type="button" class="category-pill" data-category="Ayam & Daging">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4c3 0 5 2 5 5 0 4-4 7-8 7l-3 3-3-3 3-3c0-4 2-9 6-9z"/></svg>
+          Ayam &amp; Daging
+        </button>
+        <button type="button" class="category-pill" data-category="Sayur & Lauk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V9"/><path d="M12 9c0-4 4-6 7-5-1 3-3 5-7 5z"/><path d="M12 13c0-4-4-6-7-5 1 3 3 5 7 5z"/></svg>
+          Sayur &amp; Lauk
+        </button>
+        <button type="button" class="category-pill" data-category="Ikan & Seafood">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-5 10-5 8 5 8 5-2 5-8 5-10-5-10-5z"/><path d="M20 12l2-3v6l-2-3z"/></svg>
+          Ikan &amp; Seafood
+        </button>
+        <button type="button" class="category-pill" data-category="Jajanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="14" r="6"/><path d="M12 8V4"/><path d="M9 5h6"/></svg>
+          Jajanan Pasar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog Section -->
+  <main class="catalog-main container" id="katalogResep">
+    <!-- Filter Panel: Bahan & Waktu Masak -->
+    <section class="filter-panel" id="filterPanel" aria-label="Filter Bahan dan Waktu Masak">
+      <div class="filter-panel-header">
+        <h2 class="filter-heading">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+          Filter Bahan &amp; Waktu Masak
+        </h2>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="resetAllFiltersBtn">Reset Filter</button>
+          <button type="button" class="btn btn-secondary btn-sm filter-toggle-btn" id="filterToggleBtn" aria-expanded="true">Tutup/Buka Filter</button>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <div>
+          <div class="filter-group-label">
+            <span>Pilih Bahan yang Tersedia</span>
+            <div class="match-mode-toggle" role="group" aria-label="Mode pencocokan bahan">
+              <button type="button" class="match-mode-btn active" data-match-mode="any">Salah Satu</button>
+              <button type="button" class="match-mode-btn" data-match-mode="all">Semua</button>
+            </div>
+          </div>
+          <div class="chip-group">
+            <button type="button" class="filter-chip" data-ingredient="Ayam">Ayam</button>
+            <button type="button" class="filter-chip" data-ingredient="Daging Sapi">Daging Sapi</button>
+            <button type="button" class="filter-chip" data-ingredient="Ikan">Ikan</button>
+            <button type="button" class="filter-chip" data-ingredient="Tahu & Tempe">Tahu &amp; Tempe</button>
+            <button type="button" class="filter-chip" data-ingredient="Telur">Telur</button>
+            <button type="button" class="filter-chip" data-ingredient="Santan">Santan</button>
+            <button type="button" class="filter-chip" data-ingredient="Cabai">Cabai</button>
+            <button type="button" class="filter-chip" data-ingredient="Sayuran">Sayuran</button>
+            <button type="button" class="filter-chip" data-ingredient="Beras & Mie">Beras &amp; Mie</button>
+          </div>
+        </div>
+
+        <div class="filter-controls-stack">
+          <div>
+            <div class="filter-group-label"><span>Durasi Waktu Masak</span></div>
+            <div class="chip-group">
+              <button type="button" class="filter-chip active" data-cook-time="all">Semua</button>
+              <button type="button" class="filter-chip" data-cook-time="<=20">≤ 20 mnt</button>
+              <button type="button" class="filter-chip" data-cook-time="<=30">≤ 30 mnt</button>
+              <button type="button" class="filter-chip" data-cook-time="31-60">31–60 mnt</button>
+              <button type="button" class="filter-chip" data-cook-time=">60">&gt; 60 mnt</button>
+            </div>
+          </div>
+
+          <div class="select-row">
+            <div class="select-field">
+              <label for="regionFilter">Asal Daerah</label>
+              <select id="regionFilter" class="styled-select">
+                <option value="Semua">Semua Daerah</option>
+                <option value="Sumatera">Sumatera</option>
+                <option value="Jawa">Jawa &amp; Betawi</option>
+                <option value="Bali">Bali</option>
+                <option value="Sulawesi">Sulawesi</option>
+              </select>
+            </div>
+            <div class="select-field">
+              <label for="difficultyFilter">Tingkat Kesulitan</label>
+              <select id="difficultyFilter" class="styled-select">
+                <option value="Semua">Semua Level</option>
+                <option value="Mudah">Mudah</option>
+                <option value="Sedang">Sedang</option>
+                <option value="Ahli">Ahli</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Toolbar -->
+    <div class="results-toolbar">
+      <div class="results-summary">
+        <span class="results-count" id="resultsCountText">Menampilkan 12 Resep Nusantara</span>
+        <div class="active-filters-bar" id="activeFiltersBar"></div>
+      </div>
+
+      <div class="toolbar-right">
+        <button type="button" class="btn btn-outline btn-sm bookmark-filter-btn" id="savedOnlyFilterBtn" aria-pressed="false">
+          Hanya Tersimpan
+        </button>
+        <label for="sortFilter" class="sr-only">Urutkan Resep</label>
+        <select id="sortFilter" class="styled-select" style="width:auto;">
+          <option value="popular">Urutkan: Paling Populer</option>
+          <option value="fastest">Waktu Tercepat</option>
+          <option value="rating">Rating Tertinggi</option>
+          <option value="calories">Kalori Terendah</option>
+          <option value="saved">Prioritas Tersimpan</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Recipe Card Grid -->
+    <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-state-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <h3>Resep Tidak Ditemukan</h3>
+      <p>Coba kurangi kombinasi filter bahan atau pilih rentang waktu masak yang lebih longgar.</p>
+      <button type="button" class="btn btn-primary" id="emptyResetBtn">Tampilkan Semua Resep</button>
+    </div>
+  </main>
+
+  <!-- Recipe Detail Modal -->
+  <div class="modal-backdrop" id="recipeModalBackdrop" hidden>
+    <article class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalRecipeTitle">
+      <button type="button" class="modal-close-btn" id="closeRecipeModalBtn" aria-label="Tutup detail resep">×</button>
+
+      <div class="modal-hero">
+        <div class="modal-photo">
+          <img id="modalRecipeImg" src="" alt="" />
+        </div>
+        <div class="modal-header-info">
+          <div class="card-tags-row" id="modalRecipeTags"></div>
+          <h2 id="modalRecipeTitle">Judul Resep</h2>
+          <p class="modal-summary" id="modalRecipeSummary"></p>
+          <div class="nutrition-grid" id="modalNutritionGrid"></div>
+          <div class="modal-cta-row">
+            <button type="button" class="btn btn-primary" id="modalStartCookBtn">
+              Mulai Mode Memasak (Step-by-Step)
+            </button>
+            <button type="button" class="btn btn-secondary" id="modalBookmarkBtn" aria-pressed="false">
+              Simpan Resep
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body-columns">
+        <section>
+          <div class="modal-section-head">
+            <h3>Bahan-Bahan</h3>
+            <div class="servings-scaler" aria-label="Atur jumlah porsi">
+              <button type="button" class="scaler-btn" id="servingsMinusBtn" aria-label="Kurangi porsi">−</button>
+              <span id="modalServingsValue">4 Porsi</span>
+              <button type="button" class="scaler-btn" id="servingsPlusBtn" aria-label="Tambah porsi">+</button>
+            </div>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+            Centang bahan yang sudah tersedia di dapur Anda, lalu kirim sisanya ke daftar belanja.
+          </p>
+          <ul class="ingredient-list" id="modalIngredientsList"></ul>
+          <button type="button" class="btn btn-primary" id="modalAddShoppingBtn" style="width:100%;">
+            + Tambah Bahan ke Daftar Belanja
+          </button>
+        </section>
+
+        <section>
+          <div class="modal-section-head">
+            <h3>Ringkasan Langkah Memasak</h3>
+          </div>
+          <ol class="step-preview-list" id="modalStepsPreview"></ol>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <!-- Full-Screen Mode Baca Langkah Memasak (Step-by-Step) -->
+  <section class="cooking-mode-overlay" id="cookingModeOverlay" role="dialog" aria-modal="true" aria-labelledby="cookRecipeName" hidden>
+    <div class="cook-topbar">
+      <div class="cook-title-wrap">
+        <div class="cook-recipe-label">Mode Baca Langkah Memasak</div>
+        <h2 class="cook-recipe-name" id="cookRecipeName">Nama Resep</h2>
+      </div>
+      <div class="cook-controls-top">
+        <button type="button" class="cook-icon-btn" id="cookFontDecreaseBtn" aria-label="Perkecil teks langkah">A−</button>
+        <button type="button" class="cook-icon-btn" id="cookFontIncreaseBtn" aria-label="Perbesar teks langkah">A+</button>
+        <button type="button" class="cook-icon-btn" id="cookExitBtn">Keluar ✕</button>
+      </div>
+    </div>
+
+    <div class="cook-progress-track">
+      <div class="cook-progress-fill" id="cookProgressFill"></div>
+    </div>
+
+    <div class="cook-stage">
+      <div class="cook-card" id="cookCard" data-font="normal">
+        <div class="cook-step-header">
+          <span class="cook-step-badge" id="cookStepBadge">Langkah 1 dari 4</span>
+          <span class="card-pill" id="cookStepDurationBadge">Estimasi 10 menit</span>
+        </div>
+        <h3 class="cook-step-heading" id="cookStepHeading">Judul Langkah</h3>
+        <p class="cook-step-text" id="cookStepText">Instruksi langkah memasak.</p>
+
+        <div class="cook-tools-grid" id="cookToolsGrid">
+          <div class="cook-timer-box">
+            <span class="cook-box-label">Timer Langkah Masak</span>
+            <div class="cook-timer-display" id="cookTimerDisplay">05:00</div>
+            <div class="cook-timer-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="cookTimerToggleBtn">Mulai Timer</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cookTimerResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="cook-ingredients-box">
+            <span class="cook-box-label">Bahan pada Langkah Ini</span>
+            <ul class="cook-step-ing-list" id="cookStepIngredients"></ul>
+          </div>
+        </div>
+
+        <div class="cook-tip-box" id="cookTipBox"></div>
+      </div>
+    </div>
+
+    <div class="cook-bottombar">
+      <button type="button" class="cook-nav-btn cook-nav-btn--prev" id="cookPrevBtn">← Sebelumnya</button>
+      <span class="cook-kbd-hint">Pintasan: ← → pindah langkah · Spasi timer · Esc keluar</span>
+      <button type="button" class="cook-nav-btn cook-nav-btn--next" id="cookNextBtn">Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- Slide-Over Daftar Belanja -->
+  <div class="drawer-backdrop" id="shoppingDrawerBackdrop" hidden>
+    <aside class="shopping-drawer" role="dialog" aria-modal="true" aria-labelledby="shoppingDrawerTitle">
+      <div class="drawer-header">
+        <h2 id="shoppingDrawerTitle">Daftar Belanja</h2>
+        <button type="button" class="cook-icon-btn" id="closeShoppingBtn" aria-label="Tutup daftar belanja">Tutup ✕</button>
+      </div>
+
+      <div class="drawer-progress-wrap">
+        <div class="drawer-progress-top">
+          <span id="shoppingProgressText">0 dari 0 bahan dibeli</span>
+        </div>
+        <div class="drawer-progress-track">
+          <div class="drawer-progress-fill" id="shoppingProgressFill"></div>
+        </div>
+        <div class="drawer-view-tabs">
+          <button type="button" class="drawer-tab-btn active" data-shop-view="category">Per Kategori</button>
+          <button type="button" class="drawer-tab-btn" data-shop-view="recipe">Per Resep</button>
+        </div>
+      </div>
+
+      <form class="manual-add-form" id="manualShoppingForm">
+        <input type="text" id="manualItemName" class="manual-input" placeholder="Tambah bahan manual..." maxlength="80" aria-label="Nama bahan" />
+        <input type="number" id="manualItemQty" class="manual-input" value="1" min="0.25" step="0.25" aria-label="Jumlah" />
+        <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
+      </form>
+
+      <div class="drawer-body" id="shoppingDrawerBody"></div>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="copyShoppingBtn">Salin Daftar</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="printShoppingBtn">Cetak Daftar</button>
+        <button type="button" class="btn btn-outline btn-sm" id="clearCheckedBtn">Hapus Tercentang</button>
+        <button type="button" class="btn btn-outline btn-sm" id="clearAllShoppingBtn">Kosongkan Semua</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1.3rem;">Dapur Nusantara</strong>
+          <p class="footer-desc">
+            Katalog resep masakan Nusantara dengan penyaringan bahan &amp; waktu masak, panduan membaca langkah demi langkah, serta asisten daftar belanja keluarga.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="beranda.html">Katalog Resep</a></li>
+            <li><a href="tentang.html">Tentang &amp; Gizi Seimbang</a></li>
+            <li><a href="member.html">Member &amp; Bagikan Resep</a></li>
+            <li><a href="peserta.html">Tim Kelompok 8</a></li>
+            <li><a href="contact.html">Kontak &amp; Request Resep</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Fitur Utama</h4>
+          <ul class="footer-links">
+            <li>Filter Multi-Bahan &amp; Waktu Masak</li>
+            <li>Mode Baca Step-by-Step + Timer</li>
+            <li>Skala Porsi Otomatis</li>
+            <li>Daftar Belanja Tersimpan Lokal</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dapur Nusantara — Projek UAS Kelompok 8</span>
+        <span>Palet CSS `:root`: #FFF2F2 · #A9B5DF · #7886C7 · #2D336B</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./style/index.js"></script>
 </body>
 </html>
