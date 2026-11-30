@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Member &amp; Resep Komunitas — Dapur Nusantara</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D336B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFF2F2' font-family='Georgia,serif' font-size='16' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style/style.css" />
 </head>
 <body>
@@ -55,7 +52,7 @@
   <main class="page-section container">
     <h2 class="section-title">Resep Favorit Tersimpan</h2>
     <p class="section-subtitle">Semua resep yang Anda tandai di katalog tersimpan otomatis di peramban ini.</p>
-    <div class="recipe-grid" id="savedRecipesGrid" style="margin-bottom:48px;"></div>
+    <div class="recipe-grid saved-recipes-grid" id="savedRecipesGrid"></div>
 
     <h2 class="section-title">Bagikan Resep Nusantara Baru</h2>
     <p class="section-subtitle">Resep yang dikirim akan langsung muncul di katalog beranda beserta mode baca langkah dan daftar belanjanya.</p>
@@ -106,7 +103,7 @@
           <textarea id="customSteps" class="form-control" rows="5" placeholder="Uleni ikan giling dengan air es dan garam.&#10;Campur sagu perlahan hingga kalis.&#10;Rebus hingga mengapung lalu goreng keemasan." required></textarea>
         </div>
       </div>
-      <div style="margin-top:20px;">
+      <div class="form-submit-row">
         <button type="submit" class="btn btn-primary btn-lg">Terbitkan ke Katalog Resep</button>
       </div>
     </form>
@@ -120,7 +117,7 @@
       </div>
       <div class="drawer-progress-wrap">
         <div class="drawer-progress-top"><span id="shoppingProgressText">0 dari 0 bahan dibeli</span></div>
-        <div class="drawer-progress-track"><div class="drawer-progress-fill" id="shoppingProgressFill"></div></div>
+        <progress class="drawer-progress-bar" id="shoppingProgressBar" value="0" max="100" aria-label="Progres daftar belanja"></progress>
         <div class="drawer-view-tabs">
           <button type="button" class="drawer-tab-btn active" data-shop-view="category">Per Kategori</button>
           <button type="button" class="drawer-tab-btn" data-shop-view="recipe">Per Resep</button>
@@ -144,7 +141,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom footer-bottom--compact">
         <span>© 2026 Dapur Nusantara — Projek UAS Kelompok 8</span>
         <a href="beranda.html">Kembali ke Katalog Resep →</a>
       </div>

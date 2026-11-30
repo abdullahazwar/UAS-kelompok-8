@@ -1074,7 +1074,7 @@
   function renderShoppingDrawer() {
     const body = document.getElementById("shoppingDrawerBody");
     const progressText = document.getElementById("shoppingProgressText");
-    const progressFill = document.getElementById("shoppingProgressFill");
+    const progressBar = document.getElementById("shoppingProgressBar");
     if (!body) return;
 
     const total = state.shoppingList.length;
@@ -1082,13 +1082,13 @@
     if (progressText) {
       progressText.textContent = `${checked} dari ${total} bahan dibeli`;
     }
-    if (progressFill) {
-      progressFill.style.width = total > 0 ? `${Math.round((checked / total) * 100)}%` : "0%";
+    if (progressBar) {
+      progressBar.value = total > 0 ? Math.round((checked / total) * 100) : 0;
     }
 
     if (total === 0) {
       body.innerHTML = `
-        <div class="empty-state" style="margin: 12px 0; padding: 32px 16px;">
+        <div class="empty-state empty-state--compact">
           <h3>Daftar Belanja Kosong</h3>
           <p>Klik "+ Belanja" pada kartu resep atau tambahkan bahan secara manual di atas.</p>
         </div>
@@ -1832,7 +1832,8 @@
     const currentNum = state.cooking.stepIndex + 1;
 
     document.getElementById("cookRecipeName").textContent = recipe.title;
-    document.getElementById("cookProgressFill").style.width = `${Math.round((currentNum / total) * 100)}%`;
+    const cookBar = document.getElementById("cookProgressBar");
+    if (cookBar) cookBar.value = Math.round((currentNum / total) * 100);
     document.getElementById("cookStepBadge").textContent = `Langkah ${currentNum} dari ${total}`;
     document.getElementById("cookStepDurationBadge").textContent = step.durationMinutes
       ? `Estimasi ${step.durationMinutes} menit`
@@ -1869,7 +1870,8 @@
   }
 
   function renderCookingCompletion(recipe) {
-    document.getElementById("cookProgressFill").style.width = "100%";
+    const cookBar = document.getElementById("cookProgressBar");
+    if (cookBar) cookBar.value = 100;
     document.getElementById("cookStepBadge").textContent = "Masakan Selesai!";
     document.getElementById("cookStepDurationBadge").textContent = `${recipe.steps.length} langkah tuntas`;
     document.getElementById("cookStepHeading").textContent = `Selamat menikmati ${recipe.title}!`;
@@ -2007,10 +2009,10 @@
     const savedRecipes = state.recipes.filter((r) => isBookmarked(r.id));
     if (savedRecipes.length === 0) {
       savedGrid.innerHTML = `
-        <div class="info-card" style="grid-column: 1 / -1;">
+        <div class="info-card info-card--full">
           <h3>Belum Ada Resep Tersimpan</h3>
           <p>Jelajahi katalog beranda dan klik ikon simpan pada resep favorit Anda agar muncul di sini.</p>
-          <a href="beranda.html" class="btn btn-primary btn-sm" style="margin-top: 14px;">Jelajahi Katalog Resep</a>
+          <a href="beranda.html" class="btn btn-primary btn-sm btn-mt-sm">Jelajahi Katalog Resep</a>
         </div>
       `;
       return;

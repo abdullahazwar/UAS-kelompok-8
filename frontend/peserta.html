@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Peserta Kelompok 8 — Dapur Nusantara</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D336B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFF2F2' font-family='Georgia,serif' font-size='16' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style/style.css" />
 </head>
 <body>
@@ -60,25 +57,25 @@
       <article class="team-card">
         <div class="team-avatar">A1</div>
         <h3>Anggota 1 (Ketua Kelompok)</h3>
-        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">NIM · Program Studi</p>
+        <p class="team-meta">NIM · Program Studi</p>
         <span class="team-role">UI Architecture &amp; CSS System</span>
       </article>
       <article class="team-card">
         <div class="team-avatar">A2</div>
         <h3>Anggota 2</h3>
-        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">NIM · Program Studi</p>
+        <p class="team-meta">NIM · Program Studi</p>
         <span class="team-role">Filter Katalog &amp; JavaScript</span>
       </article>
       <article class="team-card">
         <div class="team-avatar">A3</div>
         <h3>Anggota 3</h3>
-        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">NIM · Program Studi</p>
+        <p class="team-meta">NIM · Program Studi</p>
         <span class="team-role">Mode Step-by-Step &amp; Timer</span>
       </article>
       <article class="team-card">
         <div class="team-avatar">A4</div>
         <h3>Anggota 4</h3>
-        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:4px;">NIM · Program Studi</p>
+        <p class="team-meta">NIM · Program Studi</p>
         <span class="team-role">Kurasi Resep &amp; Daftar Belanja</span>
       </article>
     </div>
@@ -92,7 +89,7 @@
       </div>
       <div class="drawer-progress-wrap">
         <div class="drawer-progress-top"><span id="shoppingProgressText">0 dari 0 bahan dibeli</span></div>
-        <div class="drawer-progress-track"><div class="drawer-progress-fill" id="shoppingProgressFill"></div></div>
+        <progress class="drawer-progress-bar" id="shoppingProgressBar" value="0" max="100" aria-label="Progres daftar belanja"></progress>
         <div class="drawer-view-tabs">
           <button type="button" class="drawer-tab-btn active" data-shop-view="category">Per Kategori</button>
           <button type="button" class="drawer-tab-btn" data-shop-view="recipe">Per Resep</button>
@@ -116,7 +113,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom footer-bottom--compact">
         <span>© 2026 Dapur Nusantara — Projek UAS Kelompok 8</span>
         <a href="beranda.html">Kembali ke Katalog Resep →</a>
       </div>

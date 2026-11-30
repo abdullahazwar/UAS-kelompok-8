@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kontak &amp; Request Resep — Dapur Nusantara</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D336B'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23FFF2F2' font-family='Georgia,serif' font-size='16' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style/style.css" />
 </head>
 <body>
@@ -53,10 +50,10 @@
   </section>
 
   <main class="page-section container">
-    <div class="filter-grid" style="align-items:start;">
+    <div class="filter-grid contact-layout">
       <form class="form-card" id="contactForm">
-        <h2 class="section-title" style="font-size:1.4rem;">Kirim Pesan</h2>
-        <p class="section-subtitle" style="margin-bottom:16px;">Kami terbuka menerima saran fitur, perbaikan takaran, maupun usulan resep Nusantara baru.</p>
+        <h2 class="section-title section-title--sm">Kirim Pesan</h2>
+        <p class="section-subtitle section-subtitle--tight">Kami terbuka menerima saran fitur, perbaikan takaran, maupun usulan resep Nusantara baru.</p>
         <div class="form-grid">
           <div class="form-field">
             <label for="contactName">Nama Lengkap</label>
@@ -71,14 +68,14 @@
             <textarea id="contactMessage" class="form-control" rows="5" placeholder="Tuliskan nama masakan daerah atau saran Anda..." required></textarea>
           </div>
         </div>
-        <div style="margin-top:16px;">
+        <div class="form-submit-row--sm">
           <button type="submit" class="btn btn-primary">Kirim Pesan</button>
         </div>
       </form>
 
       <div>
-        <h2 class="section-title" style="font-size:1.4rem;">Pertanyaan Umum (FAQ)</h2>
-        <p class="section-subtitle" style="margin-bottom:16px;">Panduan cepat menggunakan fitur aplikasi.</p>
+        <h2 class="section-title section-title--sm">Pertanyaan Umum (FAQ)</h2>
+        <p class="section-subtitle section-subtitle--tight">Panduan cepat menggunakan fitur aplikasi.</p>
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Bagaimana cara menyaring resep berdasarkan bahan di kulkas?</summary>
@@ -105,7 +102,7 @@
       </div>
       <div class="drawer-progress-wrap">
         <div class="drawer-progress-top"><span id="shoppingProgressText">0 dari 0 bahan dibeli</span></div>
-        <div class="drawer-progress-track"><div class="drawer-progress-fill" id="shoppingProgressFill"></div></div>
+        <progress class="drawer-progress-bar" id="shoppingProgressBar" value="0" max="100" aria-label="Progres daftar belanja"></progress>
         <div class="drawer-view-tabs">
           <button type="button" class="drawer-tab-btn active" data-shop-view="category">Per Kategori</button>
           <button type="button" class="drawer-tab-btn" data-shop-view="recipe">Per Resep</button>
@@ -129,7 +126,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom footer-bottom--compact">
         <span>© 2026 Dapur Nusantara — Projek UAS Kelompok 8</span>
         <a href="beranda.html">Kembali ke Katalog Resep →</a>
       </div>
