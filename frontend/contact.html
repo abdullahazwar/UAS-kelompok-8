@@ -28,7 +28,7 @@
         <li><a href="member.html" class="nav-link">Member</a></li>
          <li><a href="peserta.html" class="nav-link">Peserta</a></li>
          <li><a href="contact.html" class="nav-link active">Kontak</a></li>
-         <li class="nav-menu-actions"><div class="nav-actions"><button type="button" class="nav-action-btn" id="navSavedBtn"><span class="nav-action-label">Tersimpan</span><span class="badge-count" id="savedCountBadge">0</span></button><button type="button" class="nav-action-btn nav-action-btn--primary" id="openShoppingBtn"><span class="nav-action-label">Daftar Belanja</span><span class="badge-count" id="shoppingCountBadge">0</span></button></div></li>
+         <li class="nav-menu-actions"><div class="nav-actions"><button type="button" class="nav-action-btn" id="navSavedBtn"><span class="nav-action-label">Tersimpan</span><span class="badge-count" id="savedCountBadge">0</span></button></div></li>
        </ul>
     </nav>
   </header>
@@ -73,8 +73,8 @@
             <p>Buka halaman Beranda, pilih satu atau beberapa chip bahan di panel Filter (misalnya Ayam dan Santan), lalu pilih mode "Salah Satu" atau "Semua".</p>
           </details>
           <details class="faq-item">
-            <summary>Apakah daftar belanja dan resep tersimpan hilang saat halaman dimuat ulang?</summary>
-            <p>Tidak. Daftar belanja, resep favorit, maupun resep kiriman Anda di halaman Member disimpan aman di localStorage peramban.</p>
+            <summary>Apakah resep favorit dan kreasi resep hilang saat halaman dimuat ulang?</summary>
+            <p>Tidak. Resep favorit maupun resep kiriman Anda di halaman Member disimpan aman di localStorage peramban.</p>
           </details>
           <details class="faq-item">
             <summary>Bagaimana cara memakai Mode Baca Langkah Memasak?</summary>
@@ -85,34 +85,6 @@
     </div>
   </main>
 
-  <div class="drawer-backdrop" id="shoppingDrawerBackdrop" hidden>
-    <aside class="shopping-drawer" role="dialog" aria-modal="true" aria-labelledby="shoppingDrawerTitle">
-      <div class="drawer-header">
-        <h2 id="shoppingDrawerTitle">Daftar Belanja</h2>
-        <button type="button" class="cook-icon-btn" id="closeShoppingBtn">Tutup ✕</button>
-      </div>
-      <div class="drawer-progress-wrap">
-        <div class="drawer-progress-top"><span id="shoppingProgressText">0 dari 0 bahan dibeli</span></div>
-        <progress class="drawer-progress-bar" id="shoppingProgressBar" value="0" max="100" aria-label="Progres daftar belanja"></progress>
-        <div class="drawer-view-tabs">
-          <button type="button" class="drawer-tab-btn active" data-shop-view="category">Per Kategori</button>
-          <button type="button" class="drawer-tab-btn" data-shop-view="recipe">Per Resep</button>
-        </div>
-      </div>
-      <form class="manual-add-form" id="manualShoppingForm">
-        <input type="text" id="manualItemName" class="manual-input" placeholder="Tambah bahan manual..." maxlength="80" />
-        <input type="number" id="manualItemQty" class="manual-input" value="1" min="0.25" step="0.25" />
-        <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
-      </form>
-      <div class="drawer-body" id="shoppingDrawerBody"></div>
-      <div class="drawer-footer">
-        <button type="button" class="btn btn-secondary btn-sm" id="copyShoppingBtn">Salin Daftar</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="printShoppingBtn">Cetak Daftar</button>
-        <button type="button" class="btn btn-outline btn-sm" id="clearCheckedBtn">Hapus Tercentang</button>
-        <button type="button" class="btn btn-outline btn-sm" id="clearAllShoppingBtn">Kosongkan Semua</button>
-      </div>
-    </aside>
-  </div>
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <footer class="site-footer">

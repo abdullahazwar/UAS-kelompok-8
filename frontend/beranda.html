@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dapur Nusantara — Katalog Resep Masakan Indonesia</title>
   <link rel="icon" type="image/svg+xml" href="https://tse3.mm.bing.net/th/id/OIP.9fDZEwb6N-JVTCDfeTXtkQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" />
-  <meta name="description" content="Katalog resep masakan Nusantara dengan filter bahan &amp; waktu masak, mode baca langkah memasak interaktif, dan daftar belanja otomatis." />
+  <meta name="description" content="Katalog resep masakan Nusantara dengan filter bahan &amp; waktu masak, skala porsi otomatis, dan mode baca langkah memasak interaktif." />
   <link rel="stylesheet" href="./style/style.css" />
 </head>
 <body>
@@ -39,11 +39,6 @@
                <span class="nav-action-label">Tersimpan</span>
                <span class="badge-count" id="savedCountBadge">0</span>
              </button>
-             <button type="button" class="nav-action-btn nav-action-btn--primary" id="openShoppingBtn">
-               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
-               <span class="nav-action-label">Daftar Belanja</span>
-               <span class="badge-count" id="shoppingCountBadge">0</span>
-             </button>
            </div>
          </li>
        </ul>
@@ -56,7 +51,7 @@
       <div>
         <h1 class="hero-title">Masak Sajian Nusantara Praktis &amp; Menggugah Selera</h1>
         <p class="hero-desc">
-          Temukan resep rumahan teruji dari Sabang sampai Merauke. Saring berdasarkan bahan di kulkas, waktu masak tersedia, baca panduan step-by-step, lalu siapkan daftar belanja dalam satu klik.
+          Temukan resep rumahan teruji dari Sabang sampai Merauke. Saring berdasarkan bahan di kulkas, waktu masak tersedia, atur porsi otomatis, dan ikuti panduan langkah demi langkah.
         </p>
 
         <form class="hero-search-form" id="heroSearchForm" role="search">
@@ -280,12 +275,9 @@
             </div>
           </div>
           <p class="modal-helper-text">
-            Centang bahan yang sudah tersedia di dapur Anda, lalu kirim sisanya ke daftar belanja.
+            Centang bahan yang sudah Anda siapkan sebelum mulai memasak.
           </p>
           <ul class="ingredient-list" id="modalIngredientsList"></ul>
-          <button type="button" class="btn btn-primary btn-block" id="modalAddShoppingBtn">
-            + Tambah Bahan ke Daftar Belanja
-          </button>
         </section>
 
         <section>
@@ -350,42 +342,6 @@
     </div>
   </section>
 
-  <!-- Slide-Over Daftar Belanja -->
-  <div class="drawer-backdrop" id="shoppingDrawerBackdrop" hidden>
-    <aside class="shopping-drawer" role="dialog" aria-modal="true" aria-labelledby="shoppingDrawerTitle">
-      <div class="drawer-header">
-        <h2 id="shoppingDrawerTitle">Daftar Belanja</h2>
-        <button type="button" class="cook-icon-btn" id="closeShoppingBtn" aria-label="Tutup daftar belanja">Tutup ✕</button>
-      </div>
-
-      <div class="drawer-progress-wrap">
-        <div class="drawer-progress-top">
-          <span id="shoppingProgressText">0 dari 0 bahan dibeli</span>
-        </div>
-        <progress class="drawer-progress-bar" id="shoppingProgressBar" value="0" max="100" aria-label="Progres daftar belanja"></progress>
-        <div class="drawer-view-tabs">
-          <button type="button" class="drawer-tab-btn active" data-shop-view="category">Per Kategori</button>
-          <button type="button" class="drawer-tab-btn" data-shop-view="recipe">Per Resep</button>
-        </div>
-      </div>
-
-      <form class="manual-add-form" id="manualShoppingForm">
-        <input type="text" id="manualItemName" class="manual-input" placeholder="Tambah bahan manual..." maxlength="80" aria-label="Nama bahan" />
-        <input type="number" id="manualItemQty" class="manual-input" value="1" min="0.25" step="0.25" aria-label="Jumlah" />
-        <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
-      </form>
-
-      <div class="drawer-body" id="shoppingDrawerBody"></div>
-
-      <div class="drawer-footer">
-        <button type="button" class="btn btn-secondary btn-sm" id="copyShoppingBtn">Salin Daftar</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="printShoppingBtn">Cetak Daftar</button>
-        <button type="button" class="btn btn-outline btn-sm" id="clearCheckedBtn">Hapus Tercentang</button>
-        <button type="button" class="btn btn-outline btn-sm" id="clearAllShoppingBtn">Kosongkan Semua</button>
-      </div>
-    </aside>
-  </div>
-
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
@@ -396,7 +352,7 @@
         <div>
           <strong class="footer-brand-name">Dapur Nusantara</strong>
           <p class="footer-desc">
-            Katalog resep masakan Nusantara dengan penyaringan bahan &amp; waktu masak, panduan membaca langkah demi langkah, serta asisten daftar belanja keluarga.
+            Katalog resep masakan Nusantara dengan penyaringan bahan &amp; waktu masak serta panduan membaca langkah demi langkah yang nyaman di dapur.
           </p>
         </div>
         <div>
@@ -415,7 +371,7 @@
             <li>Filter Multi-Bahan &amp; Waktu Masak</li>
             <li>Mode Baca Step-by-Step + Timer</li>
             <li>Skala Porsi Otomatis</li>
-            <li>Daftar Belanja Tersimpan Lokal</li>
+            <li>Simpan Resep Favorit Lokal</li>
           </ul>
         </div>
       </div>
