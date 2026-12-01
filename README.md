@@ -4,3 +4,5 @@ projek akhir mata kuliah bertujuan menguji kemampuan mahasiswa dalam merancang a
 ## Kontributor
 
 - abidscrhni — penyempurnaan dokumentasi proyek
+
+Dokumentasi kontributor diperbarui pada 1 Desember 2026.
