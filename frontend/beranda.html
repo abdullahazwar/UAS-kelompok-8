@@ -29,24 +29,25 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="beranda.html" class="nav-link active">Beranda</a></li>
         <li><a href="tentang.html" class="nav-link">Tentang</a></li>
-        <li><a href="member.html" class="nav-link">Member</a></li>
-        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
-        <li><a href="contact.html" class="nav-link">Kontak</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button type="button" class="nav-action-btn" id="navSavedBtn" title="Filter resep tersimpan">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span class="nav-action-label">Tersimpan</span>
-          <span class="badge-count" id="savedCountBadge">0</span>
-        </button>
-        <button type="button" class="nav-action-btn nav-action-btn--primary" id="openShoppingBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
-          <span class="nav-action-label">Daftar Belanja</span>
-          <span class="badge-count" id="shoppingCountBadge">0</span>
-        </button>
-      </div>
-    </nav>
+         <li><a href="member.html" class="nav-link">Member</a></li>
+         <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+         <li><a href="contact.html" class="nav-link">Kontak</a></li>
+         <li class="nav-menu-actions">
+           <div class="nav-actions">
+             <button type="button" class="nav-action-btn" id="navSavedBtn" title="Filter resep tersimpan">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+               <span class="nav-action-label">Tersimpan</span>
+               <span class="badge-count" id="savedCountBadge">0</span>
+             </button>
+             <button type="button" class="nav-action-btn nav-action-btn--primary" id="openShoppingBtn">
+               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L5 3H2"/></svg>
+               <span class="nav-action-label">Daftar Belanja</span>
+               <span class="badge-count" id="shoppingCountBadge">0</span>
+             </button>
+           </div>
+         </li>
+       </ul>
+     </nav>
   </header>
 
   <!-- Hero & Search Banner -->
@@ -137,7 +138,7 @@
   <!-- Main Catalog Section -->
   <main class="catalog-main container" id="katalogResep">
     <!-- Filter Panel: Bahan & Waktu Masak -->
-    <section class="filter-panel" id="filterPanel" aria-label="Filter Bahan dan Waktu Masak">
+    <section class="filter-panel collapsed" id="filterPanel" aria-label="Filter Bahan dan Waktu Masak">
       <div class="filter-panel-header">
         <h2 class="filter-heading">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
@@ -145,7 +146,7 @@
         </h2>
         <div class="filter-header-actions">
           <button type="button" class="btn btn-outline btn-sm" id="resetAllFiltersBtn">Reset Filter</button>
-          <button type="button" class="btn btn-secondary btn-sm filter-toggle-btn" id="filterToggleBtn" aria-expanded="true">Tutup/Buka Filter</button>
+          <button type="button" class="btn btn-secondary btn-sm filter-toggle-btn" id="filterToggleBtn" aria-expanded="false">Pilih Filter</button>
         </div>
       </div>
 

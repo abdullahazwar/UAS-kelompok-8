@@ -1280,6 +1280,7 @@
     filterToggleBtn?.addEventListener("click", () => {
       const collapsed = filterPanel?.classList.toggle("collapsed");
       filterToggleBtn.setAttribute("aria-expanded", String(!collapsed));
+      filterToggleBtn.textContent = collapsed ? "Pilih Filter" : "Sembunyikan Filter";
     });
 
     const resetFilters = () => {
