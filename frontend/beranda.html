@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dapur Nusantara — Katalog Resep Masakan Indonesia</title>
   <link rel="icon" type="image/svg+xml" href="https://tse3.mm.bing.net/th/id/OIP.9fDZEwb6N-JVTCDfeTXtkQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" />
-  <meta name="description" content="Katalog resep masakan Nusantara dengan filter bahan &amp; waktu masak, skala porsi otomatis, dan mode baca langkah memasak interaktif." />
+  <meta name="description" content="Katalog resep masakan Nusantara dengan filter bahan &amp; waktu masak, informasi nilai gizi, dan mode baca langkah memasak interaktif." />
   <link rel="stylesheet" href="./style/style.css" />
 </head>
 <body>
@@ -13,8 +13,8 @@
   <header class="site-header">
     <nav class="navbar container" aria-label="Navigasi Utama">
       <a href="beranda.html" class="brand-logo">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3c4.5 0 8 3 8 7.5 0 3.2-1.8 5.5-4.5 6.8V20H8.5v-2.7C5.8 16 4 13.7 4 10.5 4 6 7.5 3 12 3z"/><path d="M8 20h8"/></svg>
+        <span class="brand-mark">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.9fDZEwb6N-JVTCDfeTXtkQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo Dapur Nusantara" class="brand-logo-img" />
         </span>
         <span class="brand-text">
           <span class="brand-title">Dapur Nusantara</span>
@@ -29,19 +29,9 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="beranda.html" class="nav-link active">Beranda</a></li>
         <li><a href="tentang.html" class="nav-link">Tentang</a></li>
-         <li><a href="member.html" class="nav-link">Member</a></li>
-         <li><a href="peserta.html" class="nav-link">Peserta</a></li>
-         <li><a href="contact.html" class="nav-link">Kontak</a></li>
-         <li class="nav-menu-actions">
-           <div class="nav-actions">
-             <button type="button" class="nav-action-btn" id="navSavedBtn" title="Filter resep tersimpan">
-               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-               <span class="nav-action-label">Tersimpan</span>
-               <span class="badge-count" id="savedCountBadge">0</span>
-             </button>
-           </div>
-         </li>
-       </ul>
+        <li><a href="peserta.html" class="nav-link">Peserta</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+      </ul>
      </nav>
   </header>
 
@@ -51,7 +41,7 @@
       <div>
         <h1 class="hero-title">Masak Sajian Nusantara Praktis &amp; Menggugah Selera</h1>
         <p class="hero-desc">
-          Temukan resep rumahan teruji dari Sabang sampai Merauke. Saring berdasarkan bahan di kulkas, waktu masak tersedia, atur porsi otomatis, dan ikuti panduan langkah demi langkah.
+          Temukan resep rumahan teruji dari Sabang sampai Merauke. Saring berdasarkan bahan di kulkas, waktu masak tersedia, lihat informasi nilai gizi, dan ikuti panduan langkah demi langkah.
         </p>
 
         <form class="hero-search-form" id="heroSearchForm" role="search">
@@ -78,14 +68,15 @@
       </div>
 
       <aside class="hero-showcase" aria-label="Sorotan Resep Pilihan">
-        <div class="hero-showcase-media">
-          <img src="./assets/recipes/rendang.png" alt="Rendang Daging Sapi Minang" />
+        <div class="hero-showcase-media" id="heroShowcaseMedia">
+          <img id="heroSlideCurrent" class="hero-slide-img hero-slide-current" src="./assets/recipes/rendang.png" alt="Rendang Daging Sapi Minang" />
+          <img id="heroSlideNext" class="hero-slide-img hero-slide-next" src="./assets/recipes/nasi-goreng.png" alt="Nasi Goreng Kampung Terasi" aria-hidden="true" />
           <span class="hero-showcase-tag">Pilihan Teruji Nusantara</span>
         </div>
         <div class="hero-showcase-body">
           <div>
-            <div class="hero-showcase-title">Rendang Daging Sapi Minang</div>
-            <div class="hero-showcase-meta">Sumatera Barat · 120 mnt · ★ 4.9</div>
+            <div class="hero-showcase-title" id="heroShowcaseTitle">Rendang Daging Sapi Minang</div>
+            <div class="hero-showcase-meta" id="heroShowcaseMeta">Sumatera Barat · 120 mnt · ★ 4.9</div>
           </div>
           <button type="button" class="hero-showcase-cta" id="heroShowcaseBtn">Buka Resep</button>
         </div>
@@ -211,16 +202,12 @@
       </div>
 
       <div class="toolbar-right">
-        <button type="button" class="btn btn-outline btn-sm bookmark-filter-btn" id="savedOnlyFilterBtn" aria-pressed="false">
-          Hanya Tersimpan
-        </button>
         <label for="sortFilter" class="sr-only">Urutkan Resep</label>
         <select id="sortFilter" class="styled-select styled-select--auto">
           <option value="popular">Urutkan: Paling Populer</option>
           <option value="fastest">Waktu Tercepat</option>
           <option value="rating">Rating Tertinggi</option>
           <option value="calories">Kalori Terendah</option>
-          <option value="saved">Prioritas Tersimpan</option>
         </select>
       </div>
     </div>
@@ -257,9 +244,6 @@
             <button type="button" class="btn btn-primary" id="modalStartCookBtn">
               Mulai Mode Memasak (Step-by-Step)
             </button>
-            <button type="button" class="btn btn-secondary" id="modalBookmarkBtn" aria-pressed="false">
-              Simpan Resep
-            </button>
           </div>
         </div>
       </div>
@@ -268,11 +252,6 @@
         <section>
           <div class="modal-section-head">
             <h3>Bahan-Bahan</h3>
-            <div class="servings-scaler" aria-label="Atur jumlah porsi">
-              <button type="button" class="scaler-btn" id="servingsMinusBtn" aria-label="Kurangi porsi">−</button>
-              <span id="modalServingsValue">4 Porsi</span>
-              <button type="button" class="scaler-btn" id="servingsPlusBtn" aria-label="Tambah porsi">+</button>
-            </div>
           </div>
           <p class="modal-helper-text">
             Centang bahan yang sudah Anda siapkan sebelum mulai memasak.
@@ -360,7 +339,6 @@
           <ul class="footer-links">
             <li><a href="beranda.html">Katalog Resep</a></li>
             <li><a href="tentang.html">Tentang &amp; Gizi Seimbang</a></li>
-            <li><a href="member.html">Member &amp; Bagikan Resep</a></li>
             <li><a href="peserta.html">Tim Kelompok 8</a></li>
             <li><a href="contact.html">Kontak &amp; Request Resep</a></li>
           </ul>
@@ -370,8 +348,8 @@
           <ul class="footer-links">
             <li>Filter Multi-Bahan &amp; Waktu Masak</li>
             <li>Mode Baca Step-by-Step + Timer</li>
-            <li>Skala Porsi Otomatis</li>
-            <li>Simpan Resep Favorit Lokal</li>
+            <li>Informasi Nilai Gizi Lengkap</li>
+            <li>Kurasi 12+ Resep Daerah</li>
           </ul>
         </div>
       </div>
