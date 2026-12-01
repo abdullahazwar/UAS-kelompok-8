@@ -5,16 +5,16 @@
 
 :root {
   /* Core Palette */
-  --clr-cream: #FFF2F2;
-  --clr-periwinkle: #A9B5DF;
-  --clr-indigo: #7886C7;
-  --clr-navy: #2D336B;
-
+  
+--clr-cream: #FFF4E8;
+--clr-periwinkle: #C96F4A;
+--clr-indigo: #8B5E3C;
+--clr-navy: #4A2E24;
   /* RGB Triplets untuk Transparansi & Bayangan */
-  --rgb-cream: 255, 242, 242;
-  --rgb-periwinkle: 169, 181, 223;
-  --rgb-indigo: 120, 134, 199;
-  --rgb-navy: 45, 51, 107;
+--rgb-cream: 255, 244, 232;
+--rgb-periwinkle: 201, 111, 74;
+--rgb-indigo: 139, 94, 60;
+--rgb-navy: 74, 46, 36;
 
   /* Semantic Surfaces & Text */
   --bg-page: var(--clr-cream);
