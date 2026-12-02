@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Dapur Nusantara — Tentang (Pilar Pengalaman Memasak & Swatch)
+   ========================================================================== */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.info-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background-color: var(--clr-periwinkle);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.info-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.swatch-card {
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-card);
+}
+
+.swatch-color {
+  height: 92px;
+}
+
+.swatch-color--cream {
+  background-color: var(--clr-cream);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.swatch-color--periwinkle {
+  background-color: var(--clr-periwinkle);
+}
+
+.swatch-color--indigo {
+  background-color: var(--clr-indigo);
+}
+
+.swatch-color--navy {
+  background-color: var(--clr-navy);
+}
+
+.swatch-info {
+  padding: 12px 14px;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 600px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .info-card {
+    padding: 18px 16px;
+  }
+}

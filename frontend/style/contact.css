@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Dapur Nusantara — Contact (Form Pesan & FAQ Accordion)
+   ========================================================================== */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-surface-soft);
+  color: var(--clr-navy);
+  font-size: 0.92rem;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--clr-periwinkle);
+  background-color: var(--bg-card);
+}
+
+.form-submit-row--sm {
+  margin-top: 16px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-card);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 15px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::before {
+  content: "▸";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--clr-periwinkle);
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.faq-item[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.faq-item p {
+  padding: 0 18px 16px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-layout {
+    gap: 24px;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .form-card {
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .form-submit-row--sm .btn {
+    width: 100%;
+  }
+
+  .faq-item summary {
+    padding: 13px 15px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .faq-item p {
+    padding: 0 15px 14px;
+    font-size: 0.88rem;
+  }
+}

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Dapur Nusantara — Peserta (Project Leader & Daftar Anggota Tim)
+   ========================================================================== */
+
+.team-hierarchy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.team-leader-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.team-section-heading {
+  width: 100%;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.team-members-section {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.team-grid--members {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.team-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.team-card--leader,
+.team-card--member {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  text-align: left;
+  padding: 28px 30px;
+  background-color: var(--clr-navy);
+  color: var(--text-on-dark);
+  border: 2px solid var(--clr-periwinkle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card-hover);
+  transition: transform var(--transition-med), box-shadow var(--transition-med);
+}
+
+.team-card--leader:hover,
+.team-card--member:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-modal);
+}
+
+.team-leader-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.team-leader-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.25;
+  color: var(--clr-cream);
+}
+
+.team-member-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.team-card--member h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--clr-cream);
+}
+
+.team-bio {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-on-dark-muted);
+}
+
+.team-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  background-color: var(--clr-indigo);
+  color: var(--clr-cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 3px solid var(--clr-periwinkle);
+}
+
+.team-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.team-avatar--leader,
+.team-card--member .team-avatar {
+  position: relative;
+  z-index: 1;
+  width: 170px;
+  height: 225px;
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 2rem;
+  background-color: var(--bg-surface-mid);
+  color: var(--clr-navy);
+  border: 3px solid rgba(var(--rgb-cream), 0.85);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.team-role {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+}
+
+.team-role--leader,
+.team-card--member .team-role {
+  margin-top: 4px;
+  background-color: rgba(var(--rgb-indigo), 0.36);
+  border: 1px solid rgba(var(--rgb-cream), 0.35);
+  color: var(--clr-cream);
+}
+
+.team-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background-color: var(--clr-cream);
+  border: 1px solid var(--clr-cream);
+  color: var(--clr-navy);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.team-github-link:hover {
+  background-color: var(--clr-periwinkle);
+  color: #FFFFFF;
+  border-color: var(--clr-periwinkle);
+  transform: translateY(-1px);
+}
+
+.team-meta {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .team-grid,
+  .team-grid--members {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .team-card {
+    padding: 20px 16px;
+  }
+
+  .team-card--leader,
+  .team-card--member {
+    flex-direction: column;
+    text-align: center;
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .team-member-body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .team-leader-body h3,
+  .team-card--member h3 {
+    font-size: 1.32rem;
+  }
+
+  .team-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.3rem;
+  }
+
+  .team-avatar--leader,
+  .team-card--member .team-avatar {
+    width: 150px;
+    height: 200px;
+    font-size: 1.75rem;
+  }
+}
