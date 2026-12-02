@@ -227,50 +227,48 @@
   </main>
 
   <!-- Recipe Detail Modal -->
-  <div class="modal-backdrop" id="recipeModalBackdrop" hidden>
-    <article class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalRecipeTitle">
-      <button type="button" class="modal-close-btn" id="closeRecipeModalBtn" aria-label="Tutup detail resep">×</button>
+  <dialog class="recipe-modal" id="recipeModalDialog" closedby="any" aria-labelledby="modalRecipeTitle">
+    <button type="button" class="modal-close-btn" id="closeRecipeModalBtn" aria-label="Tutup detail resep">×</button>
 
-      <div class="modal-hero">
-        <div class="modal-photo">
-          <img id="modalRecipeImg" src="" alt="" />
-        </div>
-        <div class="modal-header-info">
-          <div class="card-tags-row" id="modalRecipeTags"></div>
-          <h2 id="modalRecipeTitle">Judul Resep</h2>
-          <p class="modal-summary" id="modalRecipeSummary"></p>
-          <div class="nutrition-grid" id="modalNutritionGrid"></div>
-          <div class="modal-cta-row">
-            <button type="button" class="btn btn-primary" id="modalStartCookBtn">
-              Mulai Mode Memasak (Step-by-Step)
-            </button>
-          </div>
+    <div class="modal-hero">
+      <div class="modal-photo">
+        <img id="modalRecipeImg" src="" alt="" />
+      </div>
+      <div class="modal-header-info">
+        <div class="card-tags-row" id="modalRecipeTags"></div>
+        <h2 id="modalRecipeTitle">Judul Resep</h2>
+        <p class="modal-summary" id="modalRecipeSummary"></p>
+        <div class="nutrition-grid" id="modalNutritionGrid"></div>
+        <div class="modal-cta-row">
+          <button type="button" class="btn btn-primary" id="modalStartCookBtn">
+            Mulai Mode Memasak (Step-by-Step)
+          </button>
         </div>
       </div>
+    </div>
 
-      <div class="modal-body-columns">
-        <section>
-          <div class="modal-section-head">
-            <h3>Bahan-Bahan</h3>
-          </div>
-          <p class="modal-helper-text">
-            Centang bahan yang sudah Anda siapkan sebelum mulai memasak.
-          </p>
-          <ul class="ingredient-list" id="modalIngredientsList"></ul>
-        </section>
+    <div class="modal-body-columns">
+      <section>
+        <div class="modal-section-head">
+          <h3>Bahan-Bahan</h3>
+        </div>
+        <p class="modal-helper-text">
+          Centang bahan yang sudah Anda siapkan sebelum mulai memasak.
+        </p>
+        <ul class="ingredient-list" id="modalIngredientsList"></ul>
+      </section>
 
-        <section>
-          <div class="modal-section-head">
-            <h3>Ringkasan Langkah Memasak</h3>
-          </div>
-          <ol class="step-preview-list" id="modalStepsPreview"></ol>
-        </section>
-      </div>
-    </article>
-  </div>
+      <section>
+        <div class="modal-section-head">
+          <h3>Ringkasan Langkah Memasak</h3>
+        </div>
+        <ol class="step-preview-list" id="modalStepsPreview"></ol>
+      </section>
+    </div>
+  </dialog>
 
   <!-- Full-Screen Mode Baca Langkah Memasak (Step-by-Step) -->
-  <section class="cooking-mode-overlay" id="cookingModeOverlay" role="dialog" aria-modal="true" aria-labelledby="cookRecipeName" hidden>
+  <dialog class="cooking-mode-overlay" id="cookingModeOverlay" aria-labelledby="cookRecipeName">
     <div class="cook-topbar">
       <div class="cook-title-wrap">
         <div class="cook-recipe-label">Mode Baca Langkah Memasak</div>
@@ -319,7 +317,7 @@
       <span class="cook-kbd-hint">Pintasan: ← → pindah langkah · Spasi timer · Esc keluar</span>
       <button type="button" class="cook-nav-btn cook-nav-btn--next" id="cookNextBtn">Berikutnya →</button>
     </div>
-  </section>
+  </dialog>
 
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
@@ -359,6 +357,7 @@
     </div>
   </footer>
 
+  <script src="./menu.js"></script>
   <script src="./style/index.js"></script>
 </body>
 </html>

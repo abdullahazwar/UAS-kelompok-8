@@ -7,689 +7,6 @@
   "use strict";
 
   /* ------------------------------------------------------------------------
-     Dataset 12 Resep Autentik Nusantara
-     ------------------------------------------------------------------------ */
-  const DEFAULT_RECIPES = [
-    {
-      id: "rendang-minang",
-      title: "Rendang Daging Sapi Minang",
-      region: "Sumatera",
-      regionLabel: "Sumatera Barat",
-      category: "Ayam & Daging",
-      flavor: "Gurih Rempah",
-      cookTime: 120,
-      prepTime: 25,
-      difficulty: "Ahli",
-      rating: 4.9,
-      popularity: 985,
-      calories: 468,
-      nutrition: { protein: "32g", carbs: "9g", fat: "34g" },
-      image: "./assets/recipes/rendang.png",
-      summary:
-        "Potongan daging sapi empuk yang dimasak perlahan bersama santan kental dan racikan rempah Minang hingga berkaramel harum.",
-      mainIngredients: ["Daging Sapi", "Santan", "Cabai"],
-      ingredients: [
-        { name: "Daging sapi has dalam / sandung lamur", amount: 750, unit: "gram", category: "Protein" },
-        { name: "Santan kental dari kelapa tua", amount: 1000, unit: "ml", category: "Bahan Pokok" },
-        { name: "Cabai merah keriting", amount: 12, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Bawang merah", amount: 10, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Bawang putih", amount: 6, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Lengkuas memarkan", amount: 4, unit: "cm", category: "Sayur & Rempah" },
-        { name: "Serai memarkan", amount: 2, unit: "batang", category: "Sayur & Rempah" },
-        { name: "Daun kunyit & daun jeruk", amount: 4, unit: "lembar", category: "Sayur & Rempah" },
-        { name: "Garam & gula aren sisir", amount: 1.5, unit: "sdt", category: "Bumbu Dapur" },
-      ],
-      steps: [
-        {
-          title: "Haluskan Bumbu Dasar Minang",
-          text: "Haluskan cabai merah keriting, bawang merah, bawang putih, jahe, dan kemiri hingga menjadi pasta bumbu merah yang merata.",
-          durationMinutes: 8,
-          tip: "Tambahkan sedikit minyak goreng saat memblender agar bumbu mudah halus tanpa perlu terlalu banyak air.",
-          ingredientsUsed: ["Cabai merah keriting", "Bawang merah", "Bawang putih"],
-        },
-        {
-          title: "Didihkan Santan & Rempah Daun",
-          text: "Tuang santan kental ke wajan lebar, masukkan serai, lengkuas, daun kunyit, daun jeruk, dan bumbu halus. Masak sambil terus diaduk agar santan tidak pecah.",
-          durationMinutes: 15,
-          tip: "Gunakan api sedang sambil menimba-nimba santan hingga mendidih rata sebelum daging dimasukkan.",
-          ingredientsUsed: ["Santan kental dari kelapa tua", "Serai memarkan", "Lengkuas memarkan", "Daun kunyit & daun jeruk"],
-        },
-        {
-          title: "Ungkep Daging Hingga Kalio",
-          text: "Masukkan potongan daging sapi, aduk rata. Kecilkan api dan masak perlahan hingga santan menyusut, berminyak, dan berubah menjadi kalio cokelat keemasan.",
-          durationMinutes: 55,
-          tip: "Potong daging melawan arah serat sekitar 4x4 cm agar tidak mudah hancur saat proses pengadukan lama.",
-          ingredientsUsed: ["Daging sapi has dalam / sandung lamur", "Garam & gula aren sisir"],
-        },
-        {
-          title: "Sangrai Hingga Rendang Gelap Harum",
-          text: "Kecilkan api ke paling rendah, aduk perlahan dari bagian dasar wajan agar bumbu dan dedak kelapa tidak gosong hingga berwarna cokelat gelap pekat.",
-          durationMinutes: 42,
-          tip: "Matikan api saat bumbu sudah kering berminyak dan menempel sempurna di permukaan daging.",
-          ingredientsUsed: ["Daging sapi has dalam / sandung lamur"],
-        },
-      ],
-    },
-    {
-      id: "soto-ayam-lamongan",
-      title: "Soto Ayam Lamongan Koya Gurih",
-      region: "Jawa",
-      regionLabel: "Jawa Timur",
-      category: "Sup & Soto",
-      flavor: "Gurih Segar",
-      cookTime: 40,
-      prepTime: 15,
-      difficulty: "Mudah",
-      rating: 4.8,
-      popularity: 940,
-      calories: 365,
-      nutrition: { protein: "29g", carbs: "28g", fat: "14g" },
-      image: "./assets/recipes/soto-lamongan.png",
-      summary:
-        "Kuah kaldu kunyit bening kaya rempah disajikan bersama suwiran ayam, soun, telur rebus, dan taburan koya kerupuk udang yang gurih.",
-      mainIngredients: ["Ayam", "Telur", "Sayuran"],
-      ingredients: [
-        { name: "Dada & paha ayam kampung", amount: 500, unit: "gram", category: "Protein" },
-        { name: "Telur ayam rebus belah dua", amount: 4, unit: "butir", category: "Protein" },
-        { name: "Soun kering seduh air panas", amount: 100, unit: "gram", category: "Bahan Pokok" },
-        { name: "Kobis / kol iris tipis", amount: 120, unit: "gram", category: "Sayur & Rempah" },
-        { name: "Kunyit bakar & jahe", amount: 4, unit: "cm", category: "Sayur & Rempah" },
-        { name: "Bawang putih & kemiri sangrai", amount: 6, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Serai, daun salam & daun jeruk", amount: 4, unit: "lembar", category: "Sayur & Rempah" },
-        { name: "Kerupuk udang goreng (untuk koya)", amount: 60, unit: "gram", category: "Bahan Pokok" },
-      ],
-      steps: [
-        {
-          title: "Rebus Kaldu Ayam Gurih",
-          text: "Rebus ayam dalam 1,5 liter air dengan api sedang hingga mendidih. Buang buih kotoran di permukaan agar kuah soto tetap bening dan segar.",
-          durationMinutes: 15,
-          tip: "Membakar kunyit sebelum dihaluskan menghilangkan bau langu sekaligus memperkaya warna kuning keemasan.",
-          ingredientsUsed: ["Dada & paha ayam kampung"],
-        },
-        {
-          title: "Tumis Bumbu Kuning Harum",
-          text: "Haluskan kunyit bakar, bawang putih, kemiri sangrai, dan ketumbar. Tumis bersama serai, daun salam, dan daun jeruk hingga harum matang, lalu tuang ke panci kaldu.",
-          durationMinutes: 10,
-          tip: "Pastikan bumbu ditumis sampai benar-benar tanak dan harum sebelum masuk ke kuah rebusan.",
-          ingredientsUsed: ["Kunyit bakar & jahe", "Bawang putih & kemiri sangrai", "Serai, daun salam & daun jeruk"],
-        },
-        {
-          title: "Haluskan Bubuk Koya & Suwir Ayam",
-          text: "Angkat ayam dari kuah, goreng sebentar bagian luarnya lalu suwir-suwir. Haluskan kerupuk udang bersama bawang putih goreng menjadi bubuk koya.",
-          durationMinutes: 10,
-          tip: "Simpan bubuk koya di toples kedap udara agar tetap renyah saat ditaburkan di atas kuah panas.",
-          ingredientsUsed: ["Kerupuk udang goreng (untuk koya)", "Dada & paha ayam kampung"],
-        },
-        {
-          title: "Tata Mangkuk & Sajikan Hangat",
-          text: "Susun soun, irisan kol, suwiran ayam, dan telur rebus di mangkuk. Siram kuah soto mendidih, taburi bubuk koya dan seledri, sajikan bersama jeruk nipis.",
-          durationMinutes: 5,
-          tip: "Tambahkan perasan jeruk nipis sesaat sebelum disantap agar kesegarannya maksimal.",
-          ingredientsUsed: ["Soun kering seduh air panas", "Kobis / kol iris tipis", "Telur ayam rebus belah dua"],
-        },
-      ],
-    },
-    {
-      id: "nasi-goreng-kampung",
-      title: "Nasi Goreng Kampung Terasi",
-      region: "Jawa",
-      regionLabel: "Nusantara Klasik",
-      category: "Nasi & Mie",
-      flavor: "Pedas Gurih",
-      cookTime: 18,
-      prepTime: 10,
-      difficulty: "Mudah",
-      rating: 4.9,
-      popularity: 970,
-      calories: 430,
-      nutrition: { protein: "18g", carbs: "54g", fat: "15g" },
-      image: "./assets/recipes/nasi-goreng.png",
-      summary:
-        "Nasi goreng rumahan beraroma smokey dengan bumbu ulek bawang-terasi bakar, telur mata sapi, dan kerupuk udang renyah.",
-      mainIngredients: ["Beras & Mie", "Telur", "Cabai"],
-      ingredients: [
-        { name: "Nasi putih pera dingin", amount: 400, unit: "gram", category: "Bahan Pokok" },
-        { name: "Telur ayam", amount: 3, unit: "butir", category: "Protein" },
-        { name: "Cabai merah & rawit", amount: 6, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Bawang merah & bawang putih", amount: 7, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Terasi udang bakar", amount: 1, unit: "sdt", category: "Bumbu Dapur" },
-        { name: "Kecap manis", amount: 2, unit: "sdm", category: "Bumbu Dapur" },
-        { name: "Daun bawang & mentimun", amount: 2, unit: "buah", category: "Sayur & Rempah" },
-      ],
-      steps: [
-        {
-          title: "Ulek Kasar Bumbu Kampung",
-          text: "Ulek bawang merah, bawang putih, cabai merah, cabai rawit, dan terasi bakar hingga bertekstur agak kasar agar terasa autentik.",
-          durationMinutes: 5,
-          tip: "Bakar terasi di atas teflon kering selama 30 detik agar aromanya harum maksimal dan tidak amis.",
-          ingredientsUsed: ["Cabai merah & rawit", "Bawang merah & bawang putih", "Terasi udang bakar"],
-        },
-        {
-          title: "Tumis Bumbu & Orak-Arik Telur",
-          text: "Panaskan minyak di wajan dengan api besar, tumis bumbu ulek sampai harum. Sisihkan ke pinggir wajan, masukkan 1 butir telur dan orak-arik cepat.",
-          durationMinutes: 4,
-          tip: "Gunakan wajan yang benar-benar panas untuk menghasilkan aroma wok hei khas nasi goreng kaki lima.",
-          ingredientsUsed: ["Telur ayam"],
-        },
-        {
-          title: "Aduk Nasi & Karamelisasi Kecap",
-          text: "Masukkan nasi putih dingin, aduk cepat hingga terurai. Tuang kecap manis di pinggiran wajan panas lalu aduk rata bersama irisan daun bawang.",
-          durationMinutes: 6,
-          tip: "Nasi semalam atau nasi dingin bertekstur pera membuat hasil nasi goreng tidak menggumpal.",
-          ingredientsUsed: ["Nasi putih pera dingin", "Kecap manis", "Daun bawang & mentimun"],
-        },
-        {
-          title: "Goreng Telur Mata Sapi & Sajikan",
-          text: "Angkat nasi goreng ke piring saji, lengkapi dengan telur mata sapi setengah matang, irisan mentimun, tomat, dan kerupuk.",
-          durationMinutes: 3,
-          tip: "Taburi bawang merah goreng sesaat sebelum disajikan.",
-          ingredientsUsed: ["Telur ayam", "Daun bawang & mentimun"],
-        },
-      ],
-    },
-    {
-      id: "sate-lilit-bali",
-      title: "Sate Lilit Ikan Khas Bali",
-      region: "Bali",
-      regionLabel: "Bali",
-      category: "Ikan & Seafood",
-      flavor: "Gurih Harum",
-      cookTime: 30,
-      prepTime: 15,
-      difficulty: "Sedang",
-      rating: 4.8,
-      popularity: 865,
-      calories: 310,
-      nutrition: { protein: "27g", carbs: "7g", fat: "19g" },
-      image: "./assets/recipes/sate-lilit.png",
-      summary:
-        "Daging ikan tenggiri giling berpadu kelapa parut dan bumbu base genep Bali, dililit pada batang serai harum lalu dipanggang hingga keemasan.",
-      mainIngredients: ["Ikan", "Santan", "Cabai"],
-      ingredients: [
-        { name: "Fillet ikan tenggiri giling dingin", amount: 450, unit: "gram", category: "Protein" },
-        { name: "Kelapa muda parut kasar", amount: 100, unit: "gram", category: "Bahan Pokok" },
-        { name: "Santan kental", amount: 60, unit: "ml", category: "Bahan Pokok" },
-        { name: "Batang serai segar (untuk tusuk)", amount: 14, unit: "batang", category: "Sayur & Rempah" },
-        { name: "Bumbu base genep (bawang, kunyit, kencur, lengkuas)", amount: 4, unit: "sdm", category: "Bumbu Dapur" },
-        { name: "Daun jeruk iris sangat tipis", amount: 5, unit: "lembar", category: "Sayur & Rempah" },
-        { name: "Gula merah sisir & garam", amount: 1.5, unit: "sdt", category: "Bumbu Dapur" },
-      ],
-      steps: [
-        {
-          title: "Tumis Bumbu Base Genep Bali",
-          text: "Tumis bumbu base genep yang terdiri dari bawang merah, bawang putih, kunyit, kencur, lengkuas, dan cabai merah hingga matang harum, lalu dinginkan.",
-          durationMinutes: 8,
-          tip: "Pastikan bumbu tumis sudah dingin sebelum dicampur ke ikan agar adonan sate tetap kenyal.",
-          ingredientsUsed: ["Bumbu base genep (bawang, kunyit, kencur, lengkuas)"],
-        },
-        {
-          title: "Uleni Adonan Ikan & Kelapa",
-          text: "Campur ikan tenggiri giling dingin dengan tumisan bumbu, kelapa parut, santan kental, irisan daun jeruk, gula merah, dan garam hingga kalis menyatu.",
-          durationMinutes: 7,
-          tip: "Gunakan ikan dalam keadaan dingin dari kulkas supaya tekstur adonan padat dan mudah menempel di batang serai.",
-          ingredientsUsed: ["Fillet ikan tenggiri giling dingin", "Kelapa muda parut kasar", "Santan kental", "Daun jeruk iris sangat tipis"],
-        },
-        {
-          title: "Lilitkan pada Batang Serai",
-          text: "Basahi tangan dengan sedikit minyak, ambil 1,5 sdm adonan lalu lilit dan kepalkan memanjang pada ujung batang serai yang sudah dimemarkan.",
-          durationMinutes: 8,
-          tip: "Rapatkan pangkal dan ujung lilitan agar sate tidak melorot saat dibolak-balik di panggangan.",
-          ingredientsUsed: ["Batang serai segar (untuk tusuk)"],
-        },
-        {
-          title: "Panggang Hingga Harum Kecokelatan",
-          text: "Panggang sate lilit di atas bara atau wajan pemanggang bergaris sambil dibalik perlahan hingga matang merata dan beraroma serai bakar.",
-          durationMinutes: 7,
-          tip: "Sajikan langsung bersama sambal matah segar dan nasi hangat.",
-          ingredientsUsed: ["Gula merah sisir & garam"],
-        },
-      ],
-    },
-    {
-      id: "gado-gado-siram",
-      title: "Gado-Gado Siram Bumbu Kacang",
-      region: "Jawa",
-      regionLabel: "DKI Jakarta",
-      category: "Sayur & Lauk",
-      flavor: "Gurih Manis",
-      cookTime: 25,
-      prepTime: 15,
-      difficulty: "Mudah",
-      rating: 4.7,
-      popularity: 890,
-      calories: 385,
-      nutrition: { protein: "16g", carbs: "36g", fat: "21g" },
-      image: "./assets/recipes/gado-gado.png",
-      summary:
-        "Salad sayuran rebus renyah dengan tahu, tempe goreng, dan telur rebus disiram saus kacang medok lembut bergula aren.",
-      mainIngredients: ["Sayuran", "Tahu & Tempe", "Telur"],
-      ingredients: [
-        { name: "Kacang tanah kupas goreng", amount: 200, unit: "gram", category: "Bahan Pokok" },
-        { name: "Tahu putih & tempe goreng potong dadu", amount: 250, unit: "gram", category: "Protein" },
-        { name: "Telur ayam rebus", amount: 4, unit: "butir", category: "Protein" },
-        { name: "Kangkung, kacang panjang & taoge", amount: 300, unit: "gram", category: "Sayur & Rempah" },
-        { name: "Kentang rebus & lontong", amount: 250, unit: "gram", category: "Bahan Pokok" },
-        { name: "Santan encer", amount: 250, unit: "ml", category: "Bahan Pokok" },
-        { name: "Gula aren, cabai merah & asam jawa", amount: 3, unit: "sdm", category: "Bumbu Dapur" },
-      ],
-      steps: [
-        {
-          title: "Blanch Sayuran Tetap Renyah",
-          text: "Rebus kacang panjang, kangkung, dan taoge secara terpisah dalam air mendidih berdurasi singkat, lalu segera tiriskan ke air es agar warnanya cerah.",
-          durationMinutes: 8,
-          tip: "Jangan merebus sayuran terlalu lama agar tekstur gado-gado tetap renyah dan nutrisinya terjaga.",
-          ingredientsUsed: ["Kangkung, kacang panjang & taoge"],
-        },
-        {
-          title: "Haluskan & Masak Saus Kacang",
-          text: "Haluskan kacang tanah goreng bersama cabai merah, bawang putih, dan terasi. Masak di wajan dengan santan encer, gula aren, dan air asam jawa hingga mengental mengilap.",
-          durationMinutes: 10,
-          tip: "Masak saus dengan api kecil sambil diaduk agar minyak kacang keluar alami dan saus tidak gosong.",
-          ingredientsUsed: ["Kacang tanah kupas goreng", "Santan encer", "Gula aren, cabai merah & asam jawa"],
-        },
-        {
-          title: "Goreng Tahu & Tempe Renyah",
-          text: "Goreng tahu dan tempe berbumbu garam-ketumbar hingga kuning keemasan, tiriskan lalu potong dadu ukuran sekali suap.",
-          durationMinutes: 5,
-          tip: "Potong tahu dan tempe saat hangat agar bagian luar tetap garing.",
-          ingredientsUsed: ["Tahu putih & tempe goreng potong dadu"],
-        },
-        {
-          title: "Tata Piring & Siram Bumbu",
-          text: "Tata lontong, kentang rebus, sayuran, tahu, tempe, dan belahan telur rebus di piring. Siram saus kacang hangat dan lengkapi dengan emping serta bawang goreng.",
-          durationMinutes: 2,
-          tip: "Sajikan saus terpisah jika ingin dinikmati bertahap agar sayuran tidak cepat berair.",
-          ingredientsUsed: ["Telur ayam rebus", "Kentang rebus & lontong"],
-        },
-      ],
-    },
-    {
-      id: "rawon-surabaya",
-      title: "Rawon Daging Kluwek Surabaya",
-      region: "Jawa",
-      regionLabel: "Jawa Timur",
-      category: "Sup & Soto",
-      flavor: "Gurih Rempah",
-      cookTime: 60,
-      prepTime: 20,
-      difficulty: "Sedang",
-      rating: 4.9,
-      popularity: 920,
-      calories: 410,
-      nutrition: { protein: "30g", carbs: "14g", fat: "26g" },
-      image: "./assets/recipes/rawon.png",
-      summary:
-        "Sup daging sapi khas Jawa Timur berkuah hitam pekat dari buah kluwek pilihan, disajikan bersama taoge pendek segar dan telur asin.",
-      mainIngredients: ["Daging Sapi", "Telur", "Sayuran"],
-      ingredients: [
-        { name: "Daging sandung lamur / brisket sapi", amount: 600, unit: "gram", category: "Protein" },
-        { name: "Isi buah kluwek tua (rendam air hangat)", amount: 5, unit: "buah", category: "Bumbu Dapur" },
-        { name: "Bawang merah & bawang putih", amount: 12, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Kunyit, kencur & ketumbar sangrai", amount: 3, unit: "sdt", category: "Bumbu Dapur" },
-        { name: "Daun jeruk, serai & lengkuas", amount: 5, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Taoge pendek segar & daun bawang", amount: 100, unit: "gram", category: "Sayur & Rempah" },
-        { name: "Telur asin rebus belah dua", amount: 3, unit: "butir", category: "Protein" },
-      ],
-      steps: [
-        {
-          title: "Pilih & Rendam Isi Kluwek",
-          text: "Pecahkan cangkang kluwek, cicipi sedikit isinya untuk memastikan tidak pahit, lalu rendam daging kluwek dalam air panas selama 10 menit hingga lunak.",
-          durationMinutes: 10,
-          tip: "Pilih kluwek yang berat dan tidak berbunyi saat dikocok agar kuah rawon gurih dan tidak getir.",
-          ingredientsUsed: ["Isi buah kluwek tua (rendam air hangat)"],
-        },
-        {
-          title: "Rebus Daging Hingga Empuk",
-          text: "Rebus daging sapi dalam 1,8 liter air sampai setengah empuk, angkat dan potong dadu, lalu saring kaldu dagingnya.",
-          durationMinutes: 25,
-          tip: "Simpan air rebusan daging pertama setelah buih dibuang karena penuh sari kaldu alami.",
-          ingredientsUsed: ["Daging sandung lamur / brisket sapi"],
-        },
-        {
-          title: "Tumis Pasta Kluwek & Rempah",
-          text: "Haluskan kluwek bersama bawang merah, bawang putih, kunyit, dan ketumbar. Tumis dengan daun jeruk, serai, serta lengkuas sampai harum berminyak.",
-          durationMinutes: 10,
-          tip: "Tumis bumbu kluwek sampai aromanya keluar wangi kacang dan tidak bau mentah.",
-          ingredientsUsed: ["Bawang merah & bawang putih", "Kunyit, kencur & ketumbar sangrai", "Daun jeruk, serai & lengkuas"],
-        },
-        {
-          title: "Masak Kuah Rawon & Sajikan",
-          text: "Masukkan tumisan kluwek dan potongan daging ke dalam panci kaldu. Didihkan perlahan 15 menit hingga bumbu meresap, sajikan dengan taoge pendek dan telur asin.",
-          durationMinutes: 15,
-          tip: "Rawon terasa semakin sedap keesokan harinya setelah bumbu kluwek beristirahat dalam kuah.",
-          ingredientsUsed: ["Taoge pendek segar & daun bawang", "Telur asin rebus belah dua"],
-        },
-      ],
-    },
-    {
-      id: "ayam-betutu-bali",
-      title: "Ayam Betutu Kuah Rempah Bali",
-      region: "Bali",
-      regionLabel: "Bali",
-      category: "Ayam & Daging",
-      flavor: "Pedas Rempah",
-      cookTime: 55,
-      prepTime: 20,
-      difficulty: "Sedang",
-      rating: 4.8,
-      popularity: 840,
-      calories: 445,
-      nutrition: { protein: "34g", carbs: "11g", fat: "29g" },
-      image: "./assets/recipes/ayam-betutu.png",
-      summary:
-        "Ayam kampung ungkep dengan bumbu rajang khas Bali melimpah yang meresap sampai ke tulang, lengkap dengan kacang tanah goreng.",
-      mainIngredients: ["Ayam", "Cabai", "Sayuran"],
-      ingredients: [
-        { name: "Ayam kampung potong 4 bagian", amount: 800, unit: "gram", category: "Protein" },
-        { name: "Bawang merah & bawang putih rajang", amount: 14, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Cabai rawit & cabai merah rajang", amount: 12, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Kunyit, kencur, jahe & lengkuas", amount: 6, unit: "cm", category: "Sayur & Rempah" },
-        { name: "Serai memarkan & daun salam", amount: 4, unit: "batang", category: "Sayur & Rempah" },
-        { name: "Terasi udang & garam", amount: 1.5, unit: "sdt", category: "Bumbu Dapur" },
-        { name: "Kangkung rebus & kacang goreng", amount: 150, unit: "gram", category: "Sayur & Rempah" },
-      ],
-      steps: [
-        {
-          title: "Rajang Halus Bumbu Betutu",
-          text: "Cincang halus bawang merah, bawang putih, cabai, kunyit, kencur, jahe, dan lengkuas. Remas bersama terasi bakar dan minyak kelapa hingga beraroma kuat.",
-          durationMinutes: 12,
-          tip: "Bumbu rajang kasar memberi tekstur autentik dan aroma segar berbeda dari bumbu blender.",
-          ingredientsUsed: ["Bawang merah & bawang putih rajang", "Cabai rawit & cabai merah rajang", "Kunyit, kencur, jahe & lengkuas"],
-        },
-        {
-          title: "Balur & Diamkan Ayam",
-          text: "Lumuri potongan ayam kampung dengan seluruh bumbu rajang dan perasan jeruk limau, pijat ringan agar meresap, diamkan 15 menit.",
-          durationMinutes: 10,
-          tip: "Menggunakan ayam kampung ukuran sedang membuat daging gurih tanpa mudah hancur saat diungkep.",
-          ingredientsUsed: ["Ayam kampung potong 4 bagian", "Terasi udang & garam"],
-        },
-        {
-          title: "Ungkep Perlahan dengan Kuah Rempah",
-          text: "Susun ayam di panci bertutup bersama serai, daun salam, dan 400 ml air. Masak api kecil selama 30 menit hingga ayam empuk dan kuah menyusut kental.",
-          durationMinutes: 28,
-          tip: "Tutup panci rapat agar uap rempah berputar dan melembutkan serat ayam.",
-          ingredientsUsed: ["Serai memarkan & daun salam"],
-        },
-        {
-          title: "Sajikan dengan Plecing Kangkung",
-          text: "Tata ayam betutu berkuah rempah di atas daun pisang, taburi kacang tanah goreng, dan dampingi dengan plecing kangkung segar.",
-          durationMinutes: 5,
-          tip: "Siram sisa kuah rempah di atas nasi putih hangat untuk sensasi pedas gurih maksimal.",
-          ingredientsUsed: ["Kangkung rebus & kacang goreng"],
-        },
-      ],
-    },
-    {
-      id: "coto-makassar",
-      title: "Coto Makassar Kuah Kacang",
-      region: "Sulawesi",
-      regionLabel: "Sulawesi Selatan",
-      category: "Sup & Soto",
-      flavor: "Gurih Kaya",
-      cookTime: 50,
-      prepTime: 20,
-      difficulty: "Sedang",
-      rating: 4.8,
-      popularity: 810,
-      calories: 435,
-      nutrition: { protein: "31g", carbs: "18g", fat: "27g" },
-      image: "./assets/recipes/coto-makassar.png",
-      summary:
-        "Kuah kaldu sapi kental berpadu kacang tanah sangrai halus, serai, dan jintan aromatik yang nikmat disantap dengan buras atau ketupat.",
-      mainIngredients: ["Daging Sapi"],
-      ingredients: [
-        { name: "Daging sapi has luar", amount: 500, unit: "gram", category: "Protein" },
-        { name: "Kacang tanah sangrai kupas", amount: 150, unit: "gram", category: "Bahan Pokok" },
-        { name: "Air tajin / air cucian beras bersih", amount: 1200, unit: "ml", category: "Bahan Pokok" },
-        { name: "Serai memarkan (bagian putih)", amount: 4, unit: "batang", category: "Sayur & Rempah" },
-        { name: "Lengkuas, bawang putih & kemiri", amount: 8, unit: "buah", category: "Bumbu Dapur" },
-        { name: "Ketumbar & jintan sangrai", amount: 2, unit: "sdt", category: "Bumbu Dapur" },
-        { name: "Ketupat / buras potong dadu", amount: 3, unit: "buah", category: "Bahan Pokok" },
-      ],
-      steps: [
-        {
-          title: "Rebus Daging dengan Air Cucian Beras",
-          text: "Rebus daging sapi dalam air cucian beras ketiga bersama serai dan daun salam hingga empuk dan kuah tampak keruh gurih alami.",
-          durationMinutes: 25,
-          tip: "Air tajin membantu mengempukkan daging sekaligus memberi rasa kuah tradisional yang khas.",
-          ingredientsUsed: ["Daging sapi has luar", "Air tajin / air cucian beras bersih", "Serai memarkan (bagian putih)"],
-        },
-        {
-          title: "Haluskan Kacang & Bumbu Rempah",
-          text: "Blender halus kacang tanah sangrai dengan sedikit air kaldu. Haluskan terpisah bawang putih, kemiri, lengkuas, ketumbar, dan jintan lalu tumis harum.",
-          durationMinutes: 10,
-          tip: "Sangrai kacang dengan api kecil agar matang merata tanpa gosong dan tidak pahit.",
-          ingredientsUsed: ["Kacang tanah sangrai kupas", "Lengkuas, bawang putih & kemiri", "Ketumbar & jintan sangrai"],
-        },
-        {
-          title: "Satukan Kuah Kacang & Potongan Daging",
-          text: "Potong dadu daging sapi rebus. Masukkan tumisan bumbu dan pasta kacang ke dalam panci kaldu, aduk hingga mengental lembut.",
-          durationMinutes: 10,
-          tip: "Aduk perlahan dasar panci setelah kacang masuk agar endapan kacang tidak lengket.",
-          ingredientsUsed: ["Daging sapi has luar"],
-        },
-        {
-          title: "Sajikan Bersama Ketupat & Jeruk Nipis",
-          text: "Tuang coto ke mangkuk saji, taburi daun bawang, seledri, dan bawang goreng. Sajikan panas dengan ketupat serta sambal tauco.",
-          durationMinutes: 5,
-          tip: "Tambahkan perasan jeruk nipis untuk menyeimbangkan kekayaan kuah kacang.",
-          ingredientsUsed: ["Ketupat / buras potong dadu"],
-        },
-      ],
-    },
-    {
-      id: "sayur-asem-jakarta",
-      title: "Sayur Asem Jakarta Segar",
-      region: "Jawa",
-      regionLabel: "Betawi / Jakarta",
-      category: "Sayur & Lauk",
-      flavor: "Asam Segar",
-      cookTime: 20,
-      prepTime: 10,
-      difficulty: "Mudah",
-      rating: 4.7,
-      popularity: 880,
-      calories: 145,
-      nutrition: { protein: "6g", carbs: "24g", fat: "3g" },
-      image: "./assets/recipes/sayur-asem.png",
-      summary:
-        "Sayur berkuah bening asam manis segar berisi jagung manis, labu siam, kacang panjang, dan melinjo yang ringan untuk menu harian keluarga.",
-      mainIngredients: ["Sayuran", "Cabai"],
-      ingredients: [
-        { name: "Jagung manis potong 4 bagian", amount: 2, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Labu siam potong dadu", amount: 1, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Kacang panjang & daun melinjo", amount: 150, unit: "gram", category: "Sayur & Rempah" },
-        { name: "Asam jawa muda / asam jawa", amount: 3, unit: "sdm", category: "Bumbu Dapur" },
-        { name: "Cabai merah & bawang merah", amount: 8, unit: "buah", category: "Bumbu Dapur" },
-        { name: "Terasi bakar & kemiri", amount: 2, unit: "sdt", category: "Bumbu Dapur" },
-        { name: "Lengkuas & daun salam", amount: 3, unit: "lembar", category: "Sayur & Rempah" },
-      ],
-      steps: [
-        {
-          title: "Didihkan Air dengan Sayuran Keras",
-          text: "Didihkan 1,5 liter air bersama jagung manis, buah melinjo, lengkuas, daun salam, dan asam jawa selama 7 menit.",
-          durationMinutes: 8,
-          tip: "Masukkan jagung dan melinjo terlebih dahulu karena membutuhkan waktu lebih lama untuk empuk.",
-          ingredientsUsed: ["Jagung manis potong 4 bagian", "Asam jawa muda / asam jawa", "Lengkuas & daun salam"],
-        },
-        {
-          title: "Masukkan Bumbu Ulek Segar",
-          text: "Ulek cabai merah, bawang merah, kemiri, dan terasi bakar, lalu masukkan langsung ke dalam kuah mendidih bersama gula aren dan garam.",
-          durationMinutes: 4,
-          tip: "Tambahkan sedikit gula merah untuk menyeimbangkan rasa asam agar kuah lebih segar.",
-          ingredientsUsed: ["Cabai merah & bawang merah", "Terasi bakar & kemiri"],
-        },
-        {
-          title: "Rebus Labu Siam & Sayur Hijau",
-          text: "Masukkan labu siam hingga setengah empuk, lalu tambahkan kacang panjang dan daun melinjo selama 3 menit terakhir sebelum api dimatikan.",
-          durationMinutes: 8,
-          tip: "Matikan api saat kacang panjang masih berwarna hijau cerah dan sedikit renyah.",
-          ingredientsUsed: ["Labu siam potong dadu", "Kacang panjang & daun melinjo"],
-        },
-      ],
-    },
-    {
-      id: "tempe-orek-kecap",
-      title: "Tempe Orek Kecap Pedas Manis",
-      region: "Jawa",
-      regionLabel: "Jawa Tengah",
-      category: "Sayur & Lauk",
-      flavor: "Manis Pedas",
-      cookTime: 20,
-      prepTime: 10,
-      difficulty: "Mudah",
-      rating: 4.8,
-      popularity: 905,
-      calories: 260,
-      nutrition: { protein: "15g", carbs: "21g", fat: "13g" },
-      image: "./assets/recipes/tempe-orek.png",
-      summary:
-        "Stik tempe goreng renyah berbalut karamel kecap manis, irisan cabai merah, daun salam, dan kacang tanah sangrai yang tahan disimpan.",
-      mainIngredients: ["Tahu & Tempe", "Cabai"],
-      ingredients: [
-        { name: "Tempe papan iris korek api", amount: 400, unit: "gram", category: "Protein" },
-        { name: "Cabai merah & cabai hijau iris serong", amount: 5, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Bawang merah & bawang putih iris", amount: 8, unit: "siung", category: "Bumbu Dapur" },
-        { name: "Kecap manis", amount: 4, unit: "sdm", category: "Bumbu Dapur" },
-        { name: "Gula merah sisir & air asam jawa", amount: 2, unit: "sdm", category: "Bumbu Dapur" },
-        { name: "Daun salam & lengkuas", amount: 3, unit: "lembar", category: "Sayur & Rempah" },
-        { name: "Kacang tanah goreng (opsional)", amount: 60, unit: "gram", category: "Bahan Pokok" },
-      ],
-      steps: [
-        {
-          title: "Goreng Tempe Hingga Kering Keemasan",
-          text: "Goreng irisan tempe dalam minyak panas sedang sampai berubah kuning kecokelatan dan bertekstur garing, angkat dan tiriskan.",
-          durationMinutes: 8,
-          tip: "Iris tempe seragam tipis agar matang garing merata dan tidak mudah melempem.",
-          ingredientsUsed: ["Tempe papan iris korek api"],
-        },
-        {
-          title: "Tumis Bumbu Iris & Karamel Kecap",
-          text: "Tumis bawang merah, bawang putih, cabai iris, daun salam, dan lengkuas hingga wangi. Masukkan gula merah, air asam jawa, dan kecap manis sampai berbuih kental.",
-          durationMinutes: 6,
-          tip: "Tunggu larutan gula dan kecap berbuih kental berambut sebelum tempe masuk.",
-          ingredientsUsed: ["Cabai merah & cabai hijau iris serong", "Bawang merah & bawang putih iris", "Kecap manis", "Gula merah sisir & air asam jawa", "Daun salam & lengkuas"],
-        },
-        {
-          title: "Aduk Cepat & Dinginkan",
-          text: "Matikan atau kecilkan api, masukkan tempe goreng dan kacang goreng. Aduk cepat hingga karamel melapisi setiap potong tempe secara merata.",
-          durationMinutes: 6,
-          tip: "Biarkan tempe orek dingin sempurna sebelum dimasukkan ke wadah kedap udara agar tetap renyah.",
-          ingredientsUsed: ["Tempe papan iris korek api", "Kacang tanah goreng (opsional)"],
-        },
-      ],
-    },
-    {
-      id: "mie-goreng-aceh",
-      title: "Mie Goreng Aceh Daging Rempah",
-      region: "Sumatera",
-      regionLabel: "Aceh",
-      category: "Nasi & Mie",
-      flavor: "Pedas Rempah",
-      cookTime: 28,
-      prepTime: 12,
-      difficulty: "Sedang",
-      rating: 4.9,
-      popularity: 875,
-      calories: 495,
-      nutrition: { protein: "24g", carbs: "58g", fat: "18g" },
-      image: "./assets/recipes/mie-aceh.png",
-      summary:
-        "Mie kuning tebal dimasak nyemek bersama irisan daging sapi, tomat, kol, serta bumbu kari rempah Aceh yang pedas menggugah selera.",
-      mainIngredients: ["Beras & Mie", "Daging Sapi", "Cabai", "Sayuran"],
-      ingredients: [
-        { name: "Mie kuning basah tebal", amount: 350, unit: "gram", category: "Bahan Pokok" },
-        { name: "Daging sapi has dalam iris tipis", amount: 180, unit: "gram", category: "Protein" },
-        { name: "Kol iris & taoge segar", amount: 150, unit: "gram", category: "Sayur & Rempah" },
-        { name: "Tomat merah potong baji", amount: 2, unit: "buah", category: "Sayur & Rempah" },
-        { name: "Bumbu kari Aceh (kapulaga, jintan, adas, kunyit)", amount: 2, unit: "sdt", category: "Bumbu Dapur" },
-        { name: "Cabai merah kering & bawang putih", amount: 8, unit: "buah", category: "Bumbu Dapur" },
-        { name: "Kecap manis & kecap asin", amount: 3, unit: "sdm", category: "Bumbu Dapur" },
-      ],
-      steps: [
-        {
-          title: "Tumis Bumbu Kari & Daging Sapi",
-          text: "Haluskan cabai merah, bawang merah, bawang putih, dan bubuk kari Aceh. Tumis hingga harum berminyak, lalu masukkan irisan daging sapi hingga berubah warna.",
-          durationMinutes: 10,
-          tip: "Tambahkan 100 ml air kaldu supaya bumbu rempah tidak cepat kering dan daging cepat empuk.",
-          ingredientsUsed: ["Daging sapi has dalam iris tipis", "Bumbu kari Aceh (kapulaga, jintan, adas, kunyit)", "Cabai merah kering & bawang putih"],
-        },
-        {
-          title: "Masukkan Sayuran & Kecap",
-          text: "Tambahkan potongan tomat, kol, kecap manis, dan kecap asin. Aduk hingga tomat agak melumat membentuk saus nyemek yang kaya rasa.",
-          durationMinutes: 8,
-          tip: "Tomat segar memberi asam alami yang menyeimbangkan pekatnya rempah kari.",
-          ingredientsUsed: ["Tomat merah potong baji", "Kol iris & taoge segar", "Kecap manis & kecap asin"],
-        },
-        {
-          title: "Aduk Mie Kuning & Taoge",
-          text: "Masukkan mie kuning basah dan taoge di menit terakhir. Aduk cepat dengan api besar hingga kuah rempah menyelimuti mie.",
-          durationMinutes: 10,
-          tip: "Sajikan bersama emping melinjo dan acar bawang merah agar makin otentik.",
-          ingredientsUsed: ["Mie kuning basah tebal", "Kol iris & taoge segar"],
-        },
-      ],
-    },
-    {
-      id: "klepon-pandan-gula-merah",
-      title: "Klepon Pandan Gula Merah",
-      region: "Jawa",
-      regionLabel: "Jajanan Pasar",
-      category: "Jajanan",
-      flavor: "Manis Legit",
-      cookTime: 25,
-      prepTime: 15,
-      difficulty: "Mudah",
-      rating: 4.9,
-      popularity: 930,
-      calories: 195,
-      nutrition: { protein: "3g", carbs: "34g", fat: "5g" },
-      image: "./assets/recipes/klepon.png",
-      summary:
-        "Bola ketan kenyal beraroma pandan alami berisi gula merah cair lumer di mulut, berbalut kelapa parut kukus yang gurih.",
-      mainIngredients: ["Beras & Mie"],
-      ingredients: [
-        { name: "Tepung ketan putih", amount: 250, unit: "gram", category: "Bahan Pokok" },
-        { name: "Tepung beras", amount: 30, unit: "gram", category: "Bahan Pokok" },
-        { name: "Air perasan daun pandan & suji hangat", amount: 180, unit: "ml", category: "Sayur & Rempah" },
-        { name: "Gula merah / gula aren sisir halus", amount: 120, unit: "gram", category: "Bumbu Dapur" },
-        { name: "Kelapa setengah tua parut memanjang", amount: 150, unit: "gram", category: "Bahan Pokok" },
-        { name: "Garam halus", amount: 0.5, unit: "sdt", category: "Bumbu Dapur" },
-      ],
-      steps: [
-        {
-          title: "Kukus Kelapa Parut Gurih",
-          text: "Campur kelapa parut dengan sedikit garam dan selembar daun pandan, lalu kukus selama 10 menit agar gurih dan tidak mudah basi.",
-          durationMinutes: 10,
-          tip: "Pilih kelapa agak muda kupas kulit arinya supaya balutan klepon putih bersih dan lembut.",
-          ingredientsUsed: ["Kelapa setengah tua parut memanjang", "Garam halus"],
-        },
-        {
-          title: "Uleni Adonan Ketan Pandan",
-          text: "Campur tepung ketan, tepung beras, dan garam. Tuang air pandan hangat sedikit demi sedikit sambil diuleni hingga kalis dan mudah dipulung.",
-          durationMinutes: 6,
-          tip: "Jika adonan terasa retak saat dipipihkan, tambahkan 1 sdm air hangat.",
-          ingredientsUsed: ["Tepung ketan putih", "Tepung beras", "Air perasan daun pandan & suji hangat"],
-        },
-        {
-          title: "Isi Gula Merah & Bulatkan Rapat",
-          text: "Ambil adonan seukuran kelereng besar, pipihkan, isi dengan gula merah sisir di tengahnya, lalu tutup dan bulatkan rapat tanpa celah.",
-          durationMinutes: 5,
-          tip: "Sisir gula merah sangat halus agar mencair sempurna dan tidak menembus kulit ketan.",
-          ingredientsUsed: ["Gula merah / gula aren sisir halus"],
-        },
-        {
-          title: "Rebus Mengapung & Gulingkan di Kelapa",
-          text: "Rebus bola klepon dalam air mendidih hingga mengapung ke permukaan (tunggu 1 menit lagi), tiriskan lalu gulingkan di kelapa parut kukus.",
-          durationMinutes: 4,
-          tip: "Sajikan di atas daun pisang; nikmati hangat agar gula merah lumer sempurna.",
-          ingredientsUsed: ["Kelapa setengah tua parut memanjang"],
-        },
-      ],
-    },
-  ];
-
-  /* ------------------------------------------------------------------------
      State & Persistence Helpers
      ------------------------------------------------------------------------ */
   const state = {
@@ -718,7 +35,9 @@
   };
 
   function loadInitialState() {
-    state.recipes = [...DEFAULT_RECIPES];
+    state.recipes = Array.isArray(window.DAPUR_NUSANTARA_MENUS)
+      ? [...window.DAPUR_NUSANTARA_MENUS]
+      : [];
   }
 
   /* ------------------------------------------------------------------------
@@ -1080,7 +399,7 @@
       return true;
     });
 
-    filtered.sort((a, b) => {
+    return filtered.toSorted((a, b) => {
       switch (f.sort) {
         case "fastest":
           return a.cookTime - b.cookTime;
@@ -1092,8 +411,6 @@
           return b.popularity - a.popularity;
       }
     });
-
-    return filtered;
   }
 
   function renderActiveFilterChips() {
@@ -1108,7 +425,13 @@
     if (f.cookTime !== "all") chips.push(`Waktu: ${f.cookTime} mnt`);
     f.ingredients.forEach((ing) => chips.push(ing));
 
-    bar.innerHTML = chips.map((label) => `<span class="active-tag">${escapeHtml(label)}</span>`).join("");
+    const nodes = chips.map((label) => {
+      const span = document.createElement("span");
+      span.className = "active-tag";
+      span.textContent = label;
+      return span;
+    });
+    bar.replaceChildren(...nodes);
   }
 
   function renderCatalog() {
@@ -1124,7 +447,7 @@
     renderActiveFilterChips();
 
     if (list.length === 0) {
-      grid.innerHTML = "";
+      grid.replaceChildren();
       if (emptyState) emptyState.hidden = false;
       return;
     }
@@ -1188,17 +511,33 @@
   }
 
   /* ------------------------------------------------------------------------
-     Recipe Detail Modal
+     Recipe Detail Modal (Native <dialog>)
      ------------------------------------------------------------------------ */
   function setupRecipeModal() {
-    const backdrop = document.getElementById("recipeModalBackdrop");
+    const dialog = document.getElementById("recipeModalDialog");
     const closeBtn = document.getElementById("closeRecipeModalBtn");
-    if (!backdrop) return;
+    if (!dialog) return;
 
     closeBtn?.addEventListener("click", closeRecipeModal);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeRecipeModal();
+
+    dialog.addEventListener("close", () => {
+      dialog.returnValue = "";
+      state.activeModalRecipeId = null;
     });
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = outside(e);
+      });
+      dialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && outside(e)) closeRecipeModal();
+      });
+    }
 
     document.getElementById("modalStartCookBtn")?.addEventListener("click", () => {
       if (state.activeModalRecipeId) {
@@ -1211,8 +550,8 @@
 
   function openRecipeModal(recipeId) {
     const recipe = state.recipes.find((r) => r.id === recipeId);
-    const backdrop = document.getElementById("recipeModalBackdrop");
-    if (!recipe || !backdrop) return;
+    const dialog = document.getElementById("recipeModalDialog");
+    if (!recipe || !dialog) return;
 
     state.activeModalRecipeId = recipe.id;
     state.modalCheckedIngredients = new Set();
@@ -1244,8 +583,7 @@
     renderModalIngredients();
     renderModalSteps(recipe);
 
-    backdrop.hidden = false;
-    document.body.classList.add("no-scroll");
+    if (!dialog.open) dialog.showModal();
   }
 
   function renderModalIngredients() {
@@ -1303,21 +641,25 @@
   }
 
   function closeRecipeModal() {
-    const backdrop = document.getElementById("recipeModalBackdrop");
-    if (!backdrop) return;
-    backdrop.hidden = true;
+    const dialog = document.getElementById("recipeModalDialog");
+    if (!dialog) return;
+    if (dialog.open) dialog.close();
     state.activeModalRecipeId = null;
-    if (!state.cooking.recipeId) {
-      document.body.classList.remove("no-scroll");
-    }
   }
 
   /* ------------------------------------------------------------------------
-     Step-by-Step Cooking Mode Reader + Interactive Timer
+     Step-by-Step Cooking Mode Reader + Interactive Timer (Native <dialog>)
      ------------------------------------------------------------------------ */
   function setupCookingMode() {
     const overlay = document.getElementById("cookingModeOverlay");
     if (!overlay) return;
+
+    overlay.addEventListener("close", () => {
+      overlay.returnValue = "";
+      stopCookingTimerInterval();
+      state.cooking.recipeId = null;
+      state.cooking.completed = false;
+    });
 
     document.getElementById("cookExitBtn")?.addEventListener("click", closeCookingMode);
     document.getElementById("cookPrevBtn")?.addEventListener("click", () => moveCookingStep(-1));
@@ -1345,17 +687,6 @@
     document.getElementById("cookTimerResetBtn")?.addEventListener("click", resetCookingTimer);
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (state.cooking.recipeId) {
-          closeCookingMode();
-          return;
-        }
-        if (state.activeModalRecipeId) {
-          closeRecipeModal();
-          return;
-        }
-      }
-
       if (!state.cooking.recipeId) return;
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1383,8 +714,7 @@
     state.cooking.stepIndex = 0;
     state.cooking.completed = false;
 
-    overlay.hidden = false;
-    document.body.classList.add("no-scroll");
+    if (!overlay.open) overlay.showModal();
     renderCookingStep();
   }
 
@@ -1393,8 +723,7 @@
     stopCookingTimerInterval();
     state.cooking.recipeId = null;
     state.cooking.completed = false;
-    if (overlay) overlay.hidden = true;
-    document.body.classList.remove("no-scroll");
+    if (overlay?.open) overlay.close();
   }
 
   function stopCookingTimerInterval() {
