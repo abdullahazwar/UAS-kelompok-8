@@ -1,16 +1,10 @@
 /* ==========================================================================
    Dapur Nusantara — Aplikasi Katalog Resep Masakan Nusantara
-   Pure Vanilla JS: Katalog, Filter Bahan & Waktu, Mode Step-by-Step, Daftar Belanja
+   Pure Vanilla JS: Katalog, Filter Bahan & Waktu, Mode Step-by-Step
    ========================================================================== */
 
 (function () {
   "use strict";
-
-  const STORAGE_KEYS = {
-    SHOPPING: "dapurNusantara_shoppingList",
-    BOOKMARKS: "dapurNusantara_bookmarks",
-    CUSTOM_RECIPES: "dapurNusantara_customRecipes",
-  };
 
   /* ------------------------------------------------------------------------
      Dataset 12 Resep Autentik Nusantara
@@ -25,7 +19,6 @@
       flavor: "Gurih Rempah",
       cookTime: 120,
       prepTime: 25,
-      servings: 6,
       difficulty: "Ahli",
       rating: 4.9,
       popularity: 985,
@@ -86,7 +79,6 @@
       flavor: "Gurih Segar",
       cookTime: 40,
       prepTime: 15,
-      servings: 4,
       difficulty: "Mudah",
       rating: 4.8,
       popularity: 940,
@@ -146,7 +138,6 @@
       flavor: "Pedas Gurih",
       cookTime: 18,
       prepTime: 10,
-      servings: 2,
       difficulty: "Mudah",
       rating: 4.9,
       popularity: 970,
@@ -205,7 +196,6 @@
       flavor: "Gurih Harum",
       cookTime: 30,
       prepTime: 15,
-      servings: 4,
       difficulty: "Sedang",
       rating: 4.8,
       popularity: 865,
@@ -264,7 +254,6 @@
       flavor: "Gurih Manis",
       cookTime: 25,
       prepTime: 15,
-      servings: 4,
       difficulty: "Mudah",
       rating: 4.7,
       popularity: 890,
@@ -323,7 +312,6 @@
       flavor: "Gurih Rempah",
       cookTime: 60,
       prepTime: 20,
-      servings: 5,
       difficulty: "Sedang",
       rating: 4.9,
       popularity: 920,
@@ -382,7 +370,6 @@
       flavor: "Pedas Rempah",
       cookTime: 55,
       prepTime: 20,
-      servings: 4,
       difficulty: "Sedang",
       rating: 4.8,
       popularity: 840,
@@ -441,7 +428,6 @@
       flavor: "Gurih Kaya",
       cookTime: 50,
       prepTime: 20,
-      servings: 5,
       difficulty: "Sedang",
       rating: 4.8,
       popularity: 810,
@@ -500,7 +486,6 @@
       flavor: "Asam Segar",
       cookTime: 20,
       prepTime: 10,
-      servings: 4,
       difficulty: "Mudah",
       rating: 4.7,
       popularity: 880,
@@ -552,7 +537,6 @@
       flavor: "Manis Pedas",
       cookTime: 20,
       prepTime: 10,
-      servings: 4,
       difficulty: "Mudah",
       rating: 4.8,
       popularity: 905,
@@ -604,7 +588,6 @@
       flavor: "Pedas Rempah",
       cookTime: 28,
       prepTime: 12,
-      servings: 3,
       difficulty: "Sedang",
       rating: 4.9,
       popularity: 875,
@@ -656,7 +639,6 @@
       flavor: "Manis Legit",
       cookTime: 25,
       prepTime: 15,
-      servings: 6,
       difficulty: "Mudah",
       rating: 4.9,
       popularity: 930,
@@ -712,8 +694,6 @@
      ------------------------------------------------------------------------ */
   const state = {
     recipes: [],
-    bookmarks: [],
-    shoppingList: [],
     filters: {
       search: "",
       category: "Semua",
@@ -722,11 +702,9 @@
       cookTime: "all", // 'all' | '<=20' | '<=30' | '31-60' | '>60'
       region: "Semua",
       difficulty: "Semua",
-      savedOnly: false,
       sort: "popular",
     },
     activeModalRecipeId: null,
-    activeModalServings: 4,
     modalCheckedIngredients: new Set(),
     cooking: {
       recipeId: null,
@@ -737,35 +715,10 @@
       timerInterval: null,
       completed: false,
     },
-    shoppingViewMode: "category", // 'category' | 'recipe'
   };
 
-  function safeReadStorage(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      return parsed ?? fallback;
-    } catch (_err) {
-      return fallback;
-    }
-  }
-
-  function safeWriteStorage(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (_err) {
-      // Ignore quota errors gracefully
-    }
-  }
-
   function loadInitialState() {
-    const customRecipes = safeReadStorage(STORAGE_KEYS.CUSTOM_RECIPES, []);
-    state.recipes = [...(Array.isArray(customRecipes) ? customRecipes : []), ...DEFAULT_RECIPES];
-    const savedBookmarks = safeReadStorage(STORAGE_KEYS.BOOKMARKS, []);
-    state.bookmarks = Array.isArray(savedBookmarks) ? savedBookmarks : [];
-    const savedShopping = safeReadStorage(STORAGE_KEYS.SHOPPING, []);
-    state.shoppingList = Array.isArray(savedShopping) ? savedShopping : [];
+    state.recipes = [...DEFAULT_RECIPES];
   }
 
   /* ------------------------------------------------------------------------
@@ -857,309 +810,6 @@
         toggleBtn.setAttribute("aria-expanded", String(isOpen));
       });
     }
-
-    const openShoppingBtn = document.getElementById("openShoppingBtn");
-    if (openShoppingBtn) {
-      openShoppingBtn.addEventListener("click", openShoppingDrawer);
-    }
-
-    const navSavedBtn = document.getElementById("navSavedBtn");
-    if (navSavedBtn) {
-      navSavedBtn.addEventListener("click", () => {
-        if (document.getElementById("recipeGrid")) {
-          state.filters.savedOnly = !state.filters.savedOnly;
-          syncBookmarkFilterUI();
-          renderCatalog();
-          document.getElementById("katalogResep")?.scrollIntoView({ behavior: "smooth" });
-        } else {
-          window.location.href = "member.html";
-        }
-      });
-    }
-
-    updateHeaderCounters();
-  }
-
-  function updateHeaderCounters() {
-    const shopBadge = document.getElementById("shoppingCountBadge");
-    if (shopBadge) {
-      const uncheckedCount = state.shoppingList.filter((i) => !i.checked).length;
-      shopBadge.textContent = String(uncheckedCount);
-    }
-    const savedBadge = document.getElementById("savedCountBadge");
-    if (savedBadge) {
-      savedBadge.textContent = String(state.bookmarks.length);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     Bookmarks
-     ------------------------------------------------------------------------ */
-  function isBookmarked(recipeId) {
-    return state.bookmarks.includes(recipeId);
-  }
-
-  function toggleBookmark(recipeId) {
-    const idx = state.bookmarks.indexOf(recipeId);
-    if (idx >= 0) {
-      state.bookmarks.splice(idx, 1);
-      showToast("Resep dihapus dari daftar tersimpan.");
-    } else {
-      state.bookmarks.push(recipeId);
-      showToast("Resep disimpan ke daftar favorit Anda.");
-    }
-    safeWriteStorage(STORAGE_KEYS.BOOKMARKS, state.bookmarks);
-    updateHeaderCounters();
-    if (document.getElementById("recipeGrid")) {
-      renderCatalog();
-    }
-    if (state.activeModalRecipeId === recipeId) {
-      updateModalBookmarkButton(recipeId);
-    }
-    if (document.getElementById("savedRecipesGrid")) {
-      renderMemberSavedRecipes();
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     Shopping List Manager (Shared Across All Pages)
-     ------------------------------------------------------------------------ */
-  function addIngredientsToShoppingList(items, recipeTitle) {
-    let addedCount = 0;
-    items.forEach((item) => {
-      const normalizedKey = `${item.name.trim().toLowerCase()}__${(item.unit || "").trim().toLowerCase()}`;
-      const existing = state.shoppingList.find((entry) => entry.key === normalizedKey);
-      const numericAmount = Number(item.amount) || 1;
-      if (existing) {
-        existing.amount = Math.round((existing.amount + numericAmount) * 4) / 4;
-        if (recipeTitle && !existing.recipes.includes(recipeTitle)) {
-          existing.recipes.push(recipeTitle);
-        }
-        existing.checked = false;
-      } else {
-        state.shoppingList.push({
-          id: `shop_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          key: normalizedKey,
-          name: item.name.trim(),
-          amount: numericAmount,
-          unit: (item.unit || "buah").trim(),
-          category: item.category || "Bahan Pokok",
-          recipes: recipeTitle ? [recipeTitle] : ["Tambahan Manual"],
-          checked: false,
-        });
-      }
-      addedCount += 1;
-    });
-    safeWriteStorage(STORAGE_KEYS.SHOPPING, state.shoppingList);
-    updateHeaderCounters();
-    renderShoppingDrawer();
-    return addedCount;
-  }
-
-  function bindShoppingDrawerEvents() {
-    const backdrop = document.getElementById("shoppingDrawerBackdrop");
-    const closeBtn = document.getElementById("closeShoppingBtn");
-    const manualForm = document.getElementById("manualShoppingForm");
-    const clearCheckedBtn = document.getElementById("clearCheckedBtn");
-    const clearAllBtn = document.getElementById("clearAllShoppingBtn");
-    const copyBtn = document.getElementById("copyShoppingBtn");
-    const printBtn = document.getElementById("printShoppingBtn");
-    const viewTabBtns = document.querySelectorAll("[data-shop-view]");
-
-    if (!backdrop) return;
-
-    closeBtn?.addEventListener("click", closeShoppingDrawer);
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeShoppingDrawer();
-    });
-
-    viewTabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.shoppingViewMode = btn.dataset.shopView || "category";
-        viewTabBtns.forEach((b) => b.classList.toggle("active", b === btn));
-        renderShoppingDrawer();
-      });
-    });
-
-    manualForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("manualItemName");
-      const qtyInput = document.getElementById("manualItemQty");
-      const rawName = (nameInput?.value || "").trim();
-      if (!rawName || rawName.length > 80) {
-        showToast("Masukkan nama bahan yang valid (1–80 karakter).");
-        nameInput?.focus();
-        return;
-      }
-      const qtyVal = parseFloat(qtyInput?.value || "1");
-      const amount = Number.isFinite(qtyVal) && qtyVal > 0 ? qtyVal : 1;
-      addIngredientsToShoppingList(
-        [{ name: rawName, amount, unit: "buah", category: "Tambahan Manual" }],
-        "Tambahan Manual"
-      );
-      if (nameInput) nameInput.value = "";
-      if (qtyInput) qtyInput.value = "1";
-      showToast(`"${rawName}" ditambahkan ke daftar belanja.`);
-    });
-
-    clearCheckedBtn?.addEventListener("click", () => {
-      const before = state.shoppingList.length;
-      state.shoppingList = state.shoppingList.filter((item) => !item.checked);
-      if (state.shoppingList.length === before) {
-        showToast("Belum ada bahan tercentang untuk dihapus.");
-        return;
-      }
-      safeWriteStorage(STORAGE_KEYS.SHOPPING, state.shoppingList);
-      updateHeaderCounters();
-      renderShoppingDrawer();
-      showToast("Bahan yang sudah dibeli berhasil dibersihkan.");
-    });
-
-    clearAllBtn?.addEventListener("click", () => {
-      if (state.shoppingList.length === 0) return;
-      state.shoppingList = [];
-      safeWriteStorage(STORAGE_KEYS.SHOPPING, state.shoppingList);
-      updateHeaderCounters();
-      renderShoppingDrawer();
-      showToast("Semua daftar belanja dikosongkan.");
-    });
-
-    copyBtn?.addEventListener("click", async () => {
-      if (state.shoppingList.length === 0) {
-        showToast("Daftar belanja masih kosong.");
-        return;
-      }
-      const lines = ["Daftar Belanja Dapur Nusantara:", ""];
-      state.shoppingList.forEach((item) => {
-        const mark = item.checked ? "[x]" : "[ ]";
-        lines.push(`${mark} ${item.name} — ${formatAmount(item.amount)} ${item.unit}`);
-      });
-      const text = lines.join("\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("Daftar belanja disalin ke clipboard.");
-      } catch (_err) {
-        showToast("Clipboard diblokir browser; gunakan tombol Cetak.");
-      }
-    });
-
-    printBtn?.addEventListener("click", () => {
-      if (state.shoppingList.length === 0) {
-        showToast("Daftar belanja masih kosong untuk dicetak.");
-        return;
-      }
-      window.print();
-    });
-
-    renderShoppingDrawer();
-  }
-
-  function openShoppingDrawer() {
-    const backdrop = document.getElementById("shoppingDrawerBackdrop");
-    if (!backdrop) return;
-    backdrop.hidden = false;
-    document.body.classList.add("no-scroll");
-    renderShoppingDrawer();
-  }
-
-  function closeShoppingDrawer() {
-    const backdrop = document.getElementById("shoppingDrawerBackdrop");
-    if (!backdrop) return;
-    backdrop.hidden = true;
-    if (!state.activeModalRecipeId && !state.cooking.recipeId) {
-      document.body.classList.remove("no-scroll");
-    }
-  }
-
-  function renderShoppingDrawer() {
-    const body = document.getElementById("shoppingDrawerBody");
-    const progressText = document.getElementById("shoppingProgressText");
-    const progressBar = document.getElementById("shoppingProgressBar");
-    if (!body) return;
-
-    const total = state.shoppingList.length;
-    const checked = state.shoppingList.filter((i) => i.checked).length;
-    if (progressText) {
-      progressText.textContent = `${checked} dari ${total} bahan dibeli`;
-    }
-    if (progressBar) {
-      progressBar.value = total > 0 ? Math.round((checked / total) * 100) : 0;
-    }
-
-    if (total === 0) {
-      body.innerHTML = `
-        <div class="empty-state empty-state--compact">
-          <h3>Daftar Belanja Kosong</h3>
-          <p>Klik "+ Belanja" pada kartu resep atau tambahkan bahan secara manual di atas.</p>
-        </div>
-      `;
-      return;
-    }
-
-    const groups = new Map();
-    state.shoppingList.forEach((item) => {
-      const groupKeys =
-        state.shoppingViewMode === "recipe"
-          ? item.recipes.length
-            ? item.recipes
-            : ["Lainnya"]
-          : [item.category || "Bahan Pokok"];
-
-      groupKeys.forEach((gKey) => {
-        if (!groups.has(gKey)) groups.set(gKey, []);
-        groups.get(gKey).push(item);
-      });
-    });
-
-    const html = Array.from(groups.entries())
-      .map(([groupTitle, items]) => {
-        const rows = items
-          .map(
-            (item) => `
-            <li class="shop-item ${item.checked ? "checked" : ""}">
-              <label class="shop-item-label">
-                <input type="checkbox" data-toggle-shop="${escapeHtml(item.id)}" ${item.checked ? "checked" : ""} />
-                <span>
-                  <span class="shop-item-name">${escapeHtml(item.name)}</span>
-                  <span class="shop-item-sub">${escapeHtml(formatAmount(item.amount))} ${escapeHtml(item.unit)} · ${escapeHtml(item.recipes.join(", "))}</span>
-                </span>
-              </label>
-              <button type="button" class="shop-remove-btn" data-remove-shop="${escapeHtml(item.id)}" aria-label="Hapus ${escapeHtml(item.name)}">×</button>
-            </li>
-          `
-          )
-          .join("");
-        return `
-          <div class="shop-group">
-            <div class="shop-group-title">${escapeHtml(groupTitle)} (${items.length})</div>
-            <ul class="shop-list">${rows}</ul>
-          </div>
-        `;
-      })
-      .join("");
-
-    body.innerHTML = html;
-
-    body.querySelectorAll("[data-toggle-shop]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        const target = state.shoppingList.find((i) => i.id === cb.dataset.toggleShop);
-        if (target) {
-          target.checked = cb.checked;
-          safeWriteStorage(STORAGE_KEYS.SHOPPING, state.shoppingList);
-          updateHeaderCounters();
-          renderShoppingDrawer();
-        }
-      });
-    });
-
-    body.querySelectorAll("[data-remove-shop]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.shoppingList = state.shoppingList.filter((i) => i.id !== btn.dataset.removeShop);
-        safeWriteStorage(STORAGE_KEYS.SHOPPING, state.shoppingList);
-        updateHeaderCounters();
-        renderShoppingDrawer();
-      });
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1179,7 +829,6 @@
     const filterToggleBtn = document.getElementById("filterToggleBtn");
     const resetAllBtn = document.getElementById("resetAllFiltersBtn");
     const emptyResetBtn = document.getElementById("emptyResetBtn");
-    const savedOnlyBtn = document.getElementById("savedOnlyFilterBtn");
 
     let searchTimer = null;
     searchInput?.addEventListener("input", () => {
@@ -1271,12 +920,6 @@
       renderCatalog();
     });
 
-    savedOnlyBtn?.addEventListener("click", () => {
-      state.filters.savedOnly = !state.filters.savedOnly;
-      syncBookmarkFilterUI();
-      renderCatalog();
-    });
-
     filterToggleBtn?.addEventListener("click", () => {
       const collapsed = filterPanel?.classList.toggle("collapsed");
       filterToggleBtn.setAttribute("aria-expanded", String(!collapsed));
@@ -1292,7 +935,6 @@
         cookTime: "all",
         region: "Semua",
         difficulty: "Semua",
-        savedOnly: false,
         sort: "popular",
       };
       if (searchInput) searchInput.value = "";
@@ -1304,26 +946,96 @@
       document.querySelectorAll("[data-ingredient]").forEach((b) => b.classList.remove("active"));
       document.querySelectorAll("[data-match-mode]").forEach((b) => b.classList.toggle("active", b.dataset.matchMode === "any"));
       document.querySelectorAll("[data-cook-time]").forEach((b) => b.classList.toggle("active", b.dataset.cookTime === "all"));
-      syncBookmarkFilterUI();
       renderCatalog();
     };
 
     resetAllBtn?.addEventListener("click", resetFilters);
     emptyResetBtn?.addEventListener("click", resetFilters);
 
-    document.getElementById("heroShowcaseBtn")?.addEventListener("click", () => {
-      openRecipeModal("rendang-minang");
-    });
-
+    setupHeroShowcaseSlider();
     renderCatalog();
   }
 
-  function syncBookmarkFilterUI() {
-    const btn = document.getElementById("savedOnlyFilterBtn");
-    if (btn) {
-      btn.classList.toggle("active", state.filters.savedOnly);
-      btn.setAttribute("aria-pressed", String(state.filters.savedOnly));
-    }
+  function setupHeroShowcaseSlider() {
+    const mediaBox = document.getElementById("heroShowcaseMedia");
+    const currentImg = document.getElementById("heroSlideCurrent");
+    const nextImg = document.getElementById("heroSlideNext");
+    const titleEl = document.getElementById("heroShowcaseTitle");
+    const metaEl = document.getElementById("heroShowcaseMeta");
+    const ctaBtn = document.getElementById("heroShowcaseBtn");
+    const showcaseCard = mediaBox?.closest(".hero-showcase");
+
+    if (!mediaBox || !currentImg || !nextImg || !titleEl || !metaEl || !ctaBtn) return;
+
+    const EXCLUDED_HERO_IDS = new Set([
+      "soto-ayam-lamongan",
+      "gado-gado-siram",
+      "tempe-orek-kecap",
+      "mie-goreng-aceh",
+    ]);
+    const slides = state.recipes.filter((recipe) => !EXCLUDED_HERO_IDS.has(recipe.id));
+    if (slides.length === 0) return;
+
+    let activeIndex = 0;
+    let isTransitioning = false;
+    let isPaused = false;
+    let slideTimeout = null;
+
+    const applyImageFallback = (imgEl, recipeTitle) => {
+      imgEl.onerror = () => {
+        imgEl.src = createFallbackSvg(recipeTitle);
+      };
+    };
+
+    const syncCaption = (recipe) => {
+      titleEl.textContent = recipe.title;
+      metaEl.textContent = `${recipe.regionLabel || recipe.region} · ${recipe.cookTime} mnt · ★ ${recipe.rating.toFixed(1)}`;
+    };
+
+    currentImg.src = slides[0].image;
+    currentImg.alt = slides[0].title;
+    applyImageFallback(currentImg, slides[0].title);
+    syncCaption(slides[0]);
+
+    ctaBtn.addEventListener("click", () => {
+      const activeRecipe = slides[activeIndex];
+      if (activeRecipe) openRecipeModal(activeRecipe.id);
+    });
+
+    showcaseCard?.addEventListener("mouseenter", () => {
+      isPaused = true;
+    });
+    showcaseCard?.addEventListener("mouseleave", () => {
+      isPaused = false;
+    });
+
+    if (slides.length < 2) return;
+
+    setInterval(() => {
+      if (isPaused || isTransitioning || state.activeModalRecipeId || state.cooking.recipeId) return;
+
+      const nextIndex = (activeIndex + 1) % slides.length;
+      const nextRecipe = slides[nextIndex];
+
+      isTransitioning = true;
+      nextImg.src = nextRecipe.image;
+      nextImg.alt = nextRecipe.title;
+      applyImageFallback(nextImg, nextRecipe.title);
+
+      void mediaBox.offsetWidth;
+      mediaBox.classList.add("is-sliding");
+      syncCaption(nextRecipe);
+      activeIndex = nextIndex;
+
+      clearTimeout(slideTimeout);
+      slideTimeout = setTimeout(() => {
+        currentImg.src = nextRecipe.image;
+        currentImg.alt = nextRecipe.title;
+        applyImageFallback(currentImg, nextRecipe.title);
+        mediaBox.classList.remove("is-sliding");
+        isTransitioning = false;
+      }, 620);
+    }, 3300);
   }
 
   function getFilteredRecipes() {
@@ -1334,7 +1046,6 @@
       if (f.category !== "Semua" && recipe.category !== f.category) return false;
       if (f.region !== "Semua" && recipe.region !== f.region) return false;
       if (f.difficulty !== "Semua" && recipe.difficulty !== f.difficulty) return false;
-      if (f.savedOnly && !isBookmarked(recipe.id)) return false;
 
       if (f.cookTime === "<=20" && recipe.cookTime > 20) return false;
       if (f.cookTime === "<=30" && recipe.cookTime > 30) return false;
@@ -1377,8 +1088,6 @@
           return b.rating - a.rating;
         case "calories":
           return a.calories - b.calories;
-        case "saved":
-          return Number(isBookmarked(b.id)) - Number(isBookmarked(a.id)) || b.popularity - a.popularity;
         default:
           return b.popularity - a.popularity;
       }
@@ -1397,7 +1106,6 @@
     if (f.region !== "Semua") chips.push(f.region);
     if (f.difficulty !== "Semua") chips.push(`Level: ${f.difficulty}`);
     if (f.cookTime !== "all") chips.push(`Waktu: ${f.cookTime} mnt`);
-    if (f.savedOnly) chips.push("Hanya Tersimpan");
     f.ingredients.forEach((ing) => chips.push(ing));
 
     bar.innerHTML = chips.map((label) => `<span class="active-tag">${escapeHtml(label)}</span>`).join("");
@@ -1436,26 +1144,9 @@
     grid.querySelectorAll("[data-open-recipe]").forEach((el) => {
       el.addEventListener("click", () => openRecipeModal(el.dataset.openRecipe));
     });
-
-    grid.querySelectorAll("[data-bookmark-recipe]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleBookmark(btn.dataset.bookmarkRecipe);
-      });
-    });
-
-    grid.querySelectorAll("[data-quick-shop]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const recipe = state.recipes.find((r) => r.id === btn.dataset.quickShop);
-        if (!recipe) return;
-        const added = addIngredientsToShoppingList(recipe.ingredients, recipe.title);
-        showToast(`${added} bahan "${recipe.title}" masuk ke Daftar Belanja.`);
-      });
-    });
   }
 
   function buildRecipeCardHtml(recipe) {
-    const saved = isBookmarked(recipe.id);
     return `
       <article class="recipe-card" data-recipe-id="${escapeHtml(recipe.id)}">
         <div class="recipe-card-media" data-open-recipe="${escapeHtml(recipe.id)}">
@@ -1466,15 +1157,6 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
               ${escapeHtml(recipe.regionLabel || recipe.region)}
             </span>
-            <button
-              type="button"
-              class="bookmark-btn ${saved ? "saved" : ""}"
-              data-bookmark-recipe="${escapeHtml(recipe.id)}"
-              aria-label="${saved ? "Hapus dari tersimpan" : "Simpan resep"} ${escapeHtml(recipe.title)}"
-              aria-pressed="${saved}"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            </button>
           </div>
           <div class="card-badges-bottom">
             <span class="media-pill">
@@ -1493,15 +1175,11 @@
           <p class="recipe-card-desc">${escapeHtml(recipe.summary)}</p>
           <div class="recipe-meta-strip">
             <span class="meta-item">★ ${escapeHtml(recipe.rating.toFixed(1))}</span>
-            <span class="meta-item">${escapeHtml(recipe.servings)} Porsi</span>
             <span class="meta-item">${escapeHtml(recipe.difficulty)}</span>
           </div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary btn-sm" data-open-recipe="${escapeHtml(recipe.id)}">
+            <button type="button" class="btn btn-primary btn-sm btn-block" data-open-recipe="${escapeHtml(recipe.id)}">
               Lihat Resep
-            </button>
-            <button type="button" class="btn btn-secondary btn-sm" data-quick-shop="${escapeHtml(recipe.id)}" title="Tambah semua bahan ke Daftar Belanja">
-              + Belanja
             </button>
           </div>
         </div>
@@ -1510,7 +1188,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Recipe Detail Modal + Servings Scaler
+     Recipe Detail Modal
      ------------------------------------------------------------------------ */
   function setupRecipeModal() {
     const backdrop = document.getElementById("recipeModalBackdrop");
@@ -1522,55 +1200,11 @@
       if (e.target === backdrop) closeRecipeModal();
     });
 
-    document.getElementById("servingsMinusBtn")?.addEventListener("click", () => {
-      if (state.activeModalServings > 1) {
-        state.activeModalServings -= 1;
-        renderModalIngredients();
-      }
-    });
-
-    document.getElementById("servingsPlusBtn")?.addEventListener("click", () => {
-      if (state.activeModalServings < 20) {
-        state.activeModalServings += 1;
-        renderModalIngredients();
-      }
-    });
-
-    document.getElementById("modalAddShoppingBtn")?.addEventListener("click", () => {
-      const recipe = state.recipes.find((r) => r.id === state.activeModalRecipeId);
-      if (!recipe) return;
-      const factor = state.activeModalServings / recipe.servings;
-      const missingIngredients = recipe.ingredients
-        .map((ing, idx) => ({ ing, idx }))
-        .filter(({ idx }) => !state.modalCheckedIngredients.has(idx))
-        .map(({ ing }) => ({
-          ...ing,
-          amount: Math.max(0.25, Math.round(ing.amount * factor * 4) / 4),
-        }));
-
-      const toAdd =
-        missingIngredients.length > 0
-          ? missingIngredients
-          : recipe.ingredients.map((ing) => ({
-              ...ing,
-              amount: Math.max(0.25, Math.round(ing.amount * factor * 4) / 4),
-            }));
-
-      const added = addIngredientsToShoppingList(toAdd, recipe.title);
-      showToast(`${added} bahan (${state.activeModalServings} porsi) masuk ke Daftar Belanja.`);
-    });
-
     document.getElementById("modalStartCookBtn")?.addEventListener("click", () => {
       if (state.activeModalRecipeId) {
         const targetId = state.activeModalRecipeId;
         closeRecipeModal();
         openCookingMode(targetId);
-      }
-    });
-
-    document.getElementById("modalBookmarkBtn")?.addEventListener("click", () => {
-      if (state.activeModalRecipeId) {
-        toggleBookmark(state.activeModalRecipeId);
       }
     });
   }
@@ -1581,7 +1215,6 @@
     if (!recipe || !backdrop) return;
 
     state.activeModalRecipeId = recipe.id;
-    state.activeModalServings = recipe.servings;
     state.modalCheckedIngredients = new Set();
 
     const img = document.getElementById("modalRecipeImg");
@@ -1608,7 +1241,6 @@
       <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.fat)}</span><span class="nutrition-lbl">Lemak</span></div>
     `;
 
-    updateModalBookmarkButton(recipe.id);
     renderModalIngredients();
     renderModalSteps(recipe);
 
@@ -1616,33 +1248,21 @@
     document.body.classList.add("no-scroll");
   }
 
-  function updateModalBookmarkButton(recipeId) {
-    const btn = document.getElementById("modalBookmarkBtn");
-    if (!btn) return;
-    const saved = isBookmarked(recipeId);
-    btn.textContent = saved ? "Tersimpan ✓" : "Simpan Resep";
-    btn.setAttribute("aria-pressed", String(saved));
-  }
-
   function renderModalIngredients() {
     const recipe = state.recipes.find((r) => r.id === state.activeModalRecipeId);
     const listEl = document.getElementById("modalIngredientsList");
-    const servingsEl = document.getElementById("modalServingsValue");
     if (!recipe || !listEl) return;
-
-    if (servingsEl) servingsEl.textContent = `${state.activeModalServings} Porsi`;
-    const factor = state.activeModalServings / recipe.servings;
 
     listEl.innerHTML = recipe.ingredients
       .map((ing, idx) => {
-        const scaled = formatAmount(ing.amount * factor);
+        const amountText = formatAmount(ing.amount);
         const checked = state.modalCheckedIngredients.has(idx);
         return `
           <li class="ingredient-item ${checked ? "has-item" : ""}">
             <label class="ingredient-check-label">
               <input type="checkbox" data-modal-ing-check="${idx}" ${checked ? "checked" : ""} />
               <span class="ingredient-name-text">
-                <span class="ingredient-amount">${escapeHtml(scaled)} ${escapeHtml(ing.unit)}</span>
+                <span class="ingredient-amount">${escapeHtml(amountText)} ${escapeHtml(ing.unit)}</span>
                 ${escapeHtml(ing.name)}
               </span>
             </label>
@@ -1732,11 +1352,6 @@
         }
         if (state.activeModalRecipeId) {
           closeRecipeModal();
-          return;
-        }
-        const shopBackdrop = document.getElementById("shoppingDrawerBackdrop");
-        if (shopBackdrop && !shopBackdrop.hidden) {
-          closeShoppingDrawer();
           return;
         }
       }
@@ -1932,113 +1547,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Member Page (Bookmarks + Custom Recipe Submission)
-     ------------------------------------------------------------------------ */
-  function setupMemberPage() {
-    const savedGrid = document.getElementById("savedRecipesGrid");
-    const form = document.getElementById("customRecipeForm");
-    if (savedGrid) renderMemberSavedRecipes();
-
-    form?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("customTitle").value.trim();
-      const region = document.getElementById("customRegion").value;
-      const category = document.getElementById("customCategory").value;
-      const cookTime = Number(document.getElementById("customCookTime").value) || 30;
-      const servings = Number(document.getElementById("customServings").value) || 4;
-      const summary = document.getElementById("customSummary").value.trim();
-      const rawIng = document.getElementById("customIngredients").value.trim();
-      const rawSteps = document.getElementById("customSteps").value.trim();
-
-      if (title.length < 3 || !rawIng || !rawSteps) {
-        showToast("Lengkapi judul resep, daftar bahan, dan langkah memasak.");
-        return;
-      }
-
-      const ingredients = rawIng
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line) => ({ name: line, amount: 1, unit: "secukupnya", category: "Bahan Resep" }));
-
-      const steps = rawSteps
-        .split("\n")
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .map((line, i) => ({
-          title: `Langkah ${i + 1}`,
-          text: line,
-          durationMinutes: Math.max(3, Math.round(cookTime / 3)),
-          tip: "",
-          ingredientsUsed: [],
-        }));
-
-      const newRecipe = {
-        id: `custom-${Date.now()}`,
-        title,
-        region,
-        regionLabel: `${region} · Komunitas`,
-        category,
-        flavor: "Kreasi Komunitas",
-        cookTime,
-        prepTime: 10,
-        servings,
-        difficulty: "Sedang",
-        rating: 5.0,
-        popularity: 750,
-        calories: 320,
-        nutrition: { protein: "18g", carbs: "32g", fat: "12g" },
-        image: "./assets/recipes/nasi-goreng.png",
-        summary: summary || "Resep kreasi keluarga Nusantara kiriman anggota komunitas Dapur Nusantara.",
-        mainIngredients: ["Sayuran"],
-        ingredients,
-        steps,
-      };
-
-      const existingCustom = safeReadStorage(STORAGE_KEYS.CUSTOM_RECIPES, []);
-      const updatedCustom = [newRecipe, ...(Array.isArray(existingCustom) ? existingCustom : [])];
-      safeWriteStorage(STORAGE_KEYS.CUSTOM_RECIPES, updatedCustom);
-      state.recipes.unshift(newRecipe);
-      form.reset();
-      showToast(`Resep "${title}" berhasil diterbitkan ke katalog!`);
-    });
-  }
-
-  function renderMemberSavedRecipes() {
-    const savedGrid = document.getElementById("savedRecipesGrid");
-    if (!savedGrid) return;
-    const savedRecipes = state.recipes.filter((r) => isBookmarked(r.id));
-    if (savedRecipes.length === 0) {
-      savedGrid.innerHTML = `
-        <div class="info-card info-card--full">
-          <h3>Belum Ada Resep Tersimpan</h3>
-          <p>Jelajahi katalog beranda dan klik ikon simpan pada resep favorit Anda agar muncul di sini.</p>
-          <a href="beranda.html" class="btn btn-primary btn-sm btn-mt-sm">Jelajahi Katalog Resep</a>
-        </div>
-      `;
-      return;
-    }
-
-    savedGrid.innerHTML = savedRecipes.map((r) => buildRecipeCardHtml(r)).join("");
-    savedGrid.querySelectorAll("[data-bookmark-recipe]").forEach((btn) => {
-      btn.addEventListener("click", () => toggleBookmark(btn.dataset.bookmarkRecipe));
-    });
-    savedGrid.querySelectorAll("[data-quick-shop]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const recipe = state.recipes.find((r) => r.id === btn.dataset.quickShop);
-        if (!recipe) return;
-        const added = addIngredientsToShoppingList(recipe.ingredients, recipe.title);
-        showToast(`${added} bahan "${recipe.title}" masuk ke Daftar Belanja.`);
-      });
-    });
-    savedGrid.querySelectorAll("[data-open-recipe]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        window.location.href = "beranda.html";
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      Contact Page
      ------------------------------------------------------------------------ */
   function setupContactPage() {
@@ -2063,11 +1571,9 @@
   document.addEventListener("DOMContentLoaded", () => {
     loadInitialState();
     setupNavigation();
-    bindShoppingDrawerEvents();
     setupCatalogPage();
     setupRecipeModal();
     setupCookingMode();
-    setupMemberPage();
     setupContactPage();
   });
 })();
