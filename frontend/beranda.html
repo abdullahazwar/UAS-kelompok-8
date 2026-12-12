@@ -29,12 +29,11 @@
     <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <ul class="nav-links" id="navLinks">
-        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown" id="portal-menu-toggle" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="#portal-premium-head">Resep Teruji</a><a href="#katalogResep">Resep Terbaru</a><a href="#portal-popular-head">Resep Terpopuler</a><a href="#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Penulis Resep</h3><a href="#portal-official-head">Chef Official</a><a href="#katalogResep">Komunitas</a></section><section><h3>Bahan Pilihan</h3><a href="#bahan" data-portal-view="ingredients">Ayam · Telur</a><a href="#bahan" data-portal-view="ingredients">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="#katalogResep">Makanan Pembuka</a><a href="#katalogResep">Makanan Utama</a><a href="#katalogResep">Penutup · Camilan</a><a href="#katalogResep">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="#katalogResep">Goreng · Kukus</a><a href="#katalogResep">Panggang · Rebus</a><a href="#katalogResep">Bakar · Tumis</a></section></div></li>
+        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown" id="portal-menu-toggle" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="#portal-premium-head">Resep Teruji</a><a href="#home">Resep Terbaru</a><a href="#portal-popular-head">Resep Terpopuler</a><a href="#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Penulis Resep</h3><a href="#portal-official-head">Chef Official</a></section><section><h3>Bahan Pilihan</h3><a href="#bahan" data-portal-view="ingredients">Ayam · Telur</a><a href="#bahan" data-portal-view="ingredients">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="#home">Makanan Pembuka</a><a href="#home">Makanan Utama</a><a href="#home">Penutup · Camilan</a><a href="#home">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="#home">Goreng · Kukus</a><a href="#home">Panggang · Rebus</a><a href="#home">Bakar · Tumis</a></section></div></li>
         <li><button type="button" class="nav-link" data-portal-view="ingredients">Bahan Makanan</button></li>
         <li><button type="button" class="nav-link" data-portal-view="hero" data-portal-topic="Kuliner">Kuliner</button></li>
         <li><button type="button" class="nav-link" data-portal-view="hero" data-portal-topic="Nutrisi">Nutrisi</button></li>
         <li><button type="button" class="nav-link" data-portal-view="tips">Tips</button></li>
-        <li><a href="tentang.html" class="nav-link">Tentang</a></li>
         <li><a href="peserta.html" class="nav-link">Tim Kelompok</a></li>
         <li><a href="contact.html" class="nav-link">Kontak</a></li>
       </ul>
@@ -59,13 +58,13 @@
 
       <!-- 3. Popular -->
       <section class="home-block container" aria-labelledby="portal-popular-head">
-        <div class="portal-section-head"><h2 id="portal-popular-head">Resep Terpopuler</h2><a href="#katalogResep">Lihat Semua →</a></div>
+        <div class="portal-section-head"><h2 id="portal-popular-head">Resep Terpopuler</h2><a href="#home">Lihat Semua →</a></div>
         <div class="portal-carousel"><div class="portal-carousel__track" id="portal-favorites"></div><button type="button" data-portal-scroll="portal-favorites" aria-label="Geser resep terpopuler">›</button></div>
       </section>
 
       <!-- 4. Daily Inspiration -->
       <section class="home-block container" aria-labelledby="portal-today-head">
-        <div class="portal-section-head"><h2 id="portal-today-head">Inspirasi Hari Ini</h2><a href="#katalogResep">Lihat Semua →</a></div>
+        <div class="portal-section-head"><h2 id="portal-today-head">Inspirasi Hari Ini</h2><a href="#home">Lihat Semua →</a></div>
         <div class="portal-carousel"><div class="portal-carousel__track" id="portal-today"></div><button type="button" data-portal-scroll="portal-today" aria-label="Geser inspirasi hari ini">›</button></div>
       </section>
 
@@ -84,7 +83,7 @@
 
       <!-- 6. Premium / Resep Teruji -->
       <section class="home-block container" aria-labelledby="portal-premium-head">
-        <div class="portal-section-head"><div><span class="portal-eyebrow">DIUJI DI DAPUR KAMI</span><h2 id="portal-premium-head">Resep Teruji</h2></div><a href="#katalogResep">Lihat Semua →</a></div>
+        <div class="portal-section-head"><div><span class="portal-eyebrow">DIUJI DI DAPUR KAMI</span><h2 id="portal-premium-head">Resep Teruji</h2></div><a href="#home">Lihat Semua →</a></div>
         <div class="portal-carousel"><div class="portal-carousel__track" id="portal-premium"></div><button type="button" data-portal-scroll="portal-premium" aria-label="Geser resep teruji">›</button></div>
       </section>
 
@@ -98,135 +97,6 @@
           <a href="peserta.html" class="official-card"><img src="./assets/recipes/peserta/abid.png" alt="" loading="lazy" /><strong>Zainal Abidin</strong><span>Ikuti</span></a>
           <a href="peserta.html" class="official-card"><img src="./assets/recipes/peserta/cici.png" alt="" loading="lazy" /><strong>Cici Fitri</strong><span>Ikuti</span></a>
         </div>
-      </section>
-
-      <!-- 8. Recook -->
-      <section class="home-block home-recook container" aria-labelledby="portal-recook-head">
-        <div class="portal-section-head"><h2 id="portal-recook-head">Hasil Recook Sobat Dapur</h2></div>
-        <div class="recook-gallery">
-          <button type="button" class="recook-item" data-open-recipe="klepon-pandan-gula-merah" aria-label="Lihat resep Klepon Pandan Gula Merah"><img src="./assets/recipes/klepon.png" alt="Recook klepon" loading="lazy" /></button>
-          <button type="button" class="recook-item" data-open-recipe="coto-makassar" aria-label="Lihat resep Coto Makassar Kuah Kacang"><img src="./assets/recipes/coto-makassar.png" alt="Recook coto Makassar" loading="lazy" /></button>
-          <button type="button" class="recook-item" data-open-recipe="gado-gado-siram" aria-label="Lihat resep Gado-Gado Siram Bumbu Kacang"><img src="./assets/recipes/gado-gado.png" alt="Recook gado-gado" loading="lazy" /></button>
-          <button type="button" class="recook-item" data-open-recipe="rawon-surabaya" aria-label="Lihat resep Rawon Daging Kluwek Surabaya"><img src="./assets/recipes/rawon.png" alt="Recook rawon" loading="lazy" /></button>
-          <button type="button" class="recook-item" data-open-recipe="soto-ayam-lamongan" aria-label="Lihat resep Soto Ayam Lamongan Koya Gurih"><img src="./assets/recipes/soto-lamongan.png" alt="Recook soto Lamongan" loading="lazy" /></button>
-          <button type="button" class="recook-item" data-open-recipe="mie-goreng-aceh" aria-label="Lihat resep Mie Goreng Aceh Daging Rempah"><img src="./assets/recipes/mie-aceh.png" alt="Recook mie Aceh" loading="lazy" /></button>
-        </div>
-      </section>
-
-      <!-- 9. Community Recipe (katalog + filter) -->
-      <section class="home-block catalog-main container" id="katalogResep" aria-labelledby="portal-community-head">
-        <div class="portal-section-head"><h2 id="portal-community-head">Resep Komunitas</h2></div>
-        <div class="category-strip" aria-label="Kategori Hidangan">
-          <button type="button" class="category-pill active" data-category="Semua">Semua Menu</button>
-          <button type="button" class="category-pill" data-category="Nasi &amp; Mie">Nasi &amp; Mie</button>
-          <button type="button" class="category-pill" data-category="Sup &amp; Soto">Sup &amp; Soto</button>
-          <button type="button" class="category-pill" data-category="Ayam &amp; Daging">Ayam &amp; Daging</button>
-          <button type="button" class="category-pill" data-category="Sayur &amp; Lauk">Sayur &amp; Lauk</button>
-          <button type="button" class="category-pill" data-category="Ikan &amp; Seafood">Ikan &amp; Seafood</button>
-          <button type="button" class="category-pill" data-category="Jajanan">Jajanan Pasar</button>
-        </div>
-    <!-- Filter Panel: Bahan & Waktu Masak -->
-    <section class="filter-panel collapsed" id="filterPanel" aria-label="Filter Bahan dan Waktu Masak">
-      <div class="filter-panel-header">
-        <h2 class="filter-heading">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
-          Filter Bahan &amp; Waktu Masak
-        </h2>
-        <div class="filter-header-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="resetAllFiltersBtn">Reset Filter</button>
-          <button type="button" class="btn btn-secondary btn-sm filter-toggle-btn" id="filterToggleBtn" aria-expanded="false">Pilih Filter</button>
-        </div>
-      </div>
-
-      <div class="filter-grid">
-        <div>
-          <div class="filter-group-label">
-            <span>Pilih Bahan yang Tersedia</span>
-            <div class="match-mode-toggle" role="group" aria-label="Mode pencocokan bahan">
-              <button type="button" class="match-mode-btn active" data-match-mode="any">Salah Satu</button>
-              <button type="button" class="match-mode-btn" data-match-mode="all">Semua</button>
-            </div>
-          </div>
-          <div class="chip-group">
-            <button type="button" class="filter-chip" data-ingredient="Ayam">Ayam</button>
-            <button type="button" class="filter-chip" data-ingredient="Daging Sapi">Daging Sapi</button>
-            <button type="button" class="filter-chip" data-ingredient="Ikan">Ikan</button>
-            <button type="button" class="filter-chip" data-ingredient="Tahu & Tempe">Tahu &amp; Tempe</button>
-            <button type="button" class="filter-chip" data-ingredient="Telur">Telur</button>
-            <button type="button" class="filter-chip" data-ingredient="Santan">Santan</button>
-            <button type="button" class="filter-chip" data-ingredient="Cabai">Cabai</button>
-            <button type="button" class="filter-chip" data-ingredient="Sayuran">Sayuran</button>
-            <button type="button" class="filter-chip" data-ingredient="Beras & Mie">Beras &amp; Mie</button>
-          </div>
-        </div>
-
-        <div class="filter-controls-stack">
-          <div>
-            <div class="filter-group-label"><span>Durasi Waktu Masak</span></div>
-            <div class="chip-group">
-              <button type="button" class="filter-chip active" data-cook-time="all">Semua</button>
-              <button type="button" class="filter-chip" data-cook-time="<=20">≤ 20 mnt</button>
-              <button type="button" class="filter-chip" data-cook-time="<=30">≤ 30 mnt</button>
-              <button type="button" class="filter-chip" data-cook-time="31-60">31–60 mnt</button>
-              <button type="button" class="filter-chip" data-cook-time=">60">&gt; 60 mnt</button>
-            </div>
-          </div>
-
-          <div class="select-row">
-            <div class="select-field">
-              <label for="regionFilter">Asal Daerah</label>
-              <select id="regionFilter" class="styled-select">
-                <option value="Semua">Semua Daerah</option>
-                <option value="Sumatera">Sumatera</option>
-                <option value="Jawa">Jawa &amp; Betawi</option>
-                <option value="Bali">Bali</option>
-                <option value="Sulawesi">Sulawesi</option>
-              </select>
-            </div>
-            <div class="select-field">
-              <label for="difficultyFilter">Tingkat Kesulitan</label>
-              <select id="difficultyFilter" class="styled-select">
-                <option value="Semua">Semua Level</option>
-                <option value="Mudah">Mudah</option>
-                <option value="Sedang">Sedang</option>
-                <option value="Ahli">Ahli</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Results Toolbar -->
-    <div class="results-toolbar">
-      <div class="results-summary">
-        <span class="results-count" id="resultsCountText">Menampilkan 12 Resep Nusantara</span>
-        <div class="active-filters-bar" id="activeFiltersBar"></div>
-      </div>
-
-      <div class="toolbar-right">
-        <label for="sortFilter" class="sr-only">Urutkan Resep</label>
-        <select id="sortFilter" class="styled-select styled-select--auto">
-          <option value="popular">Urutkan: Paling Populer</option>
-          <option value="fastest">Waktu Tercepat</option>
-          <option value="rating">Rating Tertinggi</option>
-          <option value="calories">Kalori Terendah</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Recipe Card Grid -->
-    <div class="recipe-grid" id="recipeGrid" aria-live="polite"></div>
-
-    <!-- Empty State -->
-    <div class="empty-state" id="emptyState" hidden>
-      <div class="empty-state-icon" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-      </div>
-      <h3>Resep Tidak Ditemukan</h3>
-      <p>Coba kurangi kombinasi filter bahan atau pilih rentang waktu masak yang lebih longgar.</p>
-      <button type="button" class="btn btn-primary" id="emptyResetBtn">Tampilkan Semua Resep</button>
-    </div>
       </section>
 
       <!-- 10. Latest Article -->
@@ -354,7 +224,6 @@
           <h4 class="footer-heading">Halaman</h4>
           <ul class="footer-links">
             <li><a href="beranda.html">Katalog Resep</a></li>
-            <li><a href="tentang.html">Tentang &amp; Gizi Seimbang</a></li>
             <li><a href="peserta.html">Tim Kelompok 8</a></li>
             <li><a href="contact.html">Kontak &amp; Request Resep</a></li>
           </ul>

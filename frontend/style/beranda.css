@@ -2169,47 +2169,6 @@
   font-weight: 800;
 }
 
-/* Hasil Recook */
-.recook-gallery {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.recook-item {
-  display: block;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 1;
-  background: var(--clr-surface);
-}
-
-.recook-item img,
-.recook-gallery > img {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--radius-md);
-  object-fit: cover;
-  transition: transform var(--transition-med);
-}
-
-.recook-item:hover img {
-  transform: scale(1.06);
-}
-
-/* Resep Komunitas */
-.home-block.catalog-main {
-  padding-block: 0;
-}
-
-.home-block .category-strip {
-  margin-bottom: 18px;
-  padding-inline: 0;
-}
-
 @media (max-width: 900px) {
   .ingredient-tiles,
   .recook-gallery {
