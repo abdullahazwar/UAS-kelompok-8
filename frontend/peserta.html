@@ -12,20 +12,15 @@
   <header class="site-header">
     <div class="header-top"><div class="container header-top__inner">
       <a href="beranda.html" class="brand-logo"><span class="brand-mark">dn.</span><span class="brand-text"><span class="brand-title">Dapur Nusantara</span><span class="brand-subtitle">Resep yang bercerita</span></span></a>
-      <form class="header-search" action="beranda.html" method="get" role="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" name="q" maxlength="80" placeholder="Cari resep atau bahan masakan..." aria-label="Cari resep atau bahan masakan" />
-        <button type="submit" class="header-search__submit">Cari</button>
-      </form>
-      <div class="header-top__actions"><a href="contact.html" class="button button--white">Masuk / Daftar</a></div>
+      <div class="header-top__actions">
+        <div class="header-search-compact" id="headerSearch"><button type="button" class="header-icon-btn header-search-toggle" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchForm" aria-label="Buka pencarian resep dan bahan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><form class="header-search header-search--compact" id="headerSearchForm" action="bahan.html" method="get" role="search"><input type="search" name="cari" maxlength="80" placeholder="Cari resep atau bahan masakan..." aria-label="Cari resep atau bahan masakan" /><button type="submit" class="header-search__submit">Cari</button></form></div>
+        <a href="contact.html" class="button button--white">Masuk / Daftar</a>
+      </div>
     </div></div>
     <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="beranda.html" class="nav-link">Beranda</a></li>
-        <li><a href="beranda.html#katalogResep" class="nav-link">Resep Masakan</a></li>
-        <li><a href="peserta.html" class="nav-link active" aria-current="page">Tim Kelompok</a></li>
-        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+        <li><a href="beranda.html" class="nav-link">Beranda</a></li><li><a href="bahan.html" class="nav-link">Bahan Makanan</a></li><li><a href="kuliner.html" class="nav-link">Kuliner</a></li><li><a href="nutrisi.html" class="nav-link">Nutrisi</a></li><li><a href="tips.html" class="nav-link">Tips</a></li><li><a href="peserta.html" class="nav-link active" aria-current="page">Tim Kelompok</a></li><li><a href="contact.html" class="nav-link">Kontak</a></li>
       </ul>
     </div></nav>
   </header>

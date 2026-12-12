@@ -13,27 +13,22 @@
   <header class="site-header">
     <div class="header-top"><div class="container header-top__inner">
       <a href="beranda.html" class="brand-logo" data-portal-view="home"><span class="brand-mark">dn.</span><span class="brand-text"><span class="brand-title">Dapur Nusantara</span><span class="brand-subtitle">Resep yang bercerita</span></span></a>
-      <form class="header-search" id="heroSearchForm" role="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-        <input type="search" id="recipeSearchInput" maxlength="80" placeholder="Cari resep atau bahan masakan..." aria-label="Cari resep atau bahan masakan" />
-        <button type="button" class="header-search__clear" id="searchClearBtn" aria-label="Hapus kata kunci" hidden>×</button>
-        <button type="submit" class="header-search__submit">Cari</button>
-      </form>
       <div class="header-top__actions">
-        <button type="button" class="header-icon-btn" data-portal-search aria-label="Cari resep dari bahan">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16l-6 7v5l-4-2v-3L4 6z"/></svg>
-        </button>
+        <div class="header-search-compact" id="headerSearch">
+          <button type="button" class="header-icon-btn header-search-toggle" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchForm" aria-label="Buka pencarian resep dan bahan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+          <form class="header-search header-search--compact" id="headerSearchForm" action="bahan.html" method="get" role="search"><input type="search" name="cari" maxlength="80" placeholder="Cari resep atau bahan masakan..." aria-label="Cari resep atau bahan masakan" /><button type="submit" class="header-search__submit">Cari</button></form>
+        </div>
         <a href="contact.html" class="button button--white">Masuk / Daftar</a>
       </div>
     </div></div>
     <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <ul class="nav-links" id="navLinks">
-        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown" id="portal-menu-toggle" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="#portal-premium-head">Resep Teruji</a><a href="#home">Resep Terbaru</a><a href="#portal-popular-head">Resep Terpopuler</a><a href="#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Penulis Resep</h3><a href="#portal-official-head">Chef Official</a></section><section><h3>Bahan Pilihan</h3><a href="#bahan" data-portal-view="ingredients">Ayam · Telur</a><a href="#bahan" data-portal-view="ingredients">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="#home">Makanan Pembuka</a><a href="#home">Makanan Utama</a><a href="#home">Penutup · Camilan</a><a href="#home">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="#home">Goreng · Kukus</a><a href="#home">Panggang · Rebus</a><a href="#home">Bakar · Tumis</a></section></div></li>
-        <li><button type="button" class="nav-link" data-portal-view="ingredients">Bahan Makanan</button></li>
-        <li><button type="button" class="nav-link" data-portal-view="hero" data-portal-topic="Kuliner">Kuliner</button></li>
-        <li><button type="button" class="nav-link" data-portal-view="hero" data-portal-topic="Nutrisi">Nutrisi</button></li>
-        <li><button type="button" class="nav-link" data-portal-view="tips">Tips</button></li>
+        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown active" id="portal-menu-toggle" aria-current="page" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="#portal-premium-head">Resep Teruji</a><a href="#home">Resep Terbaru</a><a href="#portal-popular-head">Resep Terpopuler</a><a href="#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Penulis Resep</h3><a href="peserta.html">Chef Official</a></section><section><h3>Bahan Pilihan</h3><a href="bahan.html?bahan=Ayam">Ayam · Telur</a><a href="bahan.html?bahan=Tahu">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="#home">Makanan Pembuka</a><a href="#home">Makanan Utama</a><a href="#home">Penutup · Camilan</a><a href="#home">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="#home">Goreng · Kukus</a><a href="#home">Panggang · Rebus</a><a href="#home">Bakar · Tumis</a></section></div></li>
+        <li><a href="bahan.html" class="nav-link">Bahan Makanan</a></li>
+        <li><a href="kuliner.html" class="nav-link">Kuliner</a></li>
+        <li><a href="nutrisi.html" class="nav-link">Nutrisi</a></li>
+        <li><a href="tips.html" class="nav-link">Tips</a></li>
         <li><a href="peserta.html" class="nav-link">Tim Kelompok</a></li>
         <li><a href="contact.html" class="nav-link">Kontak</a></li>
       </ul>
@@ -70,14 +65,14 @@
 
       <!-- 5. Ingredient -->
       <section class="home-block home-ingredients container" aria-labelledby="portal-ingredient-head">
-        <div class="portal-section-head"><h2 id="portal-ingredient-head">Masak dari Bahan</h2><a href="#bahan" data-portal-view="ingredients">Lihat Semua →</a></div>
+        <div class="portal-section-head"><h2 id="portal-ingredient-head">Masak dari Bahan</h2><a href="bahan.html">Lihat Semua →</a></div>
         <div class="ingredient-tiles">
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Ayam"><img src="./assets/recipes/ayam-betutu.png" alt="" loading="lazy" /><span>Ayam</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Daging Sapi"><img src="./assets/recipes/rendang.png" alt="" loading="lazy" /><span>Daging Sapi</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Ikan"><img src="./assets/recipes/sate-lilit.png" alt="" loading="lazy" /><span>Ikan</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Tahu"><img src="./assets/recipes/tempe-orek.png" alt="" loading="lazy" /><span>Tahu &amp; Tempe</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Telur"><img src="./assets/recipes/nasi-goreng.png" alt="" loading="lazy" /><span>Telur</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Sayuran"><img src="./assets/recipes/sayur-asem.png" alt="" loading="lazy" /><span>Sayuran</span></button>
+          <a class="ingredient-tile" href="bahan.html?bahan=Ayam"><img src="./assets/recipes/ayam-betutu.png" alt="" loading="lazy" /><span>Ayam</span></a>
+          <a class="ingredient-tile" href="bahan.html?bahan=Daging%20Sapi"><img src="./assets/recipes/rendang.png" alt="" loading="lazy" /><span>Daging Sapi</span></a>
+          <a class="ingredient-tile" href="bahan.html?bahan=Ikan"><img src="./assets/recipes/sate-lilit.png" alt="" loading="lazy" /><span>Ikan</span></a>
+          <a class="ingredient-tile" href="bahan.html?bahan=Tahu"><img src="./assets/recipes/tempe-orek.png" alt="" loading="lazy" /><span>Tahu &amp; Tempe</span></a>
+          <a class="ingredient-tile" href="bahan.html?bahan=Telur"><img src="./assets/recipes/nasi-goreng.png" alt="" loading="lazy" /><span>Telur</span></a>
+          <a class="ingredient-tile" href="bahan.html?bahan=Sayuran"><img src="./assets/recipes/sayur-asem.png" alt="" loading="lazy" /><span>Sayuran</span></a>
         </div>
       </section>
 
@@ -101,14 +96,11 @@
 
       <!-- 10. Latest Article -->
       <section class="home-block container" aria-labelledby="portal-article-head">
-        <div class="portal-section-head"><h2 id="portal-article-head">Artikel Terbaru</h2><a href="#tips" data-portal-view="tips">Lihat Semua →</a></div>
+        <div class="portal-section-head"><h2 id="portal-article-head">Artikel Terbaru</h2><a href="tips.html">Lihat Semua →</a></div>
         <div class="portal-article-grid" id="portal-latest-articles"></div>
       </section>
     </div>
 
-  <section class="portal-view" id="portal-ingredients" hidden><div class="container portal-page"><nav class="portal-breadcrumb"><button data-portal-view="home">Home</button><span>›</span><span>Bahan</span></nav><header class="portal-heading"><span class="portal-eyebrow">MASAK DARI ISI DAPUR</span><h1>Bahan Makanan</h1><p>Pilih bahan yang tersedia. Temukan resep yang cocok untuk dapurmu.</p></header><div class="portal-ingredient-layout"><aside class="portal-filter"><label class="portal-search"><span aria-hidden="true">⌕</span><input type="search" id="portal-ingredient-search" placeholder="Bahan apa yang kamu punya?" aria-label="Cari bahan"></label><div id="portal-ingredient-list"></div></aside><section><div class="portal-section-head"><h2>Resep dari bahannya</h2><span id="portal-result-count"></span></div><div id="portal-ingredient-results" class="portal-recipe-grid"></div><div class="portal-empty" id="portal-empty"><span>✳</span><h3>Punya bahan apa di kulkas?</h3><p>Pilih bahan di samping untuk menemukan resep yang cocok.</p></div></section></div></div></section>
-  <section class="portal-view" id="portal-tips" hidden><div class="container portal-page"><header class="portal-heading"><span class="portal-eyebrow">CATATAN DARI DAPUR</span><h1>Tips &amp; Cerita</h1><p>Trik sederhana dan inspirasi untuk menemani waktu memasak.</p></header><div class="portal-article-grid" id="portal-tips-grid"></div></div></section>
-  <section class="portal-view" id="portal-hero" hidden><div class="portal-hero"><div class="portal-hero__image" id="portal-hero-image"></div><button class="portal-hero__arrow portal-hero__arrow--prev" id="portal-hero-prev" aria-label="Artikel sebelumnya">‹</button><button class="portal-hero__arrow portal-hero__arrow--next" id="portal-hero-next" aria-label="Artikel berikutnya">›</button><div class="portal-hero__shade"><div class="container portal-hero__copy"><span class="portal-eyebrow" id="portal-hero-topic">CERITA KULINER</span><h1 id="portal-hero-title"></h1><p id="portal-hero-description"></p><div id="portal-hero-dots"></div></div></div></div><div class="container portal-page"><header class="portal-heading"><h2>Bacaan pilihan</h2></header><div class="portal-article-grid" id="portal-feature-grid"></div></div></section>
   </main>
   <button type="button" id="portal-back-top" aria-label="Kembali ke atas">↑</button><aside class="portal-chat"><div id="portal-chat-greeting">Hai, ada yang bisa kami bantu? <button id="portal-chat-close" aria-label="Tutup pesan">×</button></div><button id="portal-chat-button" aria-label="Buka chat">☏</button></aside>
 
