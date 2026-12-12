@@ -1009,7 +1009,7 @@
       isPaused = false;
     });
 
-    if (slides.length < 2) return;
+   return;
 
     setInterval(() => {
       if (isPaused || isTransitioning || state.activeModalRecipeId || state.cooking.recipeId) return;
