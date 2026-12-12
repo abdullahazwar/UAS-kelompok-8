@@ -47,11 +47,11 @@
   --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   --font-display: Georgia, Cambria, "Times New Roman", Times, serif;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-pill: 9999px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 8px;
 
   /* Layout & Transitions */
   --container-max: 1240px;
@@ -179,13 +179,13 @@ a {
   background-color: var(--clr-navy);
   color: var(--clr-cream);
   border: 1.5px solid var(--clr-navy);
-  box-shadow: 0 6px 16px rgba(var(--rgb-navy), 0.18);
+  box-shadow: none;
 }
 
 .btn-primary:hover {
   background-color: var(--clr-indigo);
   border-color: var(--clr-navy);
-  box-shadow: 0 8px 20px rgba(var(--rgb-navy), 0.22);
+  box-shadow: none;
 }
 
 .btn-secondary {
@@ -2797,4 +2797,26 @@ a {
 
 .card-pill--accent {
   border: none;
+}
+.hero-search-form {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.quick-pill {
+  padding: 3px 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.quick-pill:hover {
+  text-decoration: underline;
+}
+
+.hero-showcase-tag {
+  display: none;
 }
