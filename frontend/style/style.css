@@ -700,10 +700,10 @@ a {
 
 .filter-panel {
   background-color: var(--bg-card);
-  border: 1.5px solid var(--border-subtle);
+ border: none;
   border-radius: var(--radius-lg);
   padding: 20px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   margin-bottom: 24px;
 }
 
