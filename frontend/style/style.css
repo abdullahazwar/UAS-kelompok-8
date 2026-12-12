@@ -902,7 +902,7 @@ a {
 
 .recipe-card {
   background-color: var(--bg-card);
-  border: 1.5px solid var(--border-subtle);
+  border: none;
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
