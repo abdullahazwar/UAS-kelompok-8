@@ -632,8 +632,8 @@ a {
    Category Strip (Dapur Umami Style Horizontal Categories)
    ========================================================================== */
 .category-strip-section {
-  background-color: var(--bg-surface-soft);
-  border-bottom: 1.5px solid var(--border-subtle);
+  background-color: transparent;
+ border-bottom: none;
   padding: 12px 0;
   overflow: hidden;
 }
@@ -662,7 +662,7 @@ a {
   padding: 10px 16px;
   border-radius: var(--radius-pill);
   background-color: var(--clr-cream);
-  border: 1.5px solid var(--border-subtle);
+  border: none;
   color: var(--clr-navy);
   font-size: 0.88rem;
   font-weight: 700;
