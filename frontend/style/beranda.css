@@ -249,8 +249,7 @@
   cursor: pointer;
 }
 .portal-recipe-card h3:hover { color: var(--color-primary); }
-.portal-recipe-card__meta,
-.portal-recipe-card__footer {
+.portal-recipe-card__meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -258,21 +257,6 @@
   font-size: 0.72rem;
 }
 .portal-recipe-card__meta span:first-child { color: #7A5600; font-weight: 750; }
-.portal-recipe-card__footer {
-  margin-top: 10px;
-  padding-top: 9px;
-  border-top: 1px solid var(--color-border);
-}
-.portal-recipe-card__footer button {
-  width: 31px;
-  height: 31px;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: #FFFFFF;
-  color: var(--color-primary);
-  font-size: 1.1rem;
-}
-.portal-recipe-card__footer button[aria-pressed="true"] { background: #FFF0F1; }
 
 .portal-view { min-height: 65vh; }
 .portal-page { padding-top: 27px; padding-bottom: 70px; }
@@ -465,8 +449,7 @@
   .portal-recipe-card__author { padding: 8px; font-size: 0.62rem; }
   .portal-recipe-card__body { padding: 9px; }
   .portal-recipe-card h3 { font-size: 0.75rem; }
-  .portal-recipe-card__meta,
-  .portal-recipe-card__footer { font-size: 0.62rem; }
+  .portal-recipe-card__meta { font-size: 0.62rem; }
   .portal-article-grid { grid-template-columns: 1fr; }
   .portal-article-card { display: grid; grid-template-columns: 38% 1fr; }
   .portal-article-card > img { height: 100%; min-height: 145px; aspect-ratio: auto; }

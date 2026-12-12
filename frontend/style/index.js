@@ -937,11 +937,8 @@
       { title: "Hangatnya semangkuk soto ayam", category: "Cerita Kuliner", text: "Kaldu kaya rasa dan racikan pelengkap di setiap daerah.", image: "soto-lamongan.png" },
       { title: "Nasi goreng, menu rumahan yang tak pernah salah", category: "Tips Praktis", text: "Sisa nasi bisa menjadi sajian penuh rasa dengan bahan sederhana.", image: "nasi-goreng.png" },
     ];
-    let saved;
-    try { saved = new Set(JSON.parse(localStorage.getItem("portalBookmarks") || "[]")); }
-    catch (_error) { saved = new Set(); }
     const author = (index) => `./assets/recipes/peserta/${authors[index % authors.length]}`;
-    const card = (recipe, index) => `<article class="portal-recipe-card"><div class="portal-recipe-card__author"><img src="${escapeHtml(author(index))}" alt="" loading="lazy">${escapeHtml(recipe.author || "Dapur Nusantara")} <span aria-label="Terverifikasi">✓</span></div><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"><b>${index % 4 + 1}</b></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(Number(recipe.rating).toFixed(1))}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div><div class="portal-recipe-card__footer"><span>◉ ${escapeHtml(recipe.popularity || 0)} dilihat</span><button type="button" data-portal-bookmark="${escapeHtml(recipe.id)}" aria-pressed="${saved.has(recipe.id)}" aria-label="Simpan resep">${saved.has(recipe.id) ? "♥" : "♡"}</button></div></div></article>`;
+    const card = (recipe, index) => `<article class="portal-recipe-card"><div class="portal-recipe-card__author"><img src="${escapeHtml(author(index))}" alt="" loading="lazy">${escapeHtml(recipe.author || "Dapur Nusantara")} <span aria-label="Terverifikasi">✓</span></div><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(Number(recipe.rating).toFixed(1))}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`;
     const articleCard = (article) => `<article class="portal-article-card"><img src="${escapeHtml(asset(article.image))}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`;
     const promoData = [
       { title: "Hangatkan hari dengan rasa rumah", image: "rendang.png", tag: "CERITA DARI SUMATERA", id: "rendang-minang" },
@@ -978,14 +975,6 @@
       document.querySelectorAll("[data-portal-promo]").forEach((dot, index) => dot.classList.toggle("is-active", i === index));
     };
     document.addEventListener("click", (event) => {
-      const bookmark = event.target.closest("[data-portal-bookmark]");
-      if (bookmark) {
-        const id = bookmark.dataset.portalBookmark;
-        if (saved.has(id)) saved.delete(id); else saved.add(id);
-        try { localStorage.setItem("portalBookmarks", JSON.stringify([...saved])); } catch (_error) {}
-        document.querySelectorAll(`[data-portal-bookmark="${CSS.escape(id)}"]`).forEach((button) => { button.textContent = saved.has(id) ? "♥" : "♡"; button.setAttribute("aria-pressed", String(saved.has(id))); });
-        return;
-      }
       const openTarget = event.target.closest("[data-open-recipe]");
       if (openTarget && !openTarget.closest("#recipeGrid")) {
         openRecipeModal(openTarget.dataset.openRecipe);
