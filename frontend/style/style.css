@@ -341,7 +341,7 @@ a {
   position: relative;
   overflow: hidden;
   overflow: clip;
-  background: linear-gradient(140deg, var(--clr-navy) 0%, rgba(var(--rgb-navy), 0.94) 55%, var(--clr-indigo) 100%);
+  background: var(--clr-navy);
   color: var(--clr-cream);
   padding: 46px 0 38px;
 }
@@ -352,6 +352,7 @@ a {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  display: none;
 }
 
 .hero-section::before {
@@ -549,6 +550,7 @@ a {
   z-index: 1;
   visibility: hidden;
   pointer-events: none;
+  display: none;
 }
 
 .hero-showcase-media.is-sliding .hero-slide-current {
