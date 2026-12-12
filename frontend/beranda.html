@@ -19,7 +19,12 @@
         <button type="button" class="header-search__clear" id="searchClearBtn" aria-label="Hapus kata kunci" hidden>×</button>
         <button type="submit" class="header-search__submit">Cari</button>
       </form>
-      <div class="header-top__actions"><a href="contact.html" class="button button--white">Masuk / Daftar</a></div>
+      <div class="header-top__actions">
+        <button type="button" class="header-icon-btn" data-portal-search aria-label="Cari resep dari bahan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16l-6 7v5l-4-2v-3L4 6z"/></svg>
+        </button>
+        <a href="contact.html" class="button button--white">Masuk / Daftar</a>
+      </div>
     </div></div>
     <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -68,12 +73,12 @@
       <section class="home-block home-ingredients container" aria-labelledby="portal-ingredient-head">
         <div class="portal-section-head"><h2 id="portal-ingredient-head">Masak dari Bahan</h2><a href="#bahan" data-portal-view="ingredients">Lihat Semua →</a></div>
         <div class="ingredient-tiles">
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients"><img src="./assets/recipes/ayam-betutu.png" alt="" loading="lazy" /><span>Ayam</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients"><img src="./assets/recipes/rendang.png" alt="" loading="lazy" /><span>Daging Sapi</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients"><img src="./assets/recipes/sate-lilit.png" alt="" loading="lazy" /><span>Ikan</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients"><img src="./assets/recipes/tempe-orek.png" alt="" loading="lazy" /><span>Tahu &amp; Tempe</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients"><img src="./assets/recipes/nasi-goreng.png" alt="" loading="lazy" /><span>Telur</span></button>
-          <button type="button" class="ingredient-tile" data-portal-view="ingredients"><img src="./assets/recipes/sayur-asem.png" alt="" loading="lazy" /><span>Sayuran</span></button>
+          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Ayam"><img src="./assets/recipes/ayam-betutu.png" alt="" loading="lazy" /><span>Ayam</span></button>
+          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Daging Sapi"><img src="./assets/recipes/rendang.png" alt="" loading="lazy" /><span>Daging Sapi</span></button>
+          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Ikan"><img src="./assets/recipes/sate-lilit.png" alt="" loading="lazy" /><span>Ikan</span></button>
+          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Tahu"><img src="./assets/recipes/tempe-orek.png" alt="" loading="lazy" /><span>Tahu &amp; Tempe</span></button>
+          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Telur"><img src="./assets/recipes/nasi-goreng.png" alt="" loading="lazy" /><span>Telur</span></button>
+          <button type="button" class="ingredient-tile" data-portal-view="ingredients" data-ingredient-preset="Sayuran"><img src="./assets/recipes/sayur-asem.png" alt="" loading="lazy" /><span>Sayuran</span></button>
         </div>
       </section>
 
@@ -99,12 +104,12 @@
       <section class="home-block home-recook container" aria-labelledby="portal-recook-head">
         <div class="portal-section-head"><h2 id="portal-recook-head">Hasil Recook Sobat Dapur</h2></div>
         <div class="recook-gallery">
-          <img src="./assets/recipes/klepon.png" alt="Recook klepon" loading="lazy" />
-          <img src="./assets/recipes/coto-makassar.png" alt="Recook coto Makassar" loading="lazy" />
-          <img src="./assets/recipes/gado-gado.png" alt="Recook gado-gado" loading="lazy" />
-          <img src="./assets/recipes/rawon.png" alt="Recook rawon" loading="lazy" />
-          <img src="./assets/recipes/soto-lamongan.png" alt="Recook soto Lamongan" loading="lazy" />
-          <img src="./assets/recipes/mie-aceh.png" alt="Recook mie Aceh" loading="lazy" />
+          <button type="button" class="recook-item" data-open-recipe="klepon-pandan-gula-merah" aria-label="Lihat resep Klepon Pandan Gula Merah"><img src="./assets/recipes/klepon.png" alt="Recook klepon" loading="lazy" /></button>
+          <button type="button" class="recook-item" data-open-recipe="coto-makassar" aria-label="Lihat resep Coto Makassar Kuah Kacang"><img src="./assets/recipes/coto-makassar.png" alt="Recook coto Makassar" loading="lazy" /></button>
+          <button type="button" class="recook-item" data-open-recipe="gado-gado-siram" aria-label="Lihat resep Gado-Gado Siram Bumbu Kacang"><img src="./assets/recipes/gado-gado.png" alt="Recook gado-gado" loading="lazy" /></button>
+          <button type="button" class="recook-item" data-open-recipe="rawon-surabaya" aria-label="Lihat resep Rawon Daging Kluwek Surabaya"><img src="./assets/recipes/rawon.png" alt="Recook rawon" loading="lazy" /></button>
+          <button type="button" class="recook-item" data-open-recipe="soto-ayam-lamongan" aria-label="Lihat resep Soto Ayam Lamongan Koya Gurih"><img src="./assets/recipes/soto-lamongan.png" alt="Recook soto Lamongan" loading="lazy" /></button>
+          <button type="button" class="recook-item" data-open-recipe="mie-goreng-aceh" aria-label="Lihat resep Mie Goreng Aceh Daging Rempah"><img src="./assets/recipes/mie-aceh.png" alt="Recook mie Aceh" loading="lazy" /></button>
         </div>
       </section>
 
