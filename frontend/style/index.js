@@ -801,90 +801,7 @@
   /* ------------------------------------------------------------------------
      Shared Navigation & Badges
      ------------------------------------------------------------------------ */
-  function setupNavigation() {
-    const toggleBtn = document.getElementById("navToggle");
-    const navLinks = document.getElementById("navLinks");
-    const menuToggle = document.getElementById("portal-menu-toggle");
-    const megaMenu = document.getElementById("portal-mega-menu");
-    const searchWrap = document.getElementById("headerSearch");
-    const searchToggle = document.getElementById("headerSearchToggle");
-    const searchForm = document.getElementById("headerSearchForm");
-    const searchInput = searchForm?.querySelector("input");
-
-    toggleBtn?.addEventListener("click", () => {
-      const isOpen = navLinks?.classList.toggle("open") || false;
-      toggleBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-    menuToggle?.addEventListener("click", () => {
-      if (!megaMenu) return;
-      megaMenu.hidden = !megaMenu.hidden;
-      menuToggle.setAttribute("aria-expanded", String(!megaMenu.hidden));
-    });
-    searchToggle?.addEventListener("click", () => {
-      const isOpen = searchWrap.classList.toggle("is-open");
-      searchToggle.setAttribute("aria-expanded", String(isOpen));
-      if (isOpen) requestAnimationFrame(() => searchInput?.focus());
-      else searchInput?.blur();
-    });
-    document.addEventListener("click", (event) => {
-      if (megaMenu && !event.target.closest(".nav-recipes")) {
-        megaMenu.hidden = true;
-        menuToggle?.setAttribute("aria-expanded", "false");
-      }
-      if (searchWrap && !searchWrap.contains(event.target)) {
-        searchWrap.classList.remove("is-open");
-        searchToggle?.setAttribute("aria-expanded", "false");
-      }
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      if (megaMenu) megaMenu.hidden = true;
-      menuToggle?.setAttribute("aria-expanded", "false");
-      searchWrap?.classList.remove("is-open");
-      searchToggle?.setAttribute("aria-expanded", "false");
-      navLinks?.classList.remove("open");
-      toggleBtn?.setAttribute("aria-expanded", "false");
-    });
-    document.getElementById("portal-chat-close")?.addEventListener("click", () => { document.getElementById("portal-chat-greeting").hidden = true; });
-    document.getElementById("portal-chat-button")?.addEventListener("click", () => { document.getElementById("portal-chat-greeting").hidden = !document.getElementById("portal-chat-greeting").hidden; });
-    const backTop = document.getElementById("portal-back-top");
-    if (backTop) {
-      window.addEventListener("scroll", () => backTop.classList.toggle("visible", window.scrollY > 300), { passive: true });
-      backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    }
-    const header = document.querySelector(".site-header");
-    if (header) {
-      let ticking = false;
-      const update = () => {
-        header.classList.toggle("is-compact", window.scrollY > 24);
-        ticking = false;
-      };
-      update();
-      window.addEventListener("scroll", () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      }, { passive: true });
-    }
-    setupRecipePortal();
-  }
-
   function setupStandalonePortalPages() {
-    const articleData = [
-      { title: "Klepon, si hijau mungil dengan kejutan manis", category: "Cerita Kuliner", text: "Jajanan pasar sederhana yang menyimpan cerita panjang tentang tradisi dan kebersamaan.", image: "klepon.png" },
-      { title: "Menyusuri jejak rasa mi Aceh", category: "Jelajah Rasa", text: "Rempah yang berani dan mi kenyal membuat hidangan ini selalu istimewa.", image: "mie-aceh.png" },
-      { title: "Rahasia bumbu rendang yang kaya rasa", category: "Dapur & Teknik", text: "Kenali rempah dan proses memasak perlahan yang mengubah bahan sederhana.", image: "rendang.png" },
-      { title: "Isi piring berwarna dengan gado-gado", category: "Nutrisi", text: "Paduan sayuran, protein, dan saus kacang untuk makan yang seimbang.", image: "gado-gado.png" },
-      { title: "Hangatnya semangkuk soto ayam", category: "Cerita Kuliner", text: "Kaldu kaya rasa dan racikan pelengkap di setiap daerah.", image: "soto-lamongan.png" },
-      { title: "Nasi goreng, menu rumahan yang tak pernah salah", category: "Tips Praktis", text: "Sisa nasi bisa menjadi sajian penuh rasa dengan bahan sederhana.", image: "nasi-goreng.png" },
-    ];
-    const articleCard = (article) => `<article class="portal-article-card"><img src="./assets/recipes/${escapeHtml(article.image)}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`;
-    const tipsGrid = document.getElementById("portal-tips-grid");
-    if (tipsGrid) tipsGrid.innerHTML = articleData.map(articleCard).join("");
-    const featureGrid = document.getElementById("portal-feature-grid");
-    if (featureGrid) featureGrid.innerHTML = articleData.slice(0, 3).map(articleCard).join("");
-
     const ingredientList = document.getElementById("portal-ingredient-list");
     if (ingredientList) {
       const ingredients = ["Ayam", "Telur", "Tahu", "Tempe", "Kentang", "Daging Sapi", "Ikan", "Santan", "Cabai", "Sayuran", "Beras & Mie", "Bawang", "Kelapa", "Tepung"];
@@ -911,6 +828,56 @@
       function ingredientRow(name) {
         return `<label class="portal-ingredient"><img src="./assets/ingredients/${ingredientImages[name]}.svg" alt="" loading="lazy"><span>${escapeHtml(name)}</span><input type="checkbox" value="${escapeHtml(name)}" aria-label="Pilih ${escapeHtml(name)}"></label>`;
       }
+    }
+
+    const articleData = [
+      { title: "Klepon, si hijau mungil dengan kejutan manis", category: "Cerita Kuliner", text: "Jajanan pasar sederhana yang menyimpan cerita panjang tentang tradisi dan kebersamaan.", image: "klepon.png" },
+      { title: "Menyusuri jejak rasa mi Aceh", category: "Jelajah Rasa", text: "Rempah yang berani dan mi kenyal membuat hidangan ini selalu istimewa.", image: "mie-aceh.png" },
+      { title: "Rahasia bumbu rendang yang kaya rasa", category: "Dapur & Teknik", text: "Kenali rempah dan proses memasak perlahan yang mengubah bahan sederhana.", image: "rendang.png" },
+      { title: "Isi piring berwarna dengan gado-gado", category: "Nutrisi", text: "Paduan sayuran, protein, dan saus kacang untuk makan yang seimbang.", image: "gado-gado.png" },
+      { title: "Pilih lauk berprotein untuk menu harian", category: "Nutrisi", text: "Telur, tempe, ikan, dan kacang-kacangan membantu melengkapi kebutuhan protein keluarga.", image: "sate-lilit.png" },
+      { title: "Tambah sayur dan buah dalam piring", category: "Nutrisi", text: "Warna dan jenis bahan yang beragam membantu menu harian lebih seimbang.", image: "sayur-asem.png" },
+      { title: "Hangatnya semangkuk soto ayam", category: "Cerita Kuliner", text: "Kaldu kaya rasa dan racikan pelengkap di setiap daerah.", image: "soto-lamongan.png" },
+      { title: "Simpan rempah agar aromanya awet", category: "Tips Praktis", text: "Letakkan rempah kering di wadah rapat, jauh dari panas dan kelembapan.", image: "rawon.png" },
+      { title: "Siapkan bahan sebelum mulai memasak", category: "Tips Praktis", text: "Cuci, potong, dan ukur bahan lebih dulu agar proses memasak rapi dan lancar.", image: "nasi-goreng.png" },
+      { title: "Jaga talenan tetap bersih", category: "Tips Praktis", text: "Pisahkan talenan bahan mentah dan siap santap untuk menjaga kebersihan dapur.", image: "gado-gado.png" },
+    ];
+    const articleCard = (article) => `<article class="portal-article-card"><img src="./assets/recipes/${escapeHtml(article.image)}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`;
+    const hero = document.getElementById("portal-hero");
+    const heroTitle = document.getElementById("portal-hero-title");
+    if (hero && heroTitle) {
+      const topic = hero.dataset.heroTopic;
+      const picks = topic === "Nutrisi"
+        ? articleData.filter((article) => article.category === "Nutrisi")
+        : articleData.filter((article) => article.category.includes("Kuliner") || article.category === "Jelajah Rasa");
+      let active = 0;
+      const paintHero = () => {
+        const article = picks[active];
+        heroTitle.textContent = article.title;
+        document.getElementById("portal-hero-description").textContent = article.text;
+        document.getElementById("portal-hero-topic").textContent = article.category.toLocaleUpperCase("id");
+        document.getElementById("portal-hero-image").style.backgroundImage = `url("./assets/recipes/${article.image}")`;
+        document.getElementById("portal-hero-dots").innerHTML = picks.map((_, index) => `<button class="portal-dot${index === active ? " is-active" : ""}" data-hero-slide="${index}" aria-label="Artikel ${index + 1}"></button>`).join("");
+      };
+      hero.querySelector("#portal-hero-prev")?.addEventListener("click", () => { active = (active - 1 + picks.length) % picks.length; paintHero(); });
+      hero.querySelector("#portal-hero-next")?.addEventListener("click", () => { active = (active + 1) % picks.length; paintHero(); });
+      hero.querySelector("#portal-hero-dots")?.addEventListener("click", (event) => {
+        const dot = event.target.closest("[data-hero-slide]");
+        if (dot) { active = Number(dot.dataset.heroSlide); paintHero(); }
+      });
+      paintHero();
+    }
+    const tipsGrid = document.getElementById("portal-tips-grid");
+    if (tipsGrid) tipsGrid.innerHTML = articleData.filter((article) => article.category === "Tips Praktis").map(articleCard).join("");
+    const kulinerGrid = document.getElementById("kuliner-article-grid");
+    if (kulinerGrid) kulinerGrid.innerHTML = articleData.filter((article) => article.category.includes("Kuliner") || article.category === "Jelajah Rasa").map(articleCard).join("");
+    const nutrisiGrid = document.getElementById("nutrisi-article-grid");
+    if (nutrisiGrid) nutrisiGrid.innerHTML = articleData.filter((article) => article.category === "Nutrisi").map(articleCard).join("");
+    const featureGrid = document.getElementById("portal-feature-grid");
+    if (featureGrid) {
+      const topic = document.querySelector("[data-hero-topic]")?.dataset.heroTopic;
+      const list = topic === "Nutrisi" ? articleData.filter((article) => article.category === "Nutrisi") : articleData.filter((article) => article.category.includes("Kuliner") || article.category === "Jelajah Rasa");
+      featureGrid.innerHTML = list.map(articleCard).join("");
     }
   }
 
@@ -939,7 +906,6 @@
     ];
     const author = (index) => `./assets/recipes/peserta/${authors[index % authors.length]}`;
     const card = (recipe, index) => `<article class="portal-recipe-card"><div class="portal-recipe-card__author"><img src="${escapeHtml(author(index))}" alt="" loading="lazy">${escapeHtml(recipe.author || "Dapur Nusantara")} <span aria-label="Terverifikasi">✓</span></div><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(Number(recipe.rating).toFixed(1))}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`;
-    const articleCard = (article) => `<article class="portal-article-card"><img src="${escapeHtml(asset(article.image))}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`;
     const promoData = [
       { title: "Hangatkan hari dengan rasa rumah", image: "rendang.png", tag: "CERITA DARI SUMATERA", id: "rendang-minang" },
       { title: "Ada cerita di setiap suapan", image: "klepon.png", tag: "MANISNYA TRADISI", id: "klepon-pandan-gula-merah" },
@@ -954,7 +920,7 @@
     const premiumTrack = document.getElementById("portal-premium");
     if (premiumTrack) premiumTrack.innerHTML = [...recipes].sort((a, b) => b.rating - a.rating).slice(0, 6).map(card).join("");
     const latestArticles = document.getElementById("portal-latest-articles");
-    if (latestArticles) latestArticles.innerHTML = articles.slice(0, 3).map(articleCard).join("");
+    if (latestArticles) latestArticles.innerHTML = articles.slice(0, 3).map((article) => `<article class="portal-article-card"><img src="${escapeHtml(asset(article.image))}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`).join("");
     const updateIngredients = () => {
       const search = document.getElementById("portal-ingredient-search");
       const resultCount = document.getElementById("portal-result-count");
@@ -1772,8 +1738,8 @@
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     loadInitialState();
-    setupNavigation();
     setupStandalonePortalPages();
+    if (document.querySelector(".portal-home-extra")) setupRecipePortal();
     setupCatalogPage();
     setupRecipeModal();
     setupCookingMode();

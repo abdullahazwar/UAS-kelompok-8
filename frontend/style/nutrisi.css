@@ -1,0 +1,3 @@
+#nutrisi .portal-hero { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+#nutrisi .portal-article-card { border-top: 3px solid #6F9C65; }
+#nutrisi .portal-article-card small { color: #52794B; }

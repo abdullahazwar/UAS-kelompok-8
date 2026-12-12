@@ -1,0 +1,6 @@
+/* Shared cards, article, and ingredient UI for the standalone portal pages. */
+@import url("./beranda.css");
+
+.portal-page { max-width: 1240px; }
+.portal-heading { max-width: 720px; }
+.portal-article-card { height: 100%; }

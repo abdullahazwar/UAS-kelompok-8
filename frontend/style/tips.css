@@ -1,0 +1,4 @@
+#portal-tips .portal-heading { padding: 24px 0 8px; }
+#portal-tips .portal-article-grid { align-items: stretch; }
+#portal-tips .portal-article-card { box-shadow: var(--shadow-soft); transition: transform var(--transition-fast); }
+#portal-tips .portal-article-card:hover { transform: translateY(-3px); }

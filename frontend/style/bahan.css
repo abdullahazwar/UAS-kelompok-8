@@ -1,0 +1,4 @@
+.portal-filter { top: 132px; }
+.portal-ingredient-group + .portal-ingredient-group { border-top: 1px solid var(--color-border); }
+.portal-ingredient { min-height: 52px; }
+.portal-empty { border: 1px dashed var(--color-border); border-radius: var(--radius-md); background: #fff; }
