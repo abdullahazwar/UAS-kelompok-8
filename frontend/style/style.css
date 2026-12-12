@@ -2721,3 +2721,80 @@ a {
 .section-subtitle--tight {
   margin-bottom: 16px;
 }
+/* Flat surfaces: content cards use spacing instead of frames and shadows. */
+.recipe-card {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.recipe-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.info-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 14px 0;
+}
+
+.swatch-card {
+  border: none;
+  border-radius: 0;
+}
+
+.form-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.nutrition-box {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 10px 4px;
+}
+
+.cook-card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.team-card {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.team-card--leader,
+.team-card--member {
+  background: var(--clr-navy);
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: none;
+}
+
+.team-card--leader::before,
+.team-card--member::before {
+  display: none;
+}
+
+.team-card--leader:hover,
+.team-card--member:hover {
+  transform: none;
+  box-shadow: none;
+}.recipe-meta-strip {
+  border-top: none;
+  padding-top: 0;
+}
+
+.card-pill--accent {
+  border: none;
+}
