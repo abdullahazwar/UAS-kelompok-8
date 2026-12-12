@@ -501,8 +501,8 @@ a {
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
-  background: rgba(var(--rgb-cream), 0.11);
-  border: 1.5px solid rgba(var(--rgb-periwinkle), 0.38);
+  background: transparent;
+  border: none;
   border-radius: var(--radius-xl);
   padding: 16px;
   -webkit-backdrop-filter: blur(8px);
