@@ -888,6 +888,7 @@
     const ingredientList = document.getElementById("portal-ingredient-list");
     if (ingredientList) {
       const ingredients = ["Ayam", "Telur", "Tahu", "Tempe", "Kentang", "Daging Sapi", "Ikan", "Santan", "Cabai", "Sayuran", "Beras & Mie", "Bawang", "Kelapa", "Tepung"];
+      const ingredientImages = { "Ayam": "ayam", "Telur": "telur", "Tahu": "tahu", "Tempe": "tempe", "Kentang": "kentang", "Daging Sapi": "daging-sapi", "Ikan": "ikan", "Santan": "santan", "Cabai": "cabai", "Sayuran": "sayuran", "Beras & Mie": "beras-mie", "Bawang": "bawang", "Kelapa": "kelapa", "Tepung": "tepung" };
       ingredientList.innerHTML = `<section class="portal-ingredient-group"><h3>Bahan Populer</h3>${ingredients.slice(0, 5).map(ingredientRow).join("")}</section><section class="portal-ingredient-group"><h3>Bahan A–Z</h3>${[...ingredients.slice(5)].sort((a,b) => a.localeCompare(b,"id")).map(ingredientRow).join("")}</section>`;
       const input = document.getElementById("portal-ingredient-search");
       const update = () => {
@@ -906,11 +907,10 @@
       if (preset) ingredientList.querySelectorAll("input").forEach((box) => { box.checked = box.value.toLowerCase() === preset.toLowerCase(); });
       if (params.has("cari")) input.value = params.get("cari");
       update();
-    }
 
-    function ingredientRow(name) {
-      const recipe = state.recipes.find((item) => (item.mainIngredients || []).some((part) => part.toLowerCase().includes(name.toLowerCase())));
-      return `<label class="portal-ingredient"><img src="${escapeHtml(recipe?.image || "./assets/recipes/gado-gado.png")}" alt="" loading="lazy"><span>${escapeHtml(name)}</span><input type="checkbox" value="${escapeHtml(name)}" aria-label="Pilih ${escapeHtml(name)}"></label>`;
+      function ingredientRow(name) {
+        return `<label class="portal-ingredient"><img src="./assets/ingredients/${ingredientImages[name]}.svg" alt="" loading="lazy"><span>${escapeHtml(name)}</span><input type="checkbox" value="${escapeHtml(name)}" aria-label="Pilih ${escapeHtml(name)}"></label>`;
+      }
     }
   }
 
