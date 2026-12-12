@@ -6,15 +6,15 @@
 :root {
   /* Core Palette */
   
---clr-cream: #FFF4E8;
---clr-periwinkle: #C96F4A;
---clr-indigo: #8B5E3C;
---clr-navy: #4A2E24;
+--clr-cream: #F7F4E8;
+--clr-periwinkle: #89966A;
+--clr-indigo: #66734D;
+--clr-navy: #3F4935;
   /* RGB Triplets untuk Transparansi & Bayangan */
---rgb-cream: 255, 244, 232;
---rgb-periwinkle: 201, 111, 74;
---rgb-indigo: 139, 94, 60;
---rgb-navy: 74, 46, 36;
+--rgb-cream: 247, 244, 232;
+--rgb-periwinkle: 137, 150, 106;
+--rgb-indigo: 102, 115, 77;
+--rgb-navy: 63, 73, 53;
 
   /* Semantic Surfaces & Text */
   --bg-page: var(--clr-cream);
