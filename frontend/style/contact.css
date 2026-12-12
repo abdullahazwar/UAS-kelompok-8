@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Dapur Nusantara - Kontak & Request Resep
+   ========================================================================== */
+
+/* Contact page two-column layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px 24px;
+  align-items: start;
+}
+
+/* Forms (Member & Contact) */
+.form-card {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-surface-soft);
+  color: var(--clr-navy);
+  font-size: 0.92rem;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--clr-navy);
+  background-color: var(--clr-cream);
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--clr-cream);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 15px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.faq-item p {
+  padding: 0 18px 16px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Contact)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-layout {
+    gap: 24px;
+  }
+
+  .form-submit-row--sm .btn {
+    width: 100%;
+  }
+
+  .faq-item summary {
+    padding: 13px 15px;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .faq-item p {
+    padding: 0 15px 14px;
+    font-size: 0.88rem;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .form-card {
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.form-submit-row--sm {
+  margin-top: 16px;
+}
+
+.section-title--sm {
+  font-size: 1.4rem;
+}
+
+.section-subtitle--tight {
+  margin-bottom: 16px;
+}

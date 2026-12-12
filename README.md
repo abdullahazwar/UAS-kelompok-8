@@ -42,7 +42,11 @@ UAS-kelompok-8/
     ├── peserta.html
     ├── contact.html
     ├── style/
-    │   ├── style.css
+    │   ├── style.css      # gaya dasar bersama (tema, navbar, footer)
+    │   ├── beranda.css
+    │   ├── tentang.css
+    │   ├── peserta.css
+    │   ├── contact.css
     │   └── index.js
     └── assets/
         └── recipes/
