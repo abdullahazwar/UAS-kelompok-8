@@ -58,14 +58,13 @@
   align-items: center;
   gap: 28px;
   text-align: left;
-  padding: 20px 0;
-  background: transparent;
-  color: var(--clr-navy);
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-  transition: none;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 24px;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-med);
 }
 
 .team-card--leader::before {
@@ -76,14 +75,14 @@
   top: -110px;
   right: -70px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--rgb-periwinkle), 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--rgb-secondary), 0.28) 0%, transparent 70%);
   pointer-events: none;
   display: none;
 }
 
 .team-card--leader:hover {
   transform: none;
-  box-shadow: none;
+  box-shadow: var(--shadow-card);
 }
 
 .team-leader-body {
@@ -94,10 +93,12 @@
 }
 
 .team-leader-body h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.25;
-  color: var(--clr-navy);
+  color: var(--clr-text);
 }
 
 .team-bio {
@@ -116,14 +117,13 @@
   align-items: center;
   gap: 28px;
   text-align: left;
-  padding: 20px 0;
-  background: transparent;
-  color: var(--clr-navy);
-  border: none;
-  border-radius: 0;
+  padding: 24px;
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
   box-shadow: none;
-  transition: none;
-  border-bottom: 1px solid var(--border-subtle);
+  transition: box-shadow var(--transition-med), border-color var(--transition-med);
 }
 
 .team-card--member::before {
@@ -134,14 +134,15 @@
   top: -110px;
   right: -70px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--rgb-periwinkle), 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(var(--rgb-secondary), 0.28) 0%, transparent 70%);
   pointer-events: none;
   display: none;
 }
 
 .team-card--member:hover {
   transform: none;
-  box-shadow: none;
+  box-shadow: var(--shadow-card);
+  border-color: rgba(var(--rgb-primary), 0.28);
 }
 
 .team-member-body {
@@ -156,10 +157,12 @@
 }
 
 .team-card--member h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.25;
-  color: var(--clr-navy);
+  color: var(--clr-text);
 }
 
 .team-avatar {
@@ -168,14 +171,15 @@
   border-radius: 50%;
   margin: 0 auto 14px;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--clr-navy), var(--clr-indigo));
-  color: var(--clr-cream);
-  font-family: var(--font-display);
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+  color: #FFFFFF;
+  font-family: var(--font-sans);
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 800;
   display: grid;
   place-items: center;
-  border: 3px solid var(--clr-periwinkle);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 8px 20px rgba(var(--rgb-primary), 0.18);
 }
 
 .team-avatar-img {
@@ -191,13 +195,13 @@
   z-index: 1;
   width: 170px;
   height: 225px;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   flex-shrink: 0;
   margin: 0;
   font-size: 2rem;
-  background: linear-gradient(135deg, var(--clr-periwinkle), var(--clr-cream));
-  color: var(--clr-navy);
-  border: none;
+  background: linear-gradient(135deg, rgba(var(--rgb-primary), 0.12), rgba(var(--rgb-secondary), 0.18));
+  color: var(--clr-text);
+  border: 1px solid var(--border-subtle);
   box-shadow: none;
 }
 
@@ -206,39 +210,39 @@
   z-index: 1;
   width: 170px;
   height: 225px;
-  border-radius: 4px;
+  border-radius: var(--radius-lg);
   flex-shrink: 0;
   margin: 0;
   font-size: 2rem;
-  background: linear-gradient(135deg, var(--clr-periwinkle), var(--clr-cream));
-  color: var(--clr-navy);
-  border: none;
+  background: linear-gradient(135deg, rgba(var(--rgb-primary), 0.12), rgba(var(--rgb-secondary), 0.18));
+  color: var(--clr-text);
+  border: 1px solid var(--border-subtle);
   box-shadow: none;
 }
 
 .team-role {
   display: inline-block;
   margin-top: 8px;
-  padding: 4px 0;
-  border-radius: 0;
-  background-color: transparent;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(var(--rgb-secondary), 0.16);
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--text-secondary);
-  border: none;
+  color: #8a6100;
+  border: 1px solid rgba(var(--rgb-secondary), 0.35);
 }
 
 .team-card--member .team-role {
   margin-top: 4px;
-  background-color: transparent;
-  border: none;
-  color: var(--text-secondary);
+  background-color: rgba(var(--rgb-secondary), 0.16);
+  border: 1px solid rgba(var(--rgb-secondary), 0.35);
+  color: #8a6100;
 }
 
 .team-role--leader {
-  background-color: transparent;
-  border: none;
-  color: var(--text-secondary);
+  background-color: rgba(var(--rgb-primary), 0.1);
+  border: 1px solid rgba(var(--rgb-primary), 0.25);
+  color: var(--clr-primary);
 }
 
 .team-github-link {
@@ -246,42 +250,42 @@
   align-items: center;
   gap: 6px;
   margin-top: auto;
-  padding: 7px 0;
-  border-radius: 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 700;
   background-color: transparent;
-  border: none;
-  color: var(--clr-navy);
+  border: 1px solid transparent;
+  color: var(--clr-primary);
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .team-card--member .team-github-link {
   margin-top: 12px;
-  background-color: var(--clr-cream);
-  color: var(--clr-navy);
-  border-color: var(--clr-cream);
+  background-color: rgba(var(--rgb-primary), 0.08);
+  color: var(--clr-primary);
+  border-color: rgba(var(--rgb-primary), 0.22);
 }
 
 .team-github-link:hover {
-  background-color: var(--clr-navy);
-  color: var(--clr-cream);
-  border-color: var(--clr-navy);
+  background-color: var(--clr-primary);
+  color: #FFFFFF;
+  border-color: var(--clr-primary);
   transform: translateY(-1px);
 }
 
 .team-card--leader .team-github-link {
   margin-top: 14px;
-  background-color: var(--clr-cream);
-  color: var(--clr-navy);
-  border-color: var(--clr-cream);
+  background-color: rgba(var(--rgb-primary), 0.08);
+  color: var(--clr-primary);
+  border-color: rgba(var(--rgb-primary), 0.22);
 }
 
 .team-card--leader .team-github-link:hover,
 .team-card--member .team-github-link:hover {
-  background-color: var(--clr-periwinkle);
-  color: var(--clr-cream);
-  border-color: var(--clr-periwinkle);
+  background-color: var(--clr-primary);
+  color: #FFFFFF;
+  border-color: var(--clr-primary);
 }
 
 /* ==========================================================================

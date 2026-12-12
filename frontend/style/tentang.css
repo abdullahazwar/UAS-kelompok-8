@@ -21,16 +21,18 @@
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  background-color: var(--clr-navy);
-  color: var(--clr-cream);
+  background-color: rgba(var(--rgb-primary), 0.1);
+  color: var(--clr-primary);
   display: grid;
   place-items: center;
   margin-bottom: 14px;
 }
 
 .info-card h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   margin-bottom: 8px;
 }
 
@@ -47,10 +49,10 @@
 }
 
 .swatch-card {
-  border: none;
-  border-radius: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: var(--clr-cream);
+  background-color: var(--clr-surface);
 }
 
 .swatch-color {
@@ -78,18 +80,18 @@
 }
 
 .swatch-color--cream {
-  background-color: var(--clr-cream);
+  background-color: var(--clr-bg);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .swatch-color--periwinkle {
-  background-color: var(--clr-periwinkle);
+  background-color: var(--clr-secondary);
 }
 
 .swatch-color--indigo {
-  background-color: var(--clr-indigo);
+  background-color: var(--clr-primary);
 }
 
 .swatch-color--navy {
-  background-color: var(--clr-navy);
+  background-color: var(--clr-text);
 }

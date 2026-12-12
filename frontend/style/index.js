@@ -755,11 +755,11 @@
   function createFallbackSvg(title) {
     const clean = String(title || "Dapur Nusantara").slice(0, 28);
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="#2D336B"/>
-      <circle cx="400" cy="250" r="110" fill="#7886C7" opacity="0.35"/>
-      <circle cx="400" cy="250" r="76" fill="#A9B5DF" opacity="0.45"/>
-      <text x="400" y="262" text-anchor="middle" fill="#FFF2F2" font-family="Georgia, serif" font-size="36" font-weight="bold">Nusantara</text>
-      <text x="400" y="425" text-anchor="middle" fill="#FFF2F2" font-family="sans-serif" font-size="24" font-weight="600">${clean.replace(/[<>&"']/g, "")}</text>
+      <rect width="800" height="600" fill="#111111"/>
+      <circle cx="400" cy="250" r="110" fill="#E63946" opacity="0.35"/>
+      <circle cx="400" cy="250" r="76" fill="#FFB703" opacity="0.4"/>
+      <text x="400" y="262" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="36" font-weight="800">Nusantara</text>
+      <text x="400" y="425" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="600">${clean.replace(/[<>&"']/g, "")}</text>
     </svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
@@ -810,6 +810,105 @@
         toggleBtn.setAttribute("aria-expanded", String(isOpen));
       });
     }
+    setupRecipePortal();
+  }
+
+  function setupRecipePortal() {
+    const root = document.querySelector(".portal-home-extra");
+    if (!root) return;
+    const recipes = state.recipes;
+    const asset = (name) => `./assets/recipes/${name}`;
+    const authors = ["husein.png", "cici.png", "azwar.png", "alfaro.png", "abid.png"];
+    const stories = ["klepon.png", "mie-aceh.png", "rendang.png", "gado-gado.png", "soto-lamongan.png", "nasi-goreng.png", "tempe-orek.png"];
+    const articles = [
+      { title: "Klepon, si hijau mungil dengan kejutan manis", category: "Cerita Kuliner", text: "Jajanan pasar sederhana yang menyimpan cerita panjang tentang tradisi dan kebersamaan.", image: "klepon.png" },
+      { title: "Menyusuri jejak rasa mi Aceh", category: "Jelajah Rasa", text: "Rempah yang berani dan mi kenyal membuat hidangan ini selalu istimewa.", image: "mie-aceh.png" },
+      { title: "Rahasia bumbu rendang yang kaya rasa", category: "Dapur & Teknik", text: "Kenali rempah dan proses memasak perlahan yang mengubah bahan sederhana.", image: "rendang.png" },
+      { title: "Isi piring berwarna dengan gado-gado", category: "Nutrisi", text: "Paduan sayuran, protein, dan saus kacang untuk makan yang seimbang.", image: "gado-gado.png" },
+      { title: "Hangatnya semangkuk soto ayam", category: "Cerita Kuliner", text: "Kaldu kaya rasa dan racikan pelengkap di setiap daerah.", image: "soto-lamongan.png" },
+      { title: "Nasi goreng, menu rumahan yang tak pernah salah", category: "Tips Praktis", text: "Sisa nasi bisa menjadi sajian penuh rasa dengan bahan sederhana.", image: "nasi-goreng.png" },
+    ];
+    let saved = new Set(JSON.parse(localStorage.getItem("portalBookmarks") || "[]"));
+    const author = (index) => `./assets/recipes/peserta/${authors[index % authors.length]}`;
+    const card = (recipe, index) => `<article class="portal-recipe-card"><div class="portal-recipe-card__author"><img src="${author(index)}" alt="" loading="lazy">${escapeHtml(recipe.author || "Dapur Nusantara")} <span aria-label="Terverifikasi">✓</span></div><div class="portal-recipe-card__media"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"><b>${index % 4 + 1}</b></div><div class="portal-recipe-card__body"><h3>${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${Number(recipe.rating).toFixed(1)}</span><span>◷ ${recipe.cookTime} mnt</span></div><div class="portal-recipe-card__footer"><span>◉ ${recipe.popularity || 0} dilihat</span><button type="button" data-portal-bookmark="${escapeHtml(recipe.id)}" aria-pressed="${saved.has(recipe.id)}" aria-label="Simpan resep">${saved.has(recipe.id) ? "♥" : "♡"}</button></div></div></article>`;
+    const articleCard = (article) => `<article class="portal-article-card"><img src="${asset(article.image)}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`;
+    const promoData = [{ title: "Hangatkan hari dengan rasa rumah", image: "rendang.png", tag: "CERITA DARI SUMATERA" }, { title: "Ada cerita di setiap suapan", image: "klepon.png", tag: "MANISNYA TRADISI" }, { title: "Masak seru, mulai dari yang ada", image: "mie-aceh.png", tag: "MENU FAVORIT" }];
+    document.getElementById("portal-promo-track").innerHTML = promoData.map((item, i) => `<article class="portal-promo-card${i === 1 ? " is-active" : ""}" style="--promo-image:url('${asset(item.image)}')"><small>${item.tag}</small><h2>${item.title}</h2></article>`).join("");
+    document.getElementById("portal-promo-dots").innerHTML = promoData.map((_, i) => `<button class="portal-dot${i === 1 ? " is-active" : ""}" data-portal-promo="${i}" aria-label="Promo ${i + 1}"></button>`).join("");
+    document.getElementById("portal-story-list").innerHTML = stories.map((name, i) => `<div class="portal-story"><span><img src="${asset(name)}" alt="" loading="lazy"></span><small>${escapeHtml(name.replace(".png", "").replaceAll("-", " "))}</small></div>`).join("");
+    document.getElementById("portal-favorites").innerHTML = recipes.slice(0, 6).map(card).join("");
+    document.getElementById("portal-today").innerHTML = [...recipes].sort((a, b) => a.cookTime - b.cookTime).slice(0, 6).map(card).join("");
+    const premiumTrack = document.getElementById("portal-premium");
+    if (premiumTrack) premiumTrack.innerHTML = [...recipes].sort((a, b) => b.rating - a.rating).slice(0, 6).map(card).join("");
+    const latestArticles = document.getElementById("portal-latest-articles");
+    if (latestArticles) latestArticles.innerHTML = articles.slice(0, 3).map(articleCard).join("");
+    document.getElementById("portal-tips-grid").innerHTML = articles.map(articleCard).join("");
+    document.getElementById("portal-feature-grid").innerHTML = articles.slice(0, 3).map(articleCard).join("");
+    const ingredients = ["Ayam", "Telur", "Tahu", "Tempe", "Kentang", "Daging Sapi", "Ikan", "Santan", "Cabai", "Sayuran", "Beras & Mie", "Bawang", "Kelapa", "Tepung"];
+    const ingredientImage = (name) => {
+      const recipe = recipes.find((item) => (item.mainIngredients || []).some((part) => part.toLowerCase().includes(name.toLowerCase())));
+      return recipe ? recipe.image : asset("gado-gado.png");
+    };
+    const rows = (items) => items.map((name) => `<label class="portal-ingredient"><img src="${ingredientImage(name)}" alt="" loading="lazy"><span>${name}</span><input type="checkbox" value="${name}" aria-label="Pilih ${name}"></label>`).join("");
+    document.getElementById("portal-ingredient-list").innerHTML = `<section class="portal-ingredient-group"><h3>Bahan Populer</h3>${rows(ingredients.slice(0, 5))}</section><section class="portal-ingredient-group"><h3>Bahan A–Z</h3>${rows([...ingredients].sort((a, b) => a.localeCompare(b, "id")))}</section>`;
+    const updateIngredients = () => {
+      const selected = [...document.querySelectorAll("#portal-ingredient-list input:checked")].map((input) => input.value);
+      const query = document.getElementById("portal-ingredient-search").value.trim().toLocaleLowerCase("id");
+      document.querySelectorAll(".portal-ingredient").forEach((row) => { row.hidden = !row.textContent.toLocaleLowerCase("id").includes(query); });
+      const matches = selected.length ? recipes.filter((recipe) => selected.some((item) => (recipe.mainIngredients || []).some((value) => value.toLowerCase().includes(item.toLowerCase())))) : [];
+      document.getElementById("portal-result-count").textContent = selected.length ? `${matches.length} resep cocok` : "";
+      document.getElementById("portal-ingredient-results").innerHTML = matches.map(card).join("");
+      document.getElementById("portal-empty").hidden = selected.length > 0;
+    };
+    document.getElementById("portal-ingredient-search").addEventListener("input", updateIngredients);
+    document.getElementById("portal-ingredient-list").addEventListener("change", updateIngredients);
+    let heroIndex = 0;
+    const heroSlides = [articles[0], articles[1], articles[3]];
+    const drawHero = () => {
+      const slide = heroSlides[heroIndex];
+      document.getElementById("portal-hero-image").style.backgroundImage = `url('${asset(slide.image)}')`;
+      document.getElementById("portal-hero-title").textContent = slide.title;
+      document.getElementById("portal-hero-description").textContent = slide.text;
+      document.getElementById("portal-hero-dots").innerHTML = heroSlides.map((_, i) => `<button class="portal-dot${i === heroIndex ? " is-active" : ""}" data-hero-index="${i}" aria-label="Artikel ${i + 1}"></button>`).join("");
+    };
+    drawHero();
+    document.addEventListener("click", (event) => {
+      const viewButton = event.target.closest("[data-portal-view]");
+      if (viewButton) {
+        event.preventDefault();
+        const target = viewButton.dataset.portalView;
+        document.querySelectorAll("[data-home-section],.portal-view").forEach((section) => { section.hidden = section.classList.contains("portal-view") ? section.id !== `portal-${target}` : target !== "home"; });
+        if (target === "hero") document.getElementById("portal-hero-topic").textContent = viewButton.dataset.portalTopic || "CERITA KULINER";
+        document.getElementById("portal-mega-menu").hidden = true;
+        document.getElementById("portal-menu-toggle").setAttribute("aria-expanded", "false");
+        document.getElementById("navLinks").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const bookmark = event.target.closest("[data-portal-bookmark]");
+      if (bookmark) {
+        const id = bookmark.dataset.portalBookmark;
+        if (saved.has(id)) saved.delete(id); else saved.add(id);
+        localStorage.setItem("portalBookmarks", JSON.stringify([...saved]));
+        document.querySelectorAll(`[data-portal-bookmark="${CSS.escape(id)}"]`).forEach((button) => { button.textContent = saved.has(id) ? "♥" : "♡"; button.setAttribute("aria-pressed", String(saved.has(id))); });
+        return;
+      }
+      const carousel = event.target.closest("[data-portal-scroll]");
+      if (carousel) { document.getElementById(carousel.dataset.portalScroll).scrollBy({ left: 280, behavior: "smooth" }); return; }
+      const heroDot = event.target.closest("[data-hero-index]");
+      if (heroDot) { heroIndex = Number(heroDot.dataset.heroIndex); drawHero(); return; }
+      const promoDot = event.target.closest("[data-portal-promo]");
+      if (promoDot) { const i = Number(promoDot.dataset.portalPromo); document.querySelector("#portal-promo-track").children[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); document.querySelectorAll("[data-portal-promo]").forEach((dot, index) => dot.classList.toggle("is-active", i === index)); return; }
+      if (event.target.closest("#portal-menu-toggle")) { const menu = document.getElementById("portal-mega-menu"); menu.hidden = !menu.hidden; document.getElementById("portal-menu-toggle").setAttribute("aria-expanded", String(!menu.hidden)); return; }
+      if (!event.target.closest(".nav-recipes")) { document.getElementById("portal-mega-menu").hidden = true; document.getElementById("portal-menu-toggle").setAttribute("aria-expanded", "false"); }
+    });
+    document.getElementById("portal-hero-prev").addEventListener("click", () => { heroIndex = (heroIndex + heroSlides.length - 1) % heroSlides.length; drawHero(); });
+    document.getElementById("portal-hero-next").addEventListener("click", () => { heroIndex = (heroIndex + 1) % heroSlides.length; drawHero(); });
+    document.querySelector("[data-portal-search]")?.addEventListener("click", () => { document.querySelector("[data-portal-view='ingredients']").click(); document.getElementById("portal-ingredient-search").focus(); });
+    document.getElementById("portal-chat-close").addEventListener("click", () => { document.getElementById("portal-chat-greeting").hidden = true; });
+    document.getElementById("portal-chat-button").addEventListener("click", () => { document.getElementById("portal-chat-greeting").hidden = !document.getElementById("portal-chat-greeting").hidden; });
+    window.addEventListener("scroll", () => document.getElementById("portal-back-top").classList.toggle("visible", window.scrollY > 300), { passive: true });
+    document.getElementById("portal-back-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
   /* ------------------------------------------------------------------------
@@ -843,6 +942,9 @@
     searchForm?.addEventListener("submit", (e) => {
       e.preventDefault();
       state.filters.search = (searchInput?.value || "").trim();
+      // Jika sedang di tampilan portal (Bahan/Tips/Kuliner), kembalikan ke feed beranda dulu.
+      document.querySelectorAll("[data-home-section]").forEach((section) => { section.hidden = false; });
+      document.querySelectorAll(".portal-view").forEach((section) => { section.hidden = true; });
       renderCatalog();
       document.getElementById("katalogResep")?.scrollIntoView({ behavior: "smooth" });
     });
@@ -953,7 +1055,16 @@
     emptyResetBtn?.addEventListener("click", resetFilters);
 
     setupHeroShowcaseSlider();
+
+    // Pencarian dari header halaman lain: beranda.html?q=...
+    const initialQuery = (new URLSearchParams(window.location.search).get("q") || "").trim().slice(0, 80);
+    if (initialQuery && searchInput) {
+      searchInput.value = initialQuery;
+      if (searchClear) searchClear.hidden = false;
+      state.filters.search = initialQuery;
+    }
     renderCatalog();
+    if (initialQuery) document.getElementById("katalogResep")?.scrollIntoView();
   }
 
   function setupHeroShowcaseSlider() {
