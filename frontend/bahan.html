@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahan Makanan — Dapur Nusantara</title>
+  <meta name="description" content="Pilih bahan yang tersedia di dapurmu dan temukan resep Nusantara yang cocok." />
+  <link rel="stylesheet" href="./style/style.css" />
+  <link rel="stylesheet" href="./style/beranda.css" />
+</head>
+<body>
+  <!-- ===== HEADER 2 tingkat (pola yummy.co.id) ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-top"><div class="container header-top__inner">
+      <a href="beranda.html" class="brand-logo" aria-label="Dapur Nusantara — Beranda"><span class="brand-mark">dn.</span><span class="brand-text"><span class="brand-title">Dapur Nusantara</span><span class="brand-subtitle">Resep yang bercerita</span></span></a>
+      <div class="header-top__actions">
+        <div class="header-search-compact" id="headerSearch">
+          <button type="button" class="header-icon-btn header-search-toggle" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchForm" aria-label="Buka pencarian resep dan bahan">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          </button>
+          <form class="header-search header-search--compact" id="headerSearchForm" action="bahan.html" method="get" role="search">
+            <input type="search" name="cari" maxlength="80" placeholder="Cari bahan masakan..." aria-label="Cari bahan masakan" />
+            <button type="submit" class="header-search__submit">Cari</button>
+          </form>
+        </div>
+        <a href="contact.html" class="button button--white">Masuk / Daftar</a>
+      </div>
+    </div></div>
+    <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown" id="portal-menu-toggle" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="beranda.html#portal-premium-head">Resep Teruji</a><a href="beranda.html#home">Resep Terbaru</a><a href="beranda.html#portal-popular-head">Resep Terpopuler</a><a href="beranda.html#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Penulis Resep</h3><a href="peserta.html">Chef Official</a></section><section><h3>Bahan Pilihan</h3><a href="bahan.html?bahan=Ayam">Ayam · Telur</a><a href="bahan.html?bahan=Tahu">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="beranda.html#home">Makanan Pembuka</a><a href="beranda.html#home">Makanan Utama</a><a href="beranda.html#home">Penutup · Camilan</a><a href="beranda.html#home">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="beranda.html#home">Goreng · Kukus</a><a href="beranda.html#home">Panggang · Rebus</a><a href="beranda.html#home">Bakar · Tumis</a></section></div></li>
+        <li><a href="bahan.html" class="nav-link active">Bahan Makanan</a></li>
+        <li><a href="kuliner.html" class="nav-link">Kuliner</a></li>
+        <li><a href="nutrisi.html" class="nav-link">Nutrisi</a></li>
+        <li><a href="tips.html" class="nav-link">Tips</a></li>
+        <li><a href="peserta.html" class="nav-link">Tim Kelompok</a></li>
+        <li><a href="contact.html" class="nav-link">Kontak</a></li>
+      </ul>
+    </div></nav>
+  </header>
+
+  <main id="bahan">
+    <section class="portal-view" id="portal-ingredients"><div class="container portal-page">
+      <nav class="portal-breadcrumb" aria-label="Breadcrumb"><a href="beranda.html">Home</a><span>›</span><span>Bahan</span></nav>
+      <header class="portal-heading"><span class="portal-eyebrow">MASAK DARI ISI DAPUR</span><h1>Bahan Makanan</h1><p>Pilih bahan yang tersedia. Temukan resep yang cocok untuk dapurmu.</p></header>
+      <div class="portal-ingredient-layout">
+        <aside class="portal-filter">
+          <label class="portal-search"><span aria-hidden="true">⌕</span><input type="search" id="portal-ingredient-search" placeholder="Bahan apa yang kamu punya?" aria-label="Cari bahan"></label>
+          <div id="portal-ingredient-list"></div>
+        </aside>
+        <section>
+          <div class="portal-section-head"><h2>Resep dari bahannya</h2><span id="portal-result-count"></span></div>
+          <div id="portal-ingredient-results" class="portal-recipe-grid"></div>
+          <div class="portal-empty" id="portal-empty"><span>✳</span><h3>Punya bahan apa di kulkas?</h3><p>Pilih bahan di samping untuk menemukan resep yang cocok.</p></div>
+        </section>
+      </div>
+    </div></section>
+  </main>
+
+  <button type="button" id="portal-back-top" aria-label="Kembali ke atas">↑</button><aside class="portal-chat"><div id="portal-chat-greeting">Hai, ada yang bisa kami bantu? <button id="portal-chat-close" aria-label="Tutup pesan">×</button></div><button id="portal-chat-button" aria-label="Buka chat">☏</button></aside>
+
+  <!-- Recipe Detail Modal -->
+  <div class="modal-backdrop" id="recipeModalBackdrop" hidden>
+    <article class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalRecipeTitle">
+      <button type="button" class="modal-close-btn" id="closeRecipeModalBtn" aria-label="Tutup detail resep">×</button>
+      <div class="modal-hero">
+        <div class="modal-photo"><img id="modalRecipeImg" src="" alt="" /></div>
+        <div class="modal-header-info">
+          <div class="card-tags-row" id="modalRecipeTags"></div>
+          <h2 id="modalRecipeTitle">Judul Resep</h2>
+          <p class="modal-summary" id="modalRecipeSummary"></p>
+          <div class="nutrition-grid" id="modalNutritionGrid"></div>
+          <div class="modal-cta-row"><button type="button" class="btn btn-primary" id="modalStartCookBtn">Mulai Mode Memasak (Step-by-Step)</button></div>
+        </div>
+      </div>
+      <div class="modal-body-columns">
+        <section>
+          <div class="modal-section-head"><h3>Bahan-Bahan</h3></div>
+          <p class="modal-helper-text">Centang bahan yang sudah Anda siapkan sebelum mulai memasak.</p>
+          <ul class="ingredient-list" id="modalIngredientsList"></ul>
+        </section>
+        <section>
+          <div class="modal-section-head"><h3>Ringkasan Langkah Memasak</h3></div>
+          <ol class="step-preview-list" id="modalStepsPreview"></ol>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <!-- Full-Screen Mode Baca Langkah Memasak (Step-by-Step) -->
+  <section class="cooking-mode-overlay" id="cookingModeOverlay" role="dialog" aria-modal="true" aria-labelledby="cookRecipeName" hidden>
+    <div class="cook-topbar">
+      <div class="cook-title-wrap"><div class="cook-recipe-label">Mode Baca Langkah Memasak</div><h2 class="cook-recipe-name" id="cookRecipeName">Nama Resep</h2></div>
+      <div class="cook-controls-top">
+        <button type="button" class="cook-icon-btn" id="cookFontDecreaseBtn" aria-label="Perkecil teks langkah">A−</button>
+        <button type="button" class="cook-icon-btn" id="cookFontIncreaseBtn" aria-label="Perbesar teks langkah">A+</button>
+        <button type="button" class="cook-icon-btn" id="cookExitBtn">Keluar ✕</button>
+      </div>
+    </div>
+    <progress class="cook-progress-bar" id="cookProgressBar" value="0" max="100" aria-label="Progres langkah memasak"></progress>
+    <div class="cook-stage">
+      <div class="cook-card" id="cookCard" data-font="normal">
+        <div class="cook-step-header"><span class="cook-step-badge" id="cookStepBadge">Langkah 1 dari 4</span><span class="card-pill" id="cookStepDurationBadge">Estimasi 10 menit</span></div>
+        <h3 class="cook-step-heading" id="cookStepHeading">Judul Langkah</h3>
+        <p class="cook-step-text" id="cookStepText">Instruksi langkah memasak.</p>
+        <div class="cook-tools-grid" id="cookToolsGrid">
+          <div class="cook-timer-box"><span class="cook-box-label">Timer Langkah Masak</span><div class="cook-timer-display" id="cookTimerDisplay">05:00</div><div class="cook-timer-actions"><button type="button" class="btn btn-primary btn-sm" id="cookTimerToggleBtn">Mulai Timer</button><button type="button" class="btn btn-secondary btn-sm" id="cookTimerResetBtn">Reset</button></div></div>
+          <div class="cook-ingredients-box"><span class="cook-box-label">Bahan pada Langkah Ini</span><ul class="cook-step-ing-list" id="cookStepIngredients"></ul></div>
+        </div>
+        <div class="cook-tip-box" id="cookTipBox"></div>
+      </div>
+    </div>
+    <div class="cook-bottombar">
+      <button type="button" class="cook-nav-btn cook-nav-btn--prev" id="cookPrevBtn">← Sebelumnya</button>
+      <span class="cook-kbd-hint">Pintasan: ← → pindah langkah · Spasi timer · Esc keluar</span>
+      <button type="button" class="cook-nav-btn cook-nav-btn--next" id="cookNextBtn">Berikutnya →</button>
+    </div>
+  </section>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong class="footer-brand-name">Dapur Nusantara</strong>
+          <p class="footer-desc">Katalog resep masakan Nusantara dengan penyaringan bahan &amp; waktu masak serta panduan membaca langkah demi langkah yang nyaman di dapur.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Halaman</h4>
+          <ul class="footer-links">
+            <li><a href="beranda.html">Katalog Resep</a></li>
+            <li><a href="bahan.html">Bahan Makanan</a></li>
+            <li><a href="peserta.html">Tim Kelompok 8</a></li>
+            <li><a href="contact.html">Kontak &amp; Request Resep</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Fitur Utama</h4>
+          <ul class="footer-links">
+            <li>Filter Multi-Bahan &amp; Waktu Masak</li>
+            <li>Mode Baca Step-by-Step + Timer</li>
+            <li>Informasi Nilai Gizi Lengkap</li>
+            <li>Kurasi 12+ Resep Daerah</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Dapur Nusantara — Projek UAS Kelompok 8</span></div>
+    </div>
+  </footer>
+
+  <script src="./style/index.js"></script>
+</body>
+</html>
