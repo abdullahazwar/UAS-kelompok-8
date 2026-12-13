@@ -1472,10 +1472,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .cook-tools-grid {
-    grid-template-columns: 1fr;
-  }
-
   .modal-hero {
     padding: 24px;
   }
@@ -1657,41 +1653,6 @@
     width: 100%;
   }
 
-  .cook-topbar {
-    padding: 12px 14px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .cook-recipe-name {
-    font-size: 1.05rem;
-  }
-
-  .cook-stage {
-    padding: 16px 12px;
-    align-items: flex-start;
-  }
-
-  .cook-card {
-    padding: 18px 16px;
-    border-radius: var(--radius-lg);
-  }
-
-  .cook-kbd-hint {
-    display: none;
-  }
-
-  .cook-bottombar {
-    padding: 12px 14px;
-    gap: 10px;
-  }
-
-  .cook-nav-btn {
-    flex: 1;
-    padding: 11px 14px;
-    font-size: 0.88rem;
-    text-align: center;
-  }
 }
 
 .filter-header-actions {
