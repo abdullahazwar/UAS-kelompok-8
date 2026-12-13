@@ -2183,3 +2183,12 @@
     flex-basis: 140px;
   }
 }
+
+.portal-hero__copy h2 { max-width: 750px; margin: 8px 0; font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; color: #fff; }
+
+.portal-promo__dots, #portal-hero-dots, #portal-hero-description { display: none !important; }
+
+/* Judul hero: satu baris, ukuran sama di semua halaman, masuk menyamping */
+.portal-hero__copy h1, .portal-hero__copy h2 { max-width: 100%; margin: 8px 0; font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: hero-title-in .6s ease both; }
+@keyframes hero-title-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .portal-hero__copy h1, .portal-hero__copy h2 { animation: none; } }

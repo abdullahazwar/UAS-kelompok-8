@@ -847,17 +847,34 @@
     const heroTitle = document.getElementById("portal-hero-title");
     if (hero && heroTitle) {
       const topic = hero.dataset.heroTopic;
-      const picks = topic === "Nutrisi"
+      const custom = {
+        Bahan: [
+          { title: "Masak dari isi dapurmu", category: "Bahan Makanan", text: "Pilih bahan yang tersedia, temukan resep yang cocok.", image: "ayam-betutu.png" },
+          { title: "Ayam, telur, tahu, tempe", category: "Bahan Makanan", text: "Bahan sederhana jadi hidangan istimewa.", image: "tempe-orek.png" },
+          { title: "Sayur segar setiap hari", category: "Bahan Makanan", text: "Padukan sayuran dengan bumbu Nusantara.", image: "sayur-asem.png" },
+        ],
+        Tim: [
+          { title: "Kelompok 8 di balik Dapur Nusantara", category: "Tim Kelompok", text: "Berkolaborasi merancang katalog resep dan fitur memasak interaktif.", image: "nasi-goreng.png" },
+          { title: "Dari antarmuka sampai filter resep", category: "Tim Kelompok", text: "Setiap anggota membawa bagian penting proyek ini.", image: "gado-gado.png" },
+        ],
+        Kontak: [
+          { title: "Punya usulan resep?", category: "Kontak", text: "Kirim saran masakan daerah untuk ditambahkan ke katalog.", image: "rendang.png" },
+          { title: "Kami senang mendengar darimu", category: "Kontak", text: "Saran fitur dan perbaikan takaran selalu diterima.", image: "soto-lamongan.png" },
+        ],
+      };
+      const picks = custom[topic] ? custom[topic] : topic === "Tips"
+        ? articleData.filter((article) => article.category === "Tips Praktis")
+        : topic === "Nutrisi"
         ? articleData.filter((article) => article.category === "Nutrisi")
         : articleData.filter((article) => article.category.includes("Kuliner") || article.category === "Jelajah Rasa");
       let active = 0;
       const paintHero = () => {
         const article = picks[active];
-        heroTitle.textContent = article.title;
-        document.getElementById("portal-hero-description").textContent = article.text;
-        document.getElementById("portal-hero-topic").textContent = article.category.toLocaleUpperCase("id");
+        heroTitle.textContent = article.title; heroTitle.style.animation = "none"; void heroTitle.offsetWidth; heroTitle.style.animation = "";
+        const heroDesc = document.getElementById("portal-hero-description"); if (heroDesc) heroDesc.textContent = article.text;
+        const heroTopic = document.getElementById("portal-hero-topic"); if (heroTopic) heroTopic.textContent = article.category.toLocaleUpperCase("id");
         document.getElementById("portal-hero-image").style.backgroundImage = `url("./assets/recipes/${article.image}")`;
-        document.getElementById("portal-hero-dots").innerHTML = picks.map((_, index) => `<button class="portal-dot${index === active ? " is-active" : ""}" data-hero-slide="${index}" aria-label="Artikel ${index + 1}"></button>`).join("");
+        const heroDots = document.getElementById("portal-hero-dots"); if (heroDots) heroDots.innerHTML = picks.map((_, index) => `<button class="portal-dot${index === active ? " is-active" : ""}" data-hero-slide="${index}" aria-label="Artikel ${index + 1}"></button>`).join("");
       };
       hero.querySelector("#portal-hero-prev")?.addEventListener("click", () => { active = (active - 1 + picks.length) % picks.length; paintHero(); });
       hero.querySelector("#portal-hero-next")?.addEventListener("click", () => { active = (active + 1) % picks.length; paintHero(); });
@@ -866,6 +883,7 @@
         if (dot) { active = Number(dot.dataset.heroSlide); paintHero(); }
       });
       paintHero();
+      setInterval(() => { active = (active + 1) % picks.length; paintHero(); }, 4000);
     }
     const tipsGrid = document.getElementById("portal-tips-grid");
     if (tipsGrid) tipsGrid.innerHTML = articleData.filter((article) => article.category === "Tips Praktis").map(articleCard).join("");
@@ -938,6 +956,13 @@
       document.querySelectorAll("[data-promo-card]").forEach((el, index) => el.classList.toggle("is-active", i === index));
       document.querySelectorAll("[data-portal-promo]").forEach((dot, index) => dot.classList.toggle("is-active", i === index));
     };
+    let promoIndex = 1;
+    setInterval(() => {
+      const r = promoTrack.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      promoIndex = (promoIndex + 1) % promoTrack.children.length;
+      setActivePromo(promoIndex);
+    }, 4000);
     document.addEventListener("click", (event) => {
       const openTarget = event.target.closest("[data-open-recipe]");
       if (openTarget && !openTarget.closest("#recipeGrid")) {

@@ -146,3 +146,21 @@
 .section-subtitle--tight {
   margin-bottom: 16px;
 }
+
+
+/* ==========================================================================
+   Struktur ala portal (yummy)
+   ========================================================================== */
+.portal-page-main { max-width: 1240px; padding-block: 28px 72px; }
+.portal-section-head--page h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
+.portal-page-lead { margin: 0 0 32px; max-width: 62ch; color: var(--text-secondary); }
+.contact-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.contact-layout > .form-card,
+.contact-layout > div {
+  padding: 22px;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  background: var(--clr-surface);
+}
+.contact-layout .form-control, .faq-item { background: var(--clr-bg); }
+@media (max-width: 900px) { .contact-layout { grid-template-columns: minmax(0, 1fr); } }
