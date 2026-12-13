@@ -26,7 +26,7 @@
       nutrition: { protein: "32g", carbs: "9g", fat: "34g" },
       image: "./assets/recipes/rendang.png",
       summary:
-        "Potongan daging sapi empuk yang dimasak perlahan bersama santan kental dan racikan rempah Minang hingga berkaramel harum.",
+        "Daging sapi dimasak lama dengan santan dan bumbu rendang sampai empuk.",
       mainIngredients: ["Daging Sapi", "Santan", "Cabai"],
       ingredients: [
         { name: "Daging sapi has dalam / sandung lamur", amount: 750, unit: "gram", category: "Protein" },
@@ -86,7 +86,7 @@
       nutrition: { protein: "29g", carbs: "28g", fat: "14g" },
       image: "./assets/recipes/soto-lamongan.png",
       summary:
-        "Kuah kaldu kunyit bening kaya rempah disajikan bersama suwiran ayam, soun, telur rebus, dan taburan koya kerupuk udang yang gurih.",
+        "Soto ayam kuah kuning dengan soun, telur rebus, ayam suwir, dan koya.",
       mainIngredients: ["Ayam", "Telur", "Sayuran"],
       ingredients: [
         { name: "Dada & paha ayam kampung", amount: 500, unit: "gram", category: "Protein" },
@@ -145,7 +145,7 @@
       nutrition: { protein: "18g", carbs: "54g", fat: "15g" },
       image: "./assets/recipes/nasi-goreng.png",
       summary:
-        "Nasi goreng rumahan beraroma smokey dengan bumbu ulek bawang-terasi bakar, telur mata sapi, dan kerupuk udang renyah.",
+        "Nasi goreng berbumbu bawang dan terasi, disajikan dengan telur mata sapi dan kerupuk udang.",
       mainIngredients: ["Beras & Mie", "Telur", "Cabai"],
       ingredients: [
         { name: "Nasi putih pera dingin", amount: 400, unit: "gram", category: "Bahan Pokok" },
@@ -203,7 +203,7 @@
       nutrition: { protein: "27g", carbs: "7g", fat: "19g" },
       image: "./assets/recipes/sate-lilit.png",
       summary:
-        "Daging ikan tenggiri giling berpadu kelapa parut dan bumbu base genep Bali, dililit pada batang serai harum lalu dipanggang hingga keemasan.",
+        "Ikan tenggiri berbumbu dan kelapa dililitkan pada batang serai, lalu dipanggang.",
       mainIngredients: ["Ikan", "Santan", "Cabai"],
       ingredients: [
         { name: "Fillet ikan tenggiri giling dingin", amount: 450, unit: "gram", category: "Protein" },
@@ -261,7 +261,7 @@
       nutrition: { protein: "16g", carbs: "36g", fat: "21g" },
       image: "./assets/recipes/gado-gado.png",
       summary:
-        "Salad sayuran rebus renyah dengan tahu, tempe goreng, dan telur rebus disiram saus kacang medok lembut bergula aren.",
+        "Sayuran rebus, tahu, tempe, dan telur disajikan dengan saus kacang.",
       mainIngredients: ["Sayuran", "Tahu & Tempe", "Telur"],
       ingredients: [
         { name: "Kacang tanah kupas goreng", amount: 200, unit: "gram", category: "Bahan Pokok" },
@@ -319,7 +319,7 @@
       nutrition: { protein: "30g", carbs: "14g", fat: "26g" },
       image: "./assets/recipes/rawon.png",
       summary:
-        "Sup daging sapi khas Jawa Timur berkuah hitam pekat dari buah kluwek pilihan, disajikan bersama taoge pendek segar dan telur asin.",
+        "Rawon berisi daging sapi dengan kuah kluwek, taoge, dan telur asin.",
       mainIngredients: ["Daging Sapi", "Telur", "Sayuran"],
       ingredients: [
         { name: "Daging sandung lamur / brisket sapi", amount: 600, unit: "gram", category: "Protein" },
@@ -377,7 +377,7 @@
       nutrition: { protein: "34g", carbs: "11g", fat: "29g" },
       image: "./assets/recipes/ayam-betutu.png",
       summary:
-        "Ayam kampung ungkep dengan bumbu rajang khas Bali melimpah yang meresap sampai ke tulang, lengkap dengan kacang tanah goreng.",
+        "Ayam betutu dimasak dengan bumbu Bali dan disajikan dengan kacang tanah goreng.",
       mainIngredients: ["Ayam", "Cabai", "Sayuran"],
       ingredients: [
         { name: "Ayam kampung potong 4 bagian", amount: 800, unit: "gram", category: "Protein" },
@@ -435,7 +435,7 @@
       nutrition: { protein: "31g", carbs: "18g", fat: "27g" },
       image: "./assets/recipes/coto-makassar.png",
       summary:
-        "Kuah kaldu sapi kental berpadu kacang tanah sangrai halus, serai, dan jintan aromatik yang nikmat disantap dengan buras atau ketupat.",
+        "Coto Makassar berisi daging sapi dengan kuah bumbu kacang, disajikan bersama buras atau ketupat.",
       mainIngredients: ["Daging Sapi"],
       ingredients: [
         { name: "Daging sapi has luar", amount: 500, unit: "gram", category: "Protein" },
@@ -493,7 +493,7 @@
       nutrition: { protein: "6g", carbs: "24g", fat: "3g" },
       image: "./assets/recipes/sayur-asem.png",
       summary:
-        "Sayur berkuah bening asam manis segar berisi jagung manis, labu siam, kacang panjang, dan melinjo yang ringan untuk menu harian keluarga.",
+        "Sayur asem berisi jagung, labu siam, kacang panjang, dan melinjo dalam kuah asam.",
       mainIngredients: ["Sayuran", "Cabai"],
       ingredients: [
         { name: "Jagung manis potong 4 bagian", amount: 2, unit: "buah", category: "Sayur & Rempah" },
@@ -544,7 +544,7 @@
       nutrition: { protein: "15g", carbs: "21g", fat: "13g" },
       image: "./assets/recipes/tempe-orek.png",
       summary:
-        "Stik tempe goreng renyah berbalut karamel kecap manis, irisan cabai merah, daun salam, dan kacang tanah sangrai yang tahan disimpan.",
+        "Tempe dimasak dengan kecap, cabai, dan daun salam.",
       mainIngredients: ["Tahu & Tempe", "Cabai"],
       ingredients: [
         { name: "Tempe papan iris korek api", amount: 400, unit: "gram", category: "Protein" },
@@ -595,7 +595,7 @@
       nutrition: { protein: "24g", carbs: "58g", fat: "18g" },
       image: "./assets/recipes/mie-aceh.png",
       summary:
-        "Mie kuning tebal dimasak nyemek bersama irisan daging sapi, tomat, kol, serta bumbu kari rempah Aceh yang pedas menggugah selera.",
+        "Mi kuning dimasak dengan daging sapi, tomat, kol, dan bumbu kari Aceh.",
       mainIngredients: ["Beras & Mie", "Daging Sapi", "Cabai", "Sayuran"],
       ingredients: [
         { name: "Mie kuning basah tebal", amount: 350, unit: "gram", category: "Bahan Pokok" },
@@ -646,7 +646,7 @@
       nutrition: { protein: "3g", carbs: "34g", fat: "5g" },
       image: "./assets/recipes/klepon.png",
       summary:
-        "Bola ketan kenyal beraroma pandan alami berisi gula merah cair lumer di mulut, berbalut kelapa parut kukus yang gurih.",
+        "Klepon pandan berisi gula merah dan dilapisi kelapa parut.",
       mainIngredients: ["Beras & Mie"],
       ingredients: [
         { name: "Tepung ketan putih", amount: 250, unit: "gram", category: "Bahan Pokok" },
@@ -1403,10 +1403,11 @@
     document.getElementById("modalRecipeSummary").textContent = recipe.summary;
 
     document.getElementById("modalNutritionGrid").innerHTML = `
-      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.calories)}</span><span class="nutrition-lbl">kkal</span></div>
-      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.protein)}</span><span class="nutrition-lbl">Protein</span></div>
-      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.carbs)}</span><span class="nutrition-lbl">Karbo</span></div>
-      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.fat)}</span><span class="nutrition-lbl">Lemak</span></div>
+      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.calories)}</span><span class="nutrition-lbl">kkal*</span></div>
+      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.protein)}</span><span class="nutrition-lbl">Protein*</span></div>
+      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.carbs)}</span><span class="nutrition-lbl">Karbo*</span></div>
+      <div class="nutrition-box"><span class="nutrition-val">${escapeHtml(recipe.nutrition.fat)}</span><span class="nutrition-lbl">Lemak*</span></div>
+      <p class="nutrition-note">*Perkiraan untuk 1 porsi.</p>
     `;
 
     renderModalIngredients();
@@ -1729,7 +1730,7 @@
         return;
       }
       contactForm.reset();
-      showToast(`Terima kasih ${name}! Permintaan resep atau masukan Anda telah kami catat.`);
+      showToast(`Formulir demo berhasil dicoba. Terima kasih, ${name}.`);
     });
   }
 
