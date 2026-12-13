@@ -886,26 +886,24 @@
     if (!root) return;
     const recipes = state.recipes;
     const asset = (name) => `./assets/recipes/${name}`;
-    const authors = ["husein.png", "cici.png", "azwar.png", "alfaro.png", "abid.png"];
     const stories = [
-      { img: "klepon.png", label: "klepon", id: "klepon-pandan-gula-merah" },
-      { img: "mie-aceh.png", label: "mie aceh", id: "mie-goreng-aceh" },
-      { img: "rendang.png", label: "rendang", id: "rendang-minang" },
-      { img: "gado-gado.png", label: "gado gado", id: "gado-gado-siram" },
-      { img: "soto-lamongan.png", label: "soto lamongan", id: "soto-ayam-lamongan" },
-      { img: "nasi-goreng.png", label: "nasi goreng", id: "nasi-goreng-kampung" },
-      { img: "tempe-orek.png", label: "tempe orek", id: "tempe-orek-kecap" },
+      { img: "klepon.png", label: "Klepon", id: "klepon-pandan-gula-merah" },
+      { img: "mie-aceh.png", label: "Mi Aceh", id: "mie-goreng-aceh" },
+      { img: "rendang.png", label: "Rendang", id: "rendang-minang" },
+      { img: "gado-gado.png", label: "Gado-gado", id: "gado-gado-siram" },
+      { img: "soto-lamongan.png", label: "Soto Lamongan", id: "soto-ayam-lamongan" },
+      { img: "nasi-goreng.png", label: "Nasi goreng", id: "nasi-goreng-kampung" },
+      { img: "tempe-orek.png", label: "Tempe orek", id: "tempe-orek-kecap" },
     ];
     const articles = [
-      { title: "Klepon, si hijau mungil dengan kejutan manis", category: "Cerita Kuliner", text: "Jajanan pasar sederhana yang menyimpan cerita panjang tentang tradisi dan kebersamaan.", image: "klepon.png" },
-      { title: "Menyusuri jejak rasa mi Aceh", category: "Jelajah Rasa", text: "Rempah yang berani dan mi kenyal membuat hidangan ini selalu istimewa.", image: "mie-aceh.png" },
-      { title: "Rahasia bumbu rendang yang kaya rasa", category: "Dapur & Teknik", text: "Kenali rempah dan proses memasak perlahan yang mengubah bahan sederhana.", image: "rendang.png" },
-      { title: "Isi piring berwarna dengan gado-gado", category: "Nutrisi", text: "Paduan sayuran, protein, dan saus kacang untuk makan yang seimbang.", image: "gado-gado.png" },
-      { title: "Hangatnya semangkuk soto ayam", category: "Cerita Kuliner", text: "Kaldu kaya rasa dan racikan pelengkap di setiap daerah.", image: "soto-lamongan.png" },
-      { title: "Nasi goreng, menu rumahan yang tak pernah salah", category: "Tips Praktis", text: "Sisa nasi bisa menjadi sajian penuh rasa dengan bahan sederhana.", image: "nasi-goreng.png" },
+      { title: "Klepon matang akan mengapung", category: "Tips Praktis", text: "Masukkan klepon satu per satu ke air mendidih. Angkat saat sudah mengapung, lalu gulingkan di kelapa parut.", image: "klepon.png" },
+      { title: "Mi Aceh: pilih goreng atau berkuah", category: "Kenal Masakan", text: "Bumbu rempahnya tetap kuat di dua versi. Atur banyak kuah sesuai selera saat memasak.", image: "mie-aceh.png" },
+      { title: "Jaga api saat memasak rendang", category: "Dapur & Teknik", text: "Setelah santan menyusut, kecilkan api dan aduk bagian dasar wajan agar bumbu tidak cepat gosong.", image: "rendang.png" },
+      { title: "Saus kacang gado-gado bisa diatur kekentalannya", category: "Tips Praktis", text: "Tambahkan air sedikit demi sedikit sambil diaduk sampai saus mudah disiram ke sayuran.", image: "gado-gado.png" },
+      { title: "Koya ditambahkan saat soto akan disajikan", category: "Dapur & Teknik", text: "Taburkan koya di mangkuk sesaat sebelum makan supaya aromanya terasa dan teksturnya tidak cepat lembek.", image: "soto-lamongan.png" },
+      { title: "Nasi dingin cocok untuk nasi goreng", category: "Tips Praktis", text: "Nasi yang sudah dingin lebih mudah diurai di wajan. Pisahkan gumpalannya sebelum mulai menumis.", image: "nasi-goreng.png" },
     ];
-    const author = (index) => `./assets/recipes/peserta/${authors[index % authors.length]}`;
-    const card = (recipe, index) => `<article class="portal-recipe-card"><div class="portal-recipe-card__author"><img src="${escapeHtml(author(index))}" alt="" loading="lazy">${escapeHtml(recipe.author || "Dapur Nusantara")} <span aria-label="Terverifikasi">✓</span></div><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(Number(recipe.rating).toFixed(1))}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`;
+    const card = (recipe) => `<article class="portal-recipe-card"><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(Number(recipe.rating).toFixed(1))}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`;
     const promoData = [
       { title: "Hangatkan hari dengan rasa rumah", image: "rendang.png", tag: "CERITA DARI SUMATERA", id: "rendang-minang" },
       { title: "Ada cerita di setiap suapan", image: "klepon.png", tag: "MANISNYA TRADISI", id: "klepon-pandan-gula-merah" },
@@ -916,7 +914,7 @@
     document.getElementById("portal-promo-dots").innerHTML = promoData.map((_, i) => `<button type="button" class="portal-dot${i === 1 ? " is-active" : ""}" data-portal-promo="${i}" aria-label="Promo ${i + 1}"></button>`).join("");
     document.getElementById("portal-story-list").innerHTML = stories.map((story) => `<button type="button" class="portal-story" data-open-recipe="${escapeHtml(story.id)}" aria-label="Lihat resep ${escapeHtml(story.label)}"><span><img src="${escapeHtml(asset(story.img))}" alt="" loading="lazy"></span><small>${escapeHtml(story.label)}</small></button>`).join("");
     document.getElementById("portal-favorites").innerHTML = recipes.slice(0, 6).map(card).join("");
-    document.getElementById("portal-today").innerHTML = [...recipes].sort((a, b) => a.cookTime - b.cookTime).slice(0, 6).map(card).join("");
+    document.getElementById("portal-today").innerHTML = recipes.filter((recipe) => recipe.cookTime <= 45).sort((a, b) => a.cookTime - b.cookTime).slice(0, 6).map(card).join("");
     const premiumTrack = document.getElementById("portal-premium");
     if (premiumTrack) premiumTrack.innerHTML = [...recipes].sort((a, b) => b.rating - a.rating).slice(0, 6).map(card).join("");
     const latestArticles = document.getElementById("portal-latest-articles");

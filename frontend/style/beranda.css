@@ -203,16 +203,6 @@
   transform: translateY(-2px);
   border-color: rgba(var(--rgb-primary), 0.35);
 }
-.portal-recipe-card__author {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 12px;
-  color: var(--color-text-muted);
-  font-size: 0.72rem;
-}
-.portal-recipe-card__author img { width: 27px; height: 27px; border-radius: 50%; object-fit: cover; }
-.portal-recipe-card__author span { color: #1472A0; }
 .portal-recipe-card__media {
   position: relative;
   aspect-ratio: 1;
@@ -446,7 +436,6 @@
   .portal-ingredient-layout { grid-template-columns: 1fr; gap: 18px; }
   .portal-filter { position: static; max-height: 380px; }
   .portal-recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-  .portal-recipe-card__author { padding: 8px; font-size: 0.62rem; }
   .portal-recipe-card__body { padding: 9px; }
   .portal-recipe-card h3 { font-size: 0.75rem; }
   .portal-recipe-card__meta { font-size: 0.62rem; }
@@ -2115,8 +2104,8 @@
   object-fit: cover;
 }
 
-/* Chef Official */
-.official-list {
+/* Anggota kelompok */
+.team-list {
   display: flex;
   gap: 16px;
   overflow-x: auto;
@@ -2124,7 +2113,7 @@
   scrollbar-width: none;
 }
 
-.official-card {
+.team-card {
   flex: 0 0 170px;
   display: flex;
   flex-direction: column;
@@ -2137,7 +2126,7 @@
   text-align: center;
 }
 
-.official-card img {
+.team-card img {
   width: 76px;
   height: 76px;
   border-radius: 50%;
@@ -2145,12 +2134,12 @@
   border: 3px solid var(--clr-secondary);
 }
 
-.official-card strong {
+.team-card strong {
   font-size: 0.88rem;
   color: var(--clr-text);
 }
 
-.official-card span {
+.team-card span {
   padding: 5px 16px;
   border-radius: var(--radius-pill);
   background-color: var(--clr-primary);
@@ -2190,7 +2179,7 @@
     height: 56px;
   }
 
-  .official-card {
+  .team-card {
     flex-basis: 140px;
   }
 }
