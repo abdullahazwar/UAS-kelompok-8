@@ -4,6 +4,7 @@
 .portal-page { max-width: 1240px; }
 .portal-heading { max-width: 720px; }
 .portal-article-card { height: 100%; }
+.portal-empty[hidden] { display: none; }
 .portal-article-source {
   display: inline-block;
   margin-top: 10px;
