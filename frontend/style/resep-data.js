@@ -16,7 +16,7 @@
       nutrition: { protein: "32g", carbs: "9g", fat: "34g" },
       image: "./assets/recipes/rendang.png",
       summary:
-        "Daging sapi dimasak lama dengan santan dan bumbu rendang sampai empuk.",
+        "Daging sapi dimasak pelan dengan santan dan bumbu sampai empuk.",
       mainIngredients: ["Daging Sapi", "Santan", "Cabai"],
       ingredients: [
         { name: "Daging sapi has dalam / sandung lamur", amount: 750, unit: "gram", category: "Protein" },
@@ -76,7 +76,7 @@
       nutrition: { protein: "29g", carbs: "28g", fat: "14g" },
       image: "./assets/recipes/soto-lamongan.png",
       summary:
-        "Soto ayam kuah kuning dengan soun, telur rebus, ayam suwir, dan koya.",
+        "Soto ayam kuah kuning dengan soun, telur, koya, dan ayam suwir.",
       mainIngredients: ["Ayam", "Telur", "Sayuran"],
       ingredients: [
         { name: "Dada & paha ayam kampung", amount: 500, unit: "gram", category: "Protein" },
@@ -135,7 +135,7 @@
       nutrition: { protein: "18g", carbs: "54g", fat: "15g" },
       image: "./assets/recipes/nasi-goreng.png",
       summary:
-        "Nasi goreng berbumbu bawang dan terasi, disajikan dengan telur mata sapi dan kerupuk udang.",
+        "Nasi goreng kampung dengan terasi, cabai, dan telur mata sapi.",
       mainIngredients: ["Beras & Mie", "Telur", "Cabai"],
       ingredients: [
         { name: "Nasi putih pera dingin", amount: 400, unit: "gram", category: "Bahan Pokok" },
@@ -193,7 +193,7 @@
       nutrition: { protein: "27g", carbs: "7g", fat: "19g" },
       image: "./assets/recipes/sate-lilit.png",
       summary:
-        "Ikan tenggiri berbumbu dan kelapa dililitkan pada batang serai, lalu dipanggang.",
+        "Ikan berbumbu dililitkan ke batang serai, lalu dipanggang sampai matang.",
       mainIngredients: ["Ikan", "Santan", "Cabai"],
       ingredients: [
         { name: "Fillet ikan tenggiri giling dingin", amount: 450, unit: "gram", category: "Protein" },
@@ -251,7 +251,7 @@
       nutrition: { protein: "16g", carbs: "36g", fat: "21g" },
       image: "./assets/recipes/gado-gado.png",
       summary:
-        "Sayuran rebus, tahu, tempe, dan telur disajikan dengan saus kacang.",
+        "Sayuran rebus, tahu, tempe, dan telur dengan saus kacang.",
       mainIngredients: ["Sayuran", "Tahu & Tempe", "Telur"],
       ingredients: [
         { name: "Kacang tanah kupas goreng", amount: 200, unit: "gram", category: "Bahan Pokok" },
@@ -309,7 +309,7 @@
       nutrition: { protein: "30g", carbs: "14g", fat: "26g" },
       image: "./assets/recipes/rawon.png",
       summary:
-        "Rawon berisi daging sapi dengan kuah kluwek, taoge, dan telur asin.",
+        "Rawon dengan kuah kluwek, potongan daging, taoge, dan telur asin.",
       mainIngredients: ["Daging Sapi", "Telur", "Sayuran"],
       ingredients: [
         { name: "Daging sandung lamur / brisket sapi", amount: 600, unit: "gram", category: "Protein" },
@@ -367,7 +367,7 @@
       nutrition: { protein: "34g", carbs: "11g", fat: "29g" },
       image: "./assets/recipes/ayam-betutu.png",
       summary:
-        "Ayam betutu dimasak dengan bumbu Bali dan disajikan dengan kacang tanah goreng.",
+        "Ayam berbumbu rempah Bali yang dimasak sampai empuk, lalu disajikan dengan kacang goreng.",
       mainIngredients: ["Ayam", "Cabai", "Sayuran"],
       ingredients: [
         { name: "Ayam kampung potong 4 bagian", amount: 800, unit: "gram", category: "Protein" },
@@ -425,7 +425,7 @@
       nutrition: { protein: "31g", carbs: "18g", fat: "27g" },
       image: "./assets/recipes/coto-makassar.png",
       summary:
-        "Coto Makassar berisi daging sapi dengan kuah bumbu kacang, disajikan bersama buras atau ketupat.",
+        "Daging sapi dengan kuah kacang berbumbu. Enak disantap dengan buras atau ketupat.",
       mainIngredients: ["Daging Sapi"],
       ingredients: [
         { name: "Daging sapi has luar", amount: 500, unit: "gram", category: "Protein" },
@@ -483,7 +483,7 @@
       nutrition: { protein: "6g", carbs: "24g", fat: "3g" },
       image: "./assets/recipes/sayur-asem.png",
       summary:
-        "Sayur asem berisi jagung, labu siam, kacang panjang, dan melinjo dalam kuah asam.",
+        "Sayur asem berisi jagung, labu siam, kacang panjang, dan melinjo.",
       mainIngredients: ["Sayuran", "Cabai"],
       ingredients: [
         { name: "Jagung manis potong 4 bagian", amount: 2, unit: "buah", category: "Sayur & Rempah" },
@@ -534,7 +534,7 @@
       nutrition: { protein: "15g", carbs: "21g", fat: "13g" },
       image: "./assets/recipes/tempe-orek.png",
       summary:
-        "Tempe dimasak dengan kecap, cabai, dan daun salam.",
+        "Tempe goreng yang dibalut kecap pedas manis.",
       mainIngredients: ["Tahu & Tempe", "Cabai"],
       ingredients: [
         { name: "Tempe papan iris korek api", amount: 400, unit: "gram", category: "Protein" },
@@ -585,7 +585,7 @@
       nutrition: { protein: "24g", carbs: "58g", fat: "18g" },
       image: "./assets/recipes/mie-aceh.png",
       summary:
-        "Mi kuning dimasak dengan daging sapi, tomat, kol, dan bumbu kari Aceh.",
+        "Mi Aceh goreng dengan daging sapi, tomat, kol, dan bumbu kari.",
       mainIngredients: ["Beras & Mie", "Daging Sapi", "Cabai", "Sayuran"],
       ingredients: [
         { name: "Mie kuning basah tebal", amount: 350, unit: "gram", category: "Bahan Pokok" },
@@ -636,7 +636,7 @@
       nutrition: { protein: "3g", carbs: "34g", fat: "5g" },
       image: "./assets/recipes/klepon.png",
       summary:
-        "Klepon pandan berisi gula merah dan dilapisi kelapa parut.",
+        "Klepon pandan berisi gula merah cair dan dibalut kelapa parut.",
       mainIngredients: ["Beras & Mie"],
       ingredients: [
         { name: "Tepung ketan putih", amount: 250, unit: "gram", category: "Bahan Pokok" },
