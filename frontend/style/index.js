@@ -27,7 +27,6 @@
       sort: "popular",
     },
     activeModalRecipeId: null,
-    modalCheckedIngredients: new Set(),
     cooking: {
       recipeId: null,
       stepIndex: 0,
@@ -604,7 +603,6 @@
     if (!recipe || !backdrop) return;
 
     state.activeModalRecipeId = recipe.id;
-    state.modalCheckedIngredients = new Set();
 
     const img = document.getElementById("modalRecipeImg");
     if (img) {
@@ -615,11 +613,8 @@
       };
     }
 
-    document.getElementById("modalRecipeTags").innerHTML = `
-      <span class="card-pill card-pill--accent">${escapeHtml(recipe.regionLabel || recipe.region)}</span>
-      <span class="card-pill">${escapeHtml(recipe.category)}</span>
-      <span class="card-pill">${escapeHtml(recipe.cookTime)} mnt · ${escapeHtml(recipe.difficulty)}</span>
-    `;
+    document.getElementById("modalRecipeTags").textContent =
+      `${recipe.regionLabel || recipe.region} · ${recipe.cookTime} menit · ${recipe.difficulty}`;
     document.getElementById("modalRecipeTitle").textContent = recipe.title;
     document.getElementById("modalRecipeSummary").textContent = recipe.summary;
 
@@ -646,29 +641,16 @@
     listEl.innerHTML = recipe.ingredients
       .map((ing, idx) => {
         const amountText = formatAmount(ing.amount);
-        const checked = state.modalCheckedIngredients.has(idx);
+        const amount = [amountText, ing.unit].filter(Boolean).join(" ");
         return `
-          <li class="ingredient-item ${checked ? "has-item" : ""}">
-            <label class="ingredient-check-label">
-              <input type="checkbox" data-modal-ing-check="${idx}" ${checked ? "checked" : ""} />
-              <span class="ingredient-name-text">
-                <span class="ingredient-amount">${escapeHtml(amountText)} ${escapeHtml(ing.unit)}</span>
-                ${escapeHtml(ing.name)}
-              </span>
-            </label>
+          <li class="ingredient-item">
+            <span class="ingredient-amount">${idx + 1}.</span>
+            <span class="ingredient-name-text">${amount ? `${escapeHtml(amount)} ` : ""}${escapeHtml(ing.name)}</span>
           </li>
         `;
       })
       .join("");
 
-    listEl.querySelectorAll("[data-modal-ing-check]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        const idx = Number(cb.dataset.modalIngCheck);
-        if (cb.checked) state.modalCheckedIngredients.add(idx);
-        else state.modalCheckedIngredients.delete(idx);
-        renderModalIngredients();
-      });
-    });
   }
 
   function renderModalSteps(recipe) {
@@ -682,9 +664,8 @@
           <div>
             <div class="step-preview-title">
               <span>${escapeHtml(step.title)}</span>
-              ${step.durationMinutes ? `<span class="step-time-pill">⏱ ${escapeHtml(step.durationMinutes)} mnt</span>` : ""}
+              ${step.durationMinutes ? `<span class="step-time-text">${escapeHtml(step.durationMinutes)} menit</span>` : ""}
             </div>
-            <p class="step-preview-text">${escapeHtml(step.text)}</p>
           </div>
         </li>
       `
@@ -840,9 +821,9 @@
     document.getElementById("cookRecipeName").textContent = recipe.title;
     const cookBar = document.getElementById("cookProgressBar");
     if (cookBar) cookBar.value = Math.round((currentNum / total) * 100);
-    document.getElementById("cookStepBadge").textContent = `Langkah ${currentNum} dari ${total}`;
+    document.getElementById("cookStepBadge").textContent = `${currentNum} / ${total}`;
     document.getElementById("cookStepDurationBadge").textContent = step.durationMinutes
-      ? `Estimasi ${step.durationMinutes} menit`
+      ? `${step.durationMinutes} menit`
       : "Tanpa batas waktu";
     document.getElementById("cookStepHeading").textContent = step.title;
     document.getElementById("cookStepText").textContent = step.text;
@@ -896,7 +877,7 @@
     const display = document.getElementById("cookTimerDisplay");
     const toggleBtn = document.getElementById("cookTimerToggleBtn");
     if (display) display.textContent = formatClock(state.cooking.timerSeconds);
-    if (toggleBtn) toggleBtn.textContent = state.cooking.timerRunning ? "Jeda Timer" : "Mulai Timer";
+    if (toggleBtn) toggleBtn.textContent = state.cooking.timerRunning ? "Jeda" : "Mulai";
   }
 
   function toggleCookingTimer() {

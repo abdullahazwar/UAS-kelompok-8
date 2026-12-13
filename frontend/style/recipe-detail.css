@@ -1,0 +1,177 @@
+/* Shared recipe detail styles for the catalog and ingredient pages. */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(var(--rgb-text), 0.55);
+  backdrop-filter: blur(5px);
+}
+
+.modal-backdrop[hidden] { display: none; }
+
+.recipe-modal {
+  position: relative;
+  width: min(100%, 980px);
+  max-height: 92vh;
+  overflow-y: auto;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+}
+
+.modal-close-btn {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  font-size: 1.4rem;
+}
+
+.modal-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 24px;
+  padding: 26px 60px 24px 26px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-photo,
+.modal-photo img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+.modal-meta-line {
+  margin: 4px 0 10px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.modal-header-info h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.modal-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 14px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.nutrition-box { padding: 6px 2px; text-align: left; }
+.nutrition-val { display: block; font-weight: 800; }
+.nutrition-lbl, .nutrition-note { color: var(--text-muted); font-size: 0.74rem; }
+.nutrition-note { grid-column: 1 / -1; margin: 0; }
+.modal-cta-row { display: flex; margin-top: 12px; }
+
+.modal-body-columns {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 30px;
+  padding: 22px 26px 28px;
+}
+
+.modal-section-head { margin-bottom: 10px; }
+.modal-section-head h3 { font-size: 1.05rem; font-weight: 800; }
+
+.ingredient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 2px 0;
+  background: transparent;
+  border: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ingredient-amount { flex: 0 0 auto; color: var(--clr-primary); font-weight: 700; }
+.ingredient-name-text { min-width: 0; }
+
+.step-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-preview-item {
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.step-num-badge {
+  flex: 0 0 auto;
+  color: var(--clr-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.step-preview-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 3px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.step-time-text { color: var(--text-muted); font-size: 0.76rem; font-weight: 400; }
+.step-preview-text { color: var(--text-secondary); font-size: 0.83rem; line-height: 1.45; }
+
+@media (max-width: 760px) {
+  .modal-backdrop { padding: 10px; }
+  .recipe-modal { max-height: 95vh; border-radius: var(--radius-lg); }
+  .modal-hero, .modal-body-columns { grid-template-columns: minmax(0, 1fr); }
+  .modal-hero { gap: 16px; padding: 18px 16px; }
+  .modal-photo, .modal-photo img { height: 210px; }
+  .modal-body-columns { gap: 22px; padding: 18px 16px 22px; }
+  .modal-cta-row .btn { width: 100%; }
+}

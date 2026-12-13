@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./style/style.css" />
   <link rel="stylesheet" href="./style/portal.css" />
   <link rel="stylesheet" href="./style/bahan.css" />
+  <link rel="stylesheet" href="./style/recipe-detail.css" />
   <link rel="stylesheet" href="./style/cooking.css" />
 </head>
 <body>
@@ -65,21 +66,20 @@
       <div class="modal-hero">
         <div class="modal-photo"><img id="modalRecipeImg" src="" alt="" /></div>
         <div class="modal-header-info">
-          <div class="card-tags-row" id="modalRecipeTags"></div>
+          <p class="modal-meta-line" id="modalRecipeTags"></p>
           <h2 id="modalRecipeTitle">Judul Resep</h2>
           <p class="modal-summary" id="modalRecipeSummary"></p>
           <div class="nutrition-grid" id="modalNutritionGrid"></div>
-          <div class="modal-cta-row"><button type="button" class="btn btn-primary" id="modalStartCookBtn">Mulai Mode Memasak (Step-by-Step)</button></div>
+          <div class="modal-cta-row"><button type="button" class="btn btn-primary" id="modalStartCookBtn">Mulai masak</button></div>
         </div>
       </div>
       <div class="modal-body-columns">
         <section>
-          <div class="modal-section-head"><h3>Bahan-Bahan</h3></div>
-          <p class="modal-helper-text">Centang bahan yang sudah Anda siapkan sebelum mulai memasak.</p>
-          <ul class="ingredient-list" id="modalIngredientsList"></ul>
+          <div class="modal-section-head"><h3>Bahan</h3></div>
+          <ol class="ingredient-list" id="modalIngredientsList"></ol>
         </section>
         <section>
-          <div class="modal-section-head"><h3>Ringkasan Langkah Memasak</h3></div>
+          <div class="modal-section-head"><h3>Cara membuat</h3></div>
           <ol class="step-preview-list" id="modalStepsPreview"></ol>
         </section>
       </div>
@@ -89,29 +89,28 @@
   <!-- Full-Screen Mode Baca Langkah Memasak (Step-by-Step) -->
   <section class="cooking-mode-overlay" id="cookingModeOverlay" role="dialog" aria-modal="true" aria-labelledby="cookRecipeName" hidden>
     <div class="cook-topbar">
-      <div class="cook-title-wrap"><div class="cook-recipe-label">Mode Baca Langkah Memasak</div><h2 class="cook-recipe-name" id="cookRecipeName">Nama Resep</h2></div>
+      <div class="cook-title-wrap"><div class="cook-recipe-label">Cara memasak</div><h2 class="cook-recipe-name" id="cookRecipeName">Nama Resep</h2></div>
       <div class="cook-controls-top">
         <button type="button" class="cook-icon-btn" id="cookFontDecreaseBtn" aria-label="Perkecil teks langkah">A−</button>
         <button type="button" class="cook-icon-btn" id="cookFontIncreaseBtn" aria-label="Perbesar teks langkah">A+</button>
-        <button type="button" class="cook-icon-btn" id="cookExitBtn">Keluar ✕</button>
+        <button type="button" class="cook-icon-btn cook-exit-btn" id="cookExitBtn" aria-label="Keluar dari mode memasak" title="Keluar">×</button>
       </div>
     </div>
     <progress class="cook-progress-bar" id="cookProgressBar" value="0" max="100" aria-label="Progres langkah memasak"></progress>
     <div class="cook-stage">
       <div class="cook-card" id="cookCard" data-font="normal">
-        <div class="cook-step-header"><span class="cook-step-badge" id="cookStepBadge">Langkah 1 dari 4</span><span class="card-pill" id="cookStepDurationBadge">Estimasi 10 menit</span></div>
+        <div class="cook-step-header"><span class="cook-step-badge" id="cookStepBadge">1 / 4</span><span class="cook-step-time" id="cookStepDurationBadge">10 menit</span></div>
         <h3 class="cook-step-heading" id="cookStepHeading">Judul Langkah</h3>
         <p class="cook-step-text" id="cookStepText">Instruksi langkah memasak.</p>
         <div class="cook-tools-grid" id="cookToolsGrid">
-          <div class="cook-timer-box"><span class="cook-box-label">Timer Langkah Masak</span><div class="cook-timer-display" id="cookTimerDisplay">05:00</div><div class="cook-timer-actions"><button type="button" class="btn btn-primary btn-sm" id="cookTimerToggleBtn">Mulai Timer</button><button type="button" class="btn btn-secondary btn-sm" id="cookTimerResetBtn">Reset</button></div></div>
-          <div class="cook-ingredients-box"><span class="cook-box-label">Bahan pada Langkah Ini</span><ul class="cook-step-ing-list" id="cookStepIngredients"></ul></div>
+          <div class="cook-timer-box"><span class="cook-box-label">Timer</span><div class="cook-timer-display" id="cookTimerDisplay">05:00</div><div class="cook-timer-actions"><button type="button" class="btn btn-primary btn-sm" id="cookTimerToggleBtn">Mulai</button><button type="button" class="btn btn-secondary btn-sm" id="cookTimerResetBtn">Ulangi</button></div></div>
+          <div class="cook-ingredients-box"><span class="cook-box-label">Bahan yang dipakai</span><ul class="cook-step-ing-list" id="cookStepIngredients"></ul></div>
         </div>
         <div class="cook-tip-box" id="cookTipBox"></div>
       </div>
     </div>
     <div class="cook-bottombar">
       <button type="button" class="cook-nav-btn cook-nav-btn--prev" id="cookPrevBtn">← Sebelumnya</button>
-      <span class="cook-kbd-hint">Pintasan: ← → pindah langkah · Spasi timer · Esc keluar</span>
       <button type="button" class="cook-nav-btn cook-nav-btn--next" id="cookNextBtn">Berikutnya →</button>
     </div>
   </section>
