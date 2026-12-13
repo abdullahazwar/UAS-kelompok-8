@@ -12,14 +12,35 @@
       const ingredientImages = { "Ayam": "ayam", "Telur": "telur", "Tahu": "tahu", "Tempe": "tempe", "Kentang": "kentang", "Daging Sapi": "daging-sapi", "Ikan": "ikan", "Santan": "santan", "Cabai": "cabai", "Sayuran": "sayuran", "Beras & Mie": "beras-mie", "Bawang": "bawang", "Kelapa": "kelapa", "Tepung": "tepung" };
       ingredientList.innerHTML = `<section class="portal-ingredient-group"><h3>Bahan Populer</h3>${ingredients.slice(0, 5).map(ingredientRow).join("")}</section><section class="portal-ingredient-group"><h3>Bahan A–Z</h3>${[...ingredients.slice(5)].sort((a,b) => a.localeCompare(b,"id")).map(ingredientRow).join("")}</section>`;
       const input = document.getElementById("portal-ingredient-search");
+      const resultCount = document.getElementById("portal-result-count");
+      const resultGrid = document.getElementById("portal-ingredient-results");
+      const emptyState = document.getElementById("portal-empty");
+      const emptyHeading = emptyState.querySelector("h3");
+      const emptyText = emptyState.querySelector("p");
+      const defaultEmptyHeading = emptyHeading.textContent;
+      const defaultEmptyText = emptyText.textContent;
       const update = () => {
-        const selected = [...ingredientList.querySelectorAll("input:checked")].map((box) => box.value);
+        const selected = [...ingredientList.querySelectorAll("input:checked")].map((box) => box.value.toLocaleLowerCase("id"));
         const query = input.value.trim().toLocaleLowerCase("id");
-        ingredientList.querySelectorAll(".portal-ingredient").forEach((row) => { row.hidden = !row.textContent.toLocaleLowerCase("id").includes(query); });
-        const matches = selected.length ? state.recipes.filter((recipe) => selected.some((name) => (recipe.mainIngredients || []).some((part) => part.toLocaleLowerCase("id").includes(name.toLocaleLowerCase("id"))))) : [];
-        document.getElementById("portal-result-count").textContent = selected.length ? `${matches.length} resep cocok` : "";
-        document.getElementById("portal-ingredient-results").innerHTML = matches.map((recipe) => `<article class="portal-recipe-card"><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(recipe.rating)}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`).join("");
-        document.getElementById("portal-empty").hidden = selected.length > 0;
+        ingredientList.querySelectorAll(".portal-ingredient").forEach((row) => {
+          const name = row.querySelector("span").textContent.toLocaleLowerCase("id");
+          row.hidden = Boolean(query) && !name.includes(query) && !row.querySelector("input").checked;
+        });
+        const isFiltering = selected.length > 0 || query.length > 0;
+        const matches = isFiltering ? state.recipes.filter((recipe) => {
+          const ingredientNames = [
+            ...(recipe.mainIngredients || []),
+            ...(recipe.ingredients || []).map((ingredient) => ingredient.name || ""),
+          ].map((name) => name.toLocaleLowerCase("id"));
+          const matchesSelected = !selected.length || selected.some((name) => ingredientNames.some((ingredient) => ingredient.includes(name)));
+          const matchesQuery = !query || recipe.title.toLocaleLowerCase("id").includes(query) || ingredientNames.some((ingredient) => ingredient.includes(query));
+          return matchesSelected && matchesQuery;
+        }) : [];
+        resultCount.textContent = isFiltering ? `${matches.length} resep cocok` : "";
+        resultGrid.innerHTML = matches.map((recipe) => `<article class="portal-recipe-card"><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(recipe.rating)}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`).join("");
+        emptyState.hidden = !isFiltering || matches.length > 0;
+        emptyHeading.textContent = isFiltering ? "Belum ada resep yang cocok" : defaultEmptyHeading;
+        emptyText.textContent = isFiltering ? "Coba kata kunci bahan lain atau pilih bahan yang tersedia." : defaultEmptyText;
       };
       input?.addEventListener("input", update);
       ingredientList.addEventListener("change", update);
@@ -35,18 +56,18 @@
     }
 
     const articleData = [
-      { title: "Klepon, si hijau mungil dengan kejutan manis", category: "Cerita Kuliner", text: "Jajanan pasar sederhana yang menyimpan cerita panjang tentang tradisi dan kebersamaan.", image: "klepon.png" },
-      { title: "Menyusuri jejak rasa mi Aceh", category: "Jelajah Rasa", text: "Rempah yang berani dan mi kenyal membuat hidangan ini selalu istimewa.", image: "mie-aceh.png" },
-      { title: "Rahasia bumbu rendang yang kaya rasa", category: "Dapur & Teknik", text: "Kenali rempah dan proses memasak perlahan yang mengubah bahan sederhana.", image: "rendang.png" },
-      { title: "Isi piring berwarna dengan gado-gado", category: "Nutrisi", text: "Paduan sayuran, protein, dan saus kacang untuk makan yang seimbang.", image: "gado-gado.png" },
-      { title: "Pilih lauk berprotein untuk menu harian", category: "Nutrisi", text: "Telur, tempe, ikan, dan kacang-kacangan membantu melengkapi kebutuhan protein keluarga.", image: "sate-lilit.png" },
-      { title: "Tambah sayur dan buah dalam piring", category: "Nutrisi", text: "Warna dan jenis bahan yang beragam membantu menu harian lebih seimbang.", image: "sayur-asem.png" },
-      { title: "Hangatnya semangkuk soto ayam", category: "Cerita Kuliner", text: "Kaldu kaya rasa dan racikan pelengkap di setiap daerah.", image: "soto-lamongan.png" },
+      { title: "Klepon diisi gula merah sebelum direbus", category: "Cerita Kuliner", text: "Adonan tepung ketan dibentuk mengelilingi gula merah, lalu direbus sampai mengapung. Kelapa parut jadi pelengkapnya.", image: "klepon.png" },
+      { title: "Mi Aceh bisa disajikan goreng atau berkuah", category: "Jelajah Rasa", text: "Bumbu rempah dan cabai menjadi dasar rasanya. Banyaknya kuah bisa disesuaikan saat memasak.", image: "mie-aceh.png" },
+      { title: "Rendang dimasak sampai santannya menyusut", category: "Cerita Kuliner", text: "Daging dan bumbu dimasak perlahan. Aduk bagian dasar wajan sesekali agar bumbu tidak cepat gosong.", image: "rendang.png" },
+      { title: "Koya ditambahkan saat Soto Lamongan disajikan", category: "Cerita Kuliner", text: "Kerupuk udang dan bawang putih goreng dihaluskan menjadi koya, lalu ditaburkan ke mangkuk soto.", image: "soto-lamongan.png" },
+      { title: "Isi satu piring dengan beragam bahan", category: "Nutrisi", text: "Panduan Isi Piringku Kemenkes membagi setengah piring untuk sayur dan buah, lalu setengah lainnya untuk makanan pokok dan lauk.", image: "gado-gado.png", sourceUrl: "https://ayosehat.kemkes.go.id/isi-piringku-kebutuhan-gizi-harian-seimbang", sourceLabel: "Sumber: Kementerian Kesehatan RI" },
+      { title: "Variasikan pilihan lauk", category: "Nutrisi", text: "Ikan, telur, ayam, tahu, dan tempe bisa menjadi pilihan lauk. Kombinasikan dengan bahan lain yang tersedia di rumah.", image: "sate-lilit.png", sourceUrl: "https://ayosehat.kemkes.go.id/isi-piringku-kebutuhan-gizi-harian-seimbang", sourceLabel: "Sumber: Kementerian Kesehatan RI" },
+      { title: "Sisihkan ruang untuk sayur dan buah", category: "Nutrisi", text: "Dalam panduan Isi Piringku, sayur dan buah mengisi setengah piring. Jenisnya bisa diganti sesuai musim dan bahan yang mudah didapat.", image: "sayur-asem.png", sourceUrl: "https://ayosehat.kemkes.go.id/isi-piringku-kebutuhan-gizi-harian-seimbang", sourceLabel: "Sumber: Kementerian Kesehatan RI" },
       { title: "Simpan rempah agar aromanya awet", category: "Tips Praktis", text: "Letakkan rempah kering di wadah rapat, jauh dari panas dan kelembapan.", image: "rawon.png" },
       { title: "Siapkan bahan sebelum mulai memasak", category: "Tips Praktis", text: "Cuci, potong, dan ukur bahan lebih dulu agar proses memasak rapi dan lancar.", image: "nasi-goreng.png" },
       { title: "Jaga talenan tetap bersih", category: "Tips Praktis", text: "Pisahkan talenan bahan mentah dan siap santap untuk menjaga kebersihan dapur.", image: "gado-gado.png" },
     ];
-    const articleCard = (article) => `<article class="portal-article-card"><img src="./assets/recipes/${escapeHtml(article.image)}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p></div></article>`;
+    const articleCard = (article) => `<article class="portal-article-card"><img src="./assets/recipes/${escapeHtml(article.image)}" alt="" loading="lazy"><div><small>${escapeHtml(article.category)}</small><h2>${escapeHtml(article.title)}</h2><p>${escapeHtml(article.text)}</p>${article.sourceUrl ? `<a class="portal-article-source" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.sourceLabel || "Baca sumber")}</a>` : ""}</div></article>`;
     const hero = document.getElementById("portal-hero");
     const heroTitle = document.getElementById("portal-hero-title");
     if (hero && heroTitle) {
