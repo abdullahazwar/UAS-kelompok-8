@@ -19,6 +19,9 @@
       const emptyText = emptyState.querySelector("p");
       const defaultEmptyHeading = emptyHeading.textContent;
       const defaultEmptyText = emptyText.textContent;
+      const params = new URLSearchParams(location.search);
+      const preset = params.get("bahan");
+      const category = params.get("kategori")?.trim() || "";
       const update = () => {
         const selected = [...ingredientList.querySelectorAll("input:checked")].map((box) => box.value.toLocaleLowerCase("id"));
         const query = input.value.trim().toLocaleLowerCase("id");
@@ -26,7 +29,7 @@
           const name = row.querySelector("span").textContent.toLocaleLowerCase("id");
           row.hidden = Boolean(query) && !name.includes(query) && !row.querySelector("input").checked;
         });
-        const isFiltering = selected.length > 0 || query.length > 0;
+        const isFiltering = selected.length > 0 || query.length > 0 || category.length > 0;
         const matches = isFiltering ? state.recipes.filter((recipe) => {
           const ingredientNames = [
             ...(recipe.mainIngredients || []),
@@ -34,9 +37,10 @@
           ].map((name) => name.toLocaleLowerCase("id"));
           const matchesSelected = !selected.length || selected.some((name) => ingredientNames.some((ingredient) => ingredient.includes(name)));
           const matchesQuery = !query || recipe.title.toLocaleLowerCase("id").includes(query) || ingredientNames.some((ingredient) => ingredient.includes(query));
-          return matchesSelected && matchesQuery;
+          const matchesCategory = !category || recipe.category.toLocaleLowerCase("id") === category.toLocaleLowerCase("id");
+          return matchesSelected && matchesQuery && matchesCategory;
         }) : [];
-        resultCount.textContent = isFiltering ? `${matches.length} resep cocok` : "";
+        resultCount.textContent = isFiltering ? `${matches.length} resep${category ? ` · ${category}` : " cocok"}` : "";
         resultGrid.innerHTML = matches.map((recipe) => `<article class="portal-recipe-card"><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(recipe.rating)}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`).join("");
         emptyState.hidden = !isFiltering || matches.length > 0;
         emptyHeading.textContent = isFiltering ? "Belum ada resep yang cocok" : defaultEmptyHeading;
@@ -44,8 +48,6 @@
       };
       input?.addEventListener("input", update);
       ingredientList.addEventListener("change", update);
-      const params = new URLSearchParams(location.search);
-      const preset = params.get("bahan");
       if (preset) ingredientList.querySelectorAll("input").forEach((box) => { box.checked = box.value.toLowerCase() === preset.toLowerCase(); });
       if (params.has("cari")) input.value = params.get("cari");
       update();
