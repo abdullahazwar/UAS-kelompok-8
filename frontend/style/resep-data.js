@@ -55,7 +55,7 @@
           title: "Aduk Rendang hingga Bumbu Mengering",
           text: "Kecilkan api ke paling rendah, aduk perlahan dari bagian dasar wajan agar bumbu dan dedak kelapa tidak gosong hingga berwarna cokelat gelap pekat.",
           durationMinutes: 42,
-          tip: "Matikan api saat bumbu sudah kering berminyak dan menempel sempurna di permukaan daging.",
+          tip: "Matikan api saat bumbu sudah kering, berminyak, dan melapisi daging.",
           ingredientsUsed: ["Daging sapi has dalam / sandung lamur"],
         },
       ],
@@ -91,16 +91,16 @@
       steps: [
         {
           title: "Rebus Ayam untuk Kuah",
-          text: "Rebus ayam dalam 1,5 liter air dengan api sedang hingga mendidih. Buang buih kotoran di permukaan agar kuah soto tetap bening dan segar.",
+          text: "Rebus ayam dalam 1,5 liter air dengan api sedang hingga mendidih. Buang buih yang muncul di permukaan kuah.",
           durationMinutes: 15,
           tip: "Membakar kunyit sebelum dihaluskan menghilangkan bau langu sekaligus memperkaya warna kuning keemasan.",
           ingredientsUsed: ["Dada & paha ayam kampung"],
         },
         {
           title: "Tumis Bumbu Kuning",
-          text: "Haluskan kunyit bakar, bawang putih, kemiri sangrai, dan ketumbar. Tumis bersama serai, daun salam, dan daun jeruk hingga harum matang, lalu tuang ke panci kaldu.",
+          text: "Haluskan kunyit bakar, bawang putih, kemiri sangrai, dan ketumbar. Tumis bersama serai, daun salam, dan daun jeruk sampai matang, lalu tuang ke panci kaldu.",
           durationMinutes: 10,
-          tip: "Pastikan bumbu ditumis sampai benar-benar tanak dan harum sebelum masuk ke kuah rebusan.",
+          tip: "Tumis bumbu sampai baunya tidak langu sebelum dicampurkan ke kuah.",
           ingredientsUsed: ["Kunyit bakar & jahe", "Bawang putih & kemiri sangrai", "Serai, daun salam & daun jeruk"],
         },
         {
@@ -228,7 +228,7 @@
         },
         {
           title: "Panggang Sate Lilit",
-          text: "Panggang sate lilit di atas bara atau wajan pemanggang bergaris sambil dibalik perlahan hingga matang merata dan beraroma serai bakar.",
+          text: "Panggang sate lilit di atas bara atau wajan pemanggang. Balik sesekali sampai permukaannya kecokelatan dan bagian dalamnya matang.",
           durationMinutes: 7,
           tip: "Sajikan langsung bersama sambal matah segar dan nasi hangat.",
           ingredientsUsed: ["Gula merah sisir & garam"],
@@ -381,7 +381,7 @@
       steps: [
         {
           title: "Iris Bumbu Betutu",
-          text: "Cincang halus bawang merah, bawang putih, cabai, kunyit, kencur, jahe, dan lengkuas. Remas bersama terasi bakar dan minyak kelapa hingga beraroma kuat.",
+          text: "Cincang bawang merah, bawang putih, cabai, kunyit, kencur, jahe, dan lengkuas. Remas bersama terasi bakar dan minyak kelapa sampai tercampur rata.",
           durationMinutes: 12,
           tip: "Irisan bumbu yang agak kasar memberi tekstur berbeda dari bumbu yang diblender.",
           ingredientsUsed: ["Bawang merah & bawang putih rajang", "Cabai rawit & cabai merah rajang", "Kunyit, kencur, jahe & lengkuas"],
@@ -446,7 +446,7 @@
         },
         {
           title: "Haluskan Kacang dan Bumbu",
-          text: "Blender halus kacang tanah sangrai dengan sedikit air kaldu. Haluskan terpisah bawang putih, kemiri, lengkuas, ketumbar, dan jintan lalu tumis harum.",
+          text: "Blender kacang tanah sangrai dengan sedikit air kaldu. Haluskan bawang putih, kemiri, lengkuas, ketumbar, dan jintan, lalu tumis sampai bumbunya matang.",
           durationMinutes: 10,
           tip: "Sangrai kacang dengan api kecil agar matang merata tanpa gosong dan tidak pahit.",
           ingredientsUsed: ["Kacang tanah sangrai kupas", "Lengkuas, bawang putih & kemiri", "Ketumbar & jintan sangrai"],
@@ -606,7 +606,7 @@
         },
         {
           title: "Masukkan Sayuran dan Kecap",
-          text: "Tambahkan potongan tomat, kol, kecap manis, dan kecap asin. Aduk hingga tomat agak melumat membentuk saus nyemek yang kaya rasa.",
+          text: "Tambahkan tomat, kol, kecap manis, dan kecap asin. Aduk sampai tomat melunak dan kuahnya sedikit mengental.",
           durationMinutes: 8,
           tip: "Tomat segar memberi asam alami yang menyeimbangkan pekatnya rempah kari.",
           ingredientsUsed: ["Tomat merah potong baji", "Kol iris & taoge segar", "Kecap manis & kecap asin"],
