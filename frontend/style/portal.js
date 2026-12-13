@@ -74,9 +74,9 @@
       const topic = hero.dataset.heroTopic;
       const custom = {
         Bahan: [
-          { title: "Masak dari isi dapurmu", category: "Bahan Makanan", text: "Pilih bahan yang tersedia, temukan resep yang cocok.", image: "ayam-betutu.png" },
-          { title: "Ayam, telur, tahu, tempe", category: "Bahan Makanan", text: "Bahan sederhana jadi hidangan istimewa.", image: "tempe-orek.png" },
-          { title: "Sayur segar setiap hari", category: "Bahan Makanan", text: "Padukan sayuran dengan bumbu Nusantara.", image: "sayur-asem.png" },
+          { title: "Cari resep dari bahan yang ada", category: "Bahan Makanan", text: "Pilih bahan di daftar atau ketik nama resep untuk melihat kecocokannya.", image: "ayam-betutu.png" },
+          { title: "Mulai dari ayam, telur, atau tempe", category: "Bahan Makanan", text: "Pencarian akan menampilkan resep yang memakai bahan pilihanmu.", image: "tempe-orek.png" },
+          { title: "Pilih sayuran yang tersedia", category: "Bahan Makanan", text: "Gunakan daftar bahan untuk mencari resep sayur yang ada di katalog.", image: "sayur-asem.png" },
         ],
       };
       const picks = custom[topic] ? custom[topic] : topic === "Tips"
