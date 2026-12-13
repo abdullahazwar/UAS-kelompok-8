@@ -20,7 +20,7 @@
       const defaultEmptyHeading = emptyHeading.textContent;
       const defaultEmptyText = emptyText.textContent;
       const params = new URLSearchParams(location.search);
-      const preset = params.get("bahan");
+      const preset = params.getAll("bahan").flatMap((value) => value.split(",")).map((name) => name.trim()).filter(Boolean);
       const category = params.get("kategori")?.trim() || "";
       const update = () => {
         const selected = [...ingredientList.querySelectorAll("input:checked")].map((box) => box.value.toLocaleLowerCase("id"));
@@ -48,7 +48,7 @@
       };
       input?.addEventListener("input", update);
       ingredientList.addEventListener("change", update);
-      if (preset) ingredientList.querySelectorAll("input").forEach((box) => { box.checked = box.value.toLowerCase() === preset.toLowerCase(); });
+      if (preset.length) ingredientList.querySelectorAll("input").forEach((box) => { box.checked = preset.some((name) => box.value.toLocaleLowerCase("id") === name.toLocaleLowerCase("id")); });
       if (params.has("cari")) input.value = params.get("cari");
       update();
 
