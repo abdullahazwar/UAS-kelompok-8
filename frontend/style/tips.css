@@ -1,4 +1,10 @@
 .tips-page { --tips-ink: #252b25; --tips-muted: #687168; --tips-green: #315844; --tips-line: #e7e9e2; color: var(--tips-ink); background: #fff; }
+.tips-page .nav-link { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+.tips-page .nav-link:hover { transform: translateY(-2px); }
+.tips-page .nav-link.active { box-shadow: inset 0 -3px 0 var(--clr-secondary); }
+.tips-page .nav-toggle svg { transition: transform .25s ease; }
+.tips-page .nav-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.tips-page .nav-links { transition: opacity .22s ease, transform .22s ease; }
 .tips-header-search { display: flex; align-items: center; gap: 10px; width: min(460px, 42vw); height: 42px; padding: 0 10px 0 14px; border: 1px solid rgba(0,0,0,.1); border-radius: 999px; color: var(--clr-primary); background: #fff; }
 .tips-header-search svg { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .tips-header-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--clr-text); background: transparent; font: inherit; font-size: .86rem; }
@@ -12,8 +18,13 @@
 .tips-eyebrow { display: block; color: var(--clr-primary); font-size: .73rem; font-weight: 850; letter-spacing: .13em; }
 .tips-result-count { margin: 0 0 3px; color: var(--tips-muted); font-size: .9rem; }
 .tips-article-controls { display: flex; align-items: center; gap: 8px; }
-.tips-article-controls button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--clr-text); background: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
-.tips-article-controls button:hover { color: var(--clr-primary); border-color: var(--clr-primary); }
+.tips-article-controls button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--clr-text); background: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; }
+.tips-article-controls button:hover { color: #fff; border-color: var(--clr-primary); background: var(--clr-primary); box-shadow: 0 5px 14px rgba(var(--rgb-primary), .24); transform: translateY(-2px) scale(1.05); }
+.tips-article-controls button:active { transform: scale(.92); }
+.tips-article-controls button.is-animating-left { animation: tips-arrow-left .42s ease; }
+.tips-article-controls button.is-animating-right { animation: tips-arrow-right .42s ease; }
+@keyframes tips-arrow-left { 50% { transform: translateX(-5px) scale(1.08); } }
+@keyframes tips-arrow-right { 50% { transform: translateX(5px) scale(1.08); } }
 .tips-article-grid { display: grid; grid-auto-columns: minmax(220px, 25%); grid-auto-flow: column; gap: 16px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #c7c9c3 transparent; padding: 2px 2px 14px; touch-action: pan-x pan-y; }
 .tips-article-card { min-width: 0; overflow: hidden; border: 1px solid var(--tips-line); border-radius: 16px; background: #fff; box-shadow: 0 5px 18px rgba(24, 38, 27, .045); transition: transform .18s ease, box-shadow .18s ease; }
 .tips-article-card { scroll-snap-align: start; }
@@ -48,8 +59,9 @@
 @media (min-width: 620px) { .tips-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 940px) { .tips-article-grid { grid-auto-columns: minmax(220px, 24%); } }
 @media (max-width: 700px) { .tips-header-search { width: min(48vw, 280px); } .tips-header-search input { font-size: .75rem; } }
+@media (max-width: 900px) { .tips-page .nav-links { opacity: 0; transform: translateY(-8px); } .tips-page .nav-links.open { opacity: 1; transform: translateY(0); } }
 @media (max-width: 540px) { .tips-header-search { position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; width: auto; height: 44px; box-shadow: 0 3px 16px rgba(0,0,0,.16); } .tips-page .site-header { margin-bottom: 60px; } .tips-photo-hero { height: 230px; } .tips-section-heading { align-items: start; flex-direction: column; } .tips-result-count { margin-top: -10px; } .tips-articles { padding-top: 38px; } }
-@media (prefers-reduced-motion: reduce) { .tips-article-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tips-article-card, .tips-article-controls button, .tips-page .nav-link, .tips-page .nav-toggle svg { transition: none; animation: none !important; } }
 
 
 /* Selaraskan dengan grid portal: container 1240, jarak section 40px, kartu 12px */

@@ -9,6 +9,12 @@
     const card = grid?.querySelector(".tips-article-card:not([hidden])");
     if (!card) return;
     grid.scrollBy({ left: direction * (card.getBoundingClientRect().width + 16), behavior: "smooth" });
+    const button = document.getElementById(direction < 0 ? "tipsScrollPrev" : "tipsScrollNext");
+    const animation = direction < 0 ? "is-animating-left" : "is-animating-right";
+    button?.classList.remove("is-animating-left", "is-animating-right");
+    void button?.offsetWidth;
+    button?.classList.add(animation);
+    button?.addEventListener("animationend", () => button.classList.remove(animation), { once: true });
   };
 
   const filter = () => {
