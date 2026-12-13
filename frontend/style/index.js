@@ -837,7 +837,7 @@
     const tipBox = document.getElementById("cookTipBox");
     if (step.tip) {
       tipBox.hidden = false;
-      tipBox.innerHTML = `<strong>Tips Dapur:</strong> ${escapeHtml(step.tip)}`;
+      tipBox.innerHTML = `<strong>Tip:</strong> ${escapeHtml(step.tip)}`;
     } else {
       tipBox.hidden = true;
     }
@@ -859,18 +859,17 @@
   function renderCookingCompletion(recipe) {
     const cookBar = document.getElementById("cookProgressBar");
     if (cookBar) cookBar.value = 100;
-    document.getElementById("cookStepBadge").textContent = "Masakan Selesai!";
+    document.getElementById("cookStepBadge").textContent = "Selesai!";
     document.getElementById("cookStepDurationBadge").textContent = `${recipe.steps.length} langkah tuntas`;
-    document.getElementById("cookStepHeading").textContent = `Selamat menikmati ${recipe.title}!`;
-    document.getElementById("cookStepText").textContent =
-      "Semua langkah memasak telah Anda selesaikan. Sajikan selagi hangat bersama keluarga tercinta, atau simpan resep ini untuk dimasak ulang nanti.";
+    document.getElementById("cookStepHeading").textContent = `Siap disajikan: ${recipe.title}`;
+    document.getElementById("cookStepText").textContent = "Sajikan selagi hangat. Selamat makan!";
     document.getElementById("cookToolsGrid").hidden = true;
     document.getElementById("cookTipBox").hidden = true;
 
     const prevBtn = document.getElementById("cookPrevBtn");
     const nextBtn = document.getElementById("cookNextBtn");
     if (prevBtn) prevBtn.disabled = false;
-    if (nextBtn) nextBtn.textContent = "Tutup Mode Memasak";
+    if (nextBtn) nextBtn.textContent = "Tutup";
   }
 
   function updateCookingTimerUI() {
