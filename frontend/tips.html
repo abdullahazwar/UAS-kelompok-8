@@ -18,24 +18,21 @@
           <button type="button" class="header-icon-btn header-search-toggle" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchForm" aria-label="Buka pencarian resep dan bahan">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           </button>
-          <form class="header-search header-search--compact" id="headerSearchForm" action="bahan.html" method="get" role="search">
-            <input type="search" name="cari" maxlength="80" placeholder="Cari bahan masakan..." aria-label="Cari bahan masakan" />
+          <form class="header-search header-search--compact" id="headerSearchForm" action="beranda.html" method="get" role="search">
+            <input type="search" name="cari" maxlength="80" placeholder="Cari resep, bahan, atau daerah..." aria-label="Cari resep, bahan, atau daerah" />
             <button type="submit" class="header-search__submit">Cari</button>
           </form>
         </div>
-        <a href="contact.html" class="button button--white">Masuk / Daftar</a>
       </div>
     </div></div>
     <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <ul class="nav-links" id="navLinks">
-        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown" id="portal-menu-toggle" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="beranda.html#portal-premium-head">Resep Teruji</a><a href="beranda.html#home">Resep Terbaru</a><a href="beranda.html#portal-popular-head">Resep Terpopuler</a><a href="beranda.html#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Penulis Resep</h3><a href="peserta.html">Chef Official</a></section><section><h3>Bahan Pilihan</h3><a href="bahan.html?bahan=Ayam">Ayam · Telur</a><a href="bahan.html?bahan=Tahu">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="beranda.html#home">Makanan Pembuka</a><a href="beranda.html#home">Makanan Utama</a><a href="beranda.html#home">Penutup · Camilan</a><a href="beranda.html#home">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="beranda.html#home">Goreng · Kukus</a><a href="beranda.html#home">Panggang · Rebus</a><a href="beranda.html#home">Bakar · Tumis</a></section></div></li>
+        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown" id="portal-menu-toggle" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Rekomendasi Untukmu</h3><a href="beranda.html#portal-premium-head">Resep Teruji</a><a href="beranda.html#home">Resep Terbaru</a><a href="beranda.html#portal-popular-head">Resep Terpopuler</a><a href="beranda.html#portal-today-head">Inspirasi Hari Ini</a></section><section><h3>Bahan Pilihan</h3><a href="bahan.html?bahan=Ayam">Ayam · Telur</a><a href="bahan.html?bahan=Tahu">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="beranda.html#home">Makanan Pembuka</a><a href="beranda.html#home">Makanan Utama</a><a href="beranda.html#home">Penutup · Camilan</a><a href="beranda.html#home">Minuman · MPASI</a></section><section><h3>Cara Memasak</h3><a href="beranda.html#home">Goreng · Kukus</a><a href="beranda.html#home">Panggang · Rebus</a><a href="beranda.html#home">Bakar · Tumis</a></section></div></li>
         <li><a href="bahan.html" class="nav-link">Bahan Makanan</a></li>
         <li><a href="kuliner.html" class="nav-link">Kuliner</a></li>
         <li><a href="nutrisi.html" class="nav-link">Nutrisi</a></li>
         <li><a href="tips.html" class="nav-link active" aria-current="page">Tips</a></li>
-        <li><a href="peserta.html" class="nav-link">Tim Kelompok</a></li>
-        <li><a href="contact.html" class="nav-link">Kontak</a></li>
       </ul>
     </div></nav>
   </header>
@@ -87,8 +84,6 @@
             <li><a href="kuliner.html">Kuliner</a></li>
             <li><a href="nutrisi.html">Nutrisi</a></li>
             <li><a href="tips.html">Tips Dapur</a></li>
-            <li><a href="peserta.html">Tim Kelompok 8</a></li>
-            <li><a href="contact.html">Kontak &amp; Usulan Resep</a></li>
           </ul>
         </div>
         <div>
@@ -101,12 +96,14 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Dapur Nusantara — Proyek UAS Kelompok 8</span></div>
+      <div class="footer-bottom"><span>© 2026 Dapur Nusantara</span></div>
     </div>
   </footer>
   <button type="button" id="portal-back-top" aria-label="Kembali ke atas">↑</button><aside class="portal-chat"><div id="portal-chat-greeting">Hai, ada yang bisa kami bantu? <button id="portal-chat-close" aria-label="Tutup pesan">×</button></div><button id="portal-chat-button" aria-label="Buka chat">☏</button></aside>
+  <script src="./style/resep-data.js" defer></script>
   <script src="./style/menu.js" defer></script>
   <script src="./style/index.js" defer></script>
+  <script src="./style/portal.js" defer></script>
   <script src="./style/tips.js" defer></script>
 </body>
 </html>

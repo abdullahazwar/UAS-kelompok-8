@@ -16,21 +16,18 @@
       <div class="header-top__actions">
         <div class="header-search-compact" id="headerSearch">
           <button type="button" class="header-icon-btn header-search-toggle" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchForm" aria-label="Buka pencarian resep dan bahan"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-          <form class="header-search header-search--compact" id="headerSearchForm" action="bahan.html" method="get" role="search"><input type="search" name="cari" maxlength="80" placeholder="Cari resep atau bahan masakan..." aria-label="Cari resep atau bahan masakan" /><button type="submit" class="header-search__submit">Cari</button></form>
+          <form class="header-search header-search--compact" id="headerSearchForm" action="beranda.html" method="get" role="search"><input type="search" name="cari" maxlength="80" placeholder="Cari resep, bahan, atau daerah..." aria-label="Cari resep, bahan, atau daerah" /><button type="submit" class="header-search__submit">Cari</button></form>
         </div>
-        <a href="contact.html" class="button button--white">Masuk / Daftar</a>
       </div>
     </div></div>
     <nav class="navbar" aria-label="Navigasi Utama"><div class="container navbar__inner">
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu navigasi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <ul class="nav-links" id="navLinks">
-        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown active" id="portal-menu-toggle" aria-current="page" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Jelajahi Resep</h3><a href="#portal-premium-head">Rating tertinggi</a><a href="#portal-popular-head">Pilihan Kelompok 8</a><a href="#portal-today-head">Resep di bawah 45 menit</a><a href="#portal-trending-head">Masakan daerah</a></section><section><h3>Tim Penyusun</h3><a href="peserta.html">Anggota Kelompok 8</a></section><section><h3>Bahan Pilihan</h3><a href="bahan.html?bahan=Ayam">Ayam · Telur</a><a href="bahan.html?bahan=Tahu">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="bahan.html">Makanan utama</a><a href="bahan.html">Lauk dan sayur</a><a href="bahan.html">Kudapan</a></section><section><h3>Cara Memasak</h3><a href="tips.html">Menggoreng</a><a href="tips.html">Mengukus dan merebus</a><a href="tips.html">Memanggang dan menumis</a></section></div></loton>
+        <li class="nav-recipes"><button type="button" class="nav-link nav-link--dropdown active" id="portal-menu-toggle" aria-current="page" aria-expanded="false" aria-controls="portal-mega-menu">Resep Masakan <span aria-hidden="true">⌄</span></button><div class="mega-menu" id="portal-mega-menu" hidden><section><h3>Jelajahi Resep</h3><a href="#portal-premium-head">Rating tertinggi</a><a href="#portal-popular-head">Pilihan Terpopuler</a><a href="#portal-today-head">Resep di bawah 45 menit</a><a href="#portal-trending-head">Masakan daerah</a></section><section><h3>Bahan Pilihan</h3><a href="bahan.html?bahan=Ayam">Ayam · Telur</a><a href="bahan.html?bahan=Tahu">Tahu · Tempe · Kentang</a></section><section><h3>Kategori Makanan</h3><a href="bahan.html">Makanan utama</a><a href="bahan.html">Lauk dan sayur</a><a href="bahan.html">Kudapan</a></section><section><h3>Cara Memasak</h3><a href="tips.html">Menggoreng</a><a href="tips.html">Mengukus dan merebus</a><a href="tips.html">Memanggang dan menumis</a></section></div></li>
         <li><a href="bahan.html" class="nav-link">Bahan Makanan</a></li>
         <li><a href="kuliner.html" class="nav-link">Kuliner</a></li>
         <li><a href="nutrisi.html" class="nav-link">Nutrisi</a></li>
         <li><a href="tips.html" class="nav-link">Tips</a></li>
-        <li><a href="peserta.html" class="nav-link">Tim Kelompok</a></li>
-        <li><a href="contact.html" class="nav-link">Kontak</a></li>
       </ul>
     </div></nav>
   </header>
@@ -53,7 +50,7 @@
 
       <!-- 3. Popular -->
       <section class="home-block container" aria-labelledby="portal-popular-head">
-        <div class="portal-section-head"><h2 id="portal-popular-head">Pilihan Kelompok 8</h2><a href="#home">Lihat Semua →</a></div>
+        <div class="portal-section-head"><h2 id="portal-popular-head">Pilihan Terpopuler</h2><a href="#home">Lihat Semua →</a></div>
         <div class="portal-carousel"><div class="portal-carousel__track" id="portal-favorites"></div><button type="button" data-portal-scroll="portal-favorites" aria-label="Geser resep terpopuler">›</button></div>
       </section>
 
@@ -80,18 +77,6 @@
       <section class="home-block container" aria-labelledby="portal-premium-head">
         <div class="portal-section-head"><h2 id="portal-premium-head">Rating tertinggi</h2><a href="#home">Lihat Semua →</a></div>
         <div class="portal-carousel"><div class="portal-carousel__track" id="portal-premium"></div><button type="button" data-portal-scroll="portal-premium" aria-label="Geser resep teruji">›</button></div>
-      </section>
-
-      <!-- 7. Official Account -->
-      <section class="home-block home-officials container" aria-labelledby="portal-official-head">
-        <div class="portal-section-head"><h2 id="portal-official-head">Anggota Kelompok 8</h2><a href="peserta.html">Profil anggota →</a></div>
-        <div class="team-list">
-          <a href="peserta.html" class="team-card"><img src="./assets/recipes/peserta/azwar.png" alt="" loading="lazy" /><strong>Azwar Anas</strong><span>Kelompok 8</span></a>
-          <a href="peserta.html" class="team-card"><img src="./assets/recipes/peserta/husein.png" alt="" loading="lazy" /><strong>Fadhil Husein</strong><span>Kelompok 8</span></a>
-          <a href="peserta.html" class="team-card"><img src="./assets/recipes/peserta/alfaro.png" alt="" loading="lazy" /><strong>Alexander Farouq</strong><span>Kelompok 8</span></a>
-          <a href="peserta.html" class="team-card"><img src="./assets/recipes/peserta/abid.png" alt="" loading="lazy" /><strong>Zainal Abidin</strong><span>Kelompok 8</span></a>
-          <a href="peserta.html" class="team-card"><img src="./assets/recipes/peserta/cici.png" alt="" loading="lazy" /><strong>Cici Fitri</strong><span>Kelompok 8</span></a>
-        </div>
       </section>
 
       <!-- 10. Latest Article -->
@@ -220,8 +205,6 @@
             <li><a href="kuliner.html">Kuliner</a></li>
             <li><a href="nutrisi.html">Nutrisi</a></li>
             <li><a href="tips.html">Tips Dapur</a></li>
-            <li><a href="peserta.html">Tim Kelompok 8</a></li>
-            <li><a href="contact.html">Kontak &amp; Usulan Resep</a></li>
           </ul>
         </div>
         <div>
@@ -235,11 +218,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Dapur Nusantara — Proyek UAS Kelompok 8</span>
+        <span>© 2026 Dapur Nusantara</span>
       </div>
   </footer>
 
+  <script src="./style/resep-data.js" defer></script>
   <script src="./style/menu.js" defer></script>
   <script src="./style/index.js" defer></script>
+  <script src="./style/beranda.js" defer></script>
 </body>
 </html>

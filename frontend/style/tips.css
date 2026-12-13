@@ -1,7 +1,6 @@
 .tips-page { --tips-ink: #252b25; --tips-muted: #687168; --tips-green: #315844; --tips-line: #e7e9e2; color: var(--tips-ink); background: #fff; }
 .tips-page .nav-link { transition: color .2s ease, background-color .2s ease, transform .2s ease; }
 .tips-page .nav-link:hover { transform: translateY(-2px); }
-.tips-page .nav-link.active { box-shadow: inset 0 -3px 0 var(--clr-secondary); }
 .tips-page .nav-toggle svg { transition: transform .25s ease; }
 .tips-page .nav-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
 .tips-page .nav-links { transition: opacity .22s ease, transform .22s ease; }

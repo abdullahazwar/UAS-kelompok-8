@@ -2061,6 +2061,21 @@
   margin-bottom: 0;
 }
 
+/* Hasil pencarian global di beranda */
+.search-results {
+  scroll-margin-top: 120px;
+}
+
+.search-results__count {
+  margin: -4px 0 16px;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.search-results__grid {
+  margin-top: 8px;
+}
+
 .home-banner {
   margin-bottom: 28px;
 }
@@ -2104,50 +2119,6 @@
   object-fit: cover;
 }
 
-/* Anggota kelompok */
-.team-list {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 2px 2px 10px;
-  scrollbar-width: none;
-}
-
-.team-card {
-  flex: 0 0 170px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 20px 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background-color: var(--clr-surface);
-  text-align: center;
-}
-
-.team-card img {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid var(--clr-secondary);
-}
-
-.team-card strong {
-  font-size: 0.88rem;
-  color: var(--clr-text);
-}
-
-.team-card span {
-  padding: 5px 16px;
-  border-radius: var(--radius-pill);
-  background-color: var(--clr-primary);
-  color: #FFFFFF;
-  font-size: 0.76rem;
-  font-weight: 800;
-}
-
 @media (max-width: 900px) {
   .ingredient-tiles,
   .recook-gallery {
@@ -2177,10 +2148,6 @@
   .ingredient-tile img {
     width: 56px;
     height: 56px;
-  }
-
-  .team-card {
-    flex-basis: 140px;
   }
 }
 
