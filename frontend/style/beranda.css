@@ -17,7 +17,7 @@
 }
 /* Header & navbar dasar ada di style.css (dipakai semua halaman). Di sini hanya mega menu beranda. */
 .nav-recipes { position: relative; }
-.nav-link--dropdown { border: 0; background: transparent; }
+.nav-link--dropdown { border: 0; }
 .nav-link--dropdown span { font-size: 0.8em; transition: transform 0.2s; }
 .nav-link--dropdown[aria-expanded="true"] span { transform: rotate(180deg); }
 .mega-menu {
@@ -51,61 +51,6 @@
 }
 
 .portal-home-extra { padding: 12px 0 65px; }
-.portal-promo__track {
-  display: grid;
-  grid-template-columns: 1fr 1.12fr 1fr;
-  align-items: center;
-  gap: 15px;
-  min-height: 226px;
-}
-.portal-promo-card {
-  position: relative;
-  display: flex;
-  min-height: 195px;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  background: #382c25;
-  color: #FFFFFF;
-  isolation: isolate;
-  cursor: pointer;
-  text-align: left;
-  transition: transform var(--transition-fast);
-}
-.portal-promo-card:hover { transform: translateY(-2px); }
-.portal-promo-card::before {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--promo-image) center / cover;
-  content: "";
-}
-.portal-promo-card::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.82), transparent 85%);
-  content: "";
-}
-.portal-promo-card.is-active { min-height: 220px; }
-.portal-promo-card small {
-  color: var(--color-secondary);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-}
-.portal-promo-card h2 {
-  max-width: 350px;
-  margin: 6px 0 0;
-  font-family: Georgia, serif;
-  font-size: clamp(1.3rem, 2.2vw, 2rem);
-  line-height: 1.1;
-}
-.portal-promo__dots { display: flex; justify-content: center; gap: 8px; padding: 13px; }
-.portal-dot { width: 8px; height: 8px; border: 0; border-radius: 10px; background: #CCCCCC; }
-.portal-dot.is-active { width: 25px; background: var(--color-primary); }
 
 .portal-stories,
 .portal-carousel-section { padding-top: 26px; }
@@ -403,7 +348,6 @@
 
 @media (max-width: 900px) {
   .mega-menu { grid-template-columns: repeat(3, minmax(130px, 1fr)); max-width: 760px; }
-  .portal-promo__track { grid-template-columns: 0.7fr 1fr 0.7fr; }
   .portal-ingredient-layout { grid-template-columns: 270px minmax(0, 1fr); }
   .portal-article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -415,20 +359,6 @@
     max-height: 60vh;
     overflow: auto;
     padding: 16px;
-  }
-  .portal-promo__track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .portal-promo__track::-webkit-scrollbar { display: none; }
-  .portal-promo-card,
-  .portal-promo-card.is-active {
-    width: 84%;
-    min-width: 84%;
-    min-height: 185px;
-    scroll-snap-align: center;
   }
   .portal-story-list { gap: 12px; }
   .portal-carousel__track { grid-auto-columns: 72vw; }
@@ -2076,10 +2006,6 @@
   margin-top: 8px;
 }
 
-.home-banner {
-  margin-bottom: 28px;
-}
-
 .portal-section-head h2 {
   color: var(--clr-text);
   letter-spacing: -0.02em;
@@ -2153,7 +2079,7 @@
 
 .portal-hero__copy h2 { max-width: 750px; margin: 8px 0; font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.05; color: #fff; }
 
-.portal-promo__dots, #portal-hero-dots, #portal-hero-description { display: none !important; }
+#portal-hero-dots, #portal-hero-description { display: none !important; }
 
 /* Judul hero: satu baris, ukuran sama di semua halaman, masuk menyamping */
 .portal-hero__copy h1, .portal-hero__copy h2 { max-width: 100%; margin: 8px 0; font-size: clamp(1.5rem, 4vw, 3rem); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: hero-title-in .6s ease both; }

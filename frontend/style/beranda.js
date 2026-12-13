@@ -25,14 +25,6 @@
       { title: "Nasi dingin cocok untuk nasi goreng", category: "Tips Praktis", text: "Nasi yang sudah dingin lebih mudah diurai di wajan. Pisahkan gumpalannya sebelum mulai menumis.", image: "nasi-goreng.png" },
     ];
     const card = (recipe) => `<article class="portal-recipe-card"><div class="portal-recipe-card__media" data-open-recipe="${escapeHtml(recipe.id)}"><img src="${escapeHtml(recipe.image)}" alt="${escapeHtml(recipe.title)}" loading="lazy"></div><div class="portal-recipe-card__body"><h3 data-open-recipe="${escapeHtml(recipe.id)}">${escapeHtml(recipe.title)}</h3><div class="portal-recipe-card__meta"><span>★ ${escapeHtml(Number(recipe.rating).toFixed(1))}</span><span>◷ ${escapeHtml(recipe.cookTime)} mnt</span></div></div></article>`;
-    const promoData = [
-      { title: "Hangatkan hari dengan rasa rumah", image: "rendang.png", tag: "CERITA DARI SUMATERA", id: "rendang-minang" },
-      { title: "Ada cerita di setiap suapan", image: "klepon.png", tag: "MANISNYA TRADISI", id: "klepon-pandan-gula-merah" },
-      { title: "Masak seru, mulai dari yang ada", image: "mie-aceh.png", tag: "MENU FAVORIT", id: "mie-goreng-aceh" },
-    ];
-    const promoTrack = document.getElementById("portal-promo-track");
-    promoTrack.innerHTML = promoData.map((item, i) => `<article class="portal-promo-card${i === 1 ? " is-active" : ""}" data-promo-card="${i}" data-open-recipe="${escapeHtml(item.id)}" style="--promo-image:url('${escapeHtml(asset(item.image))}')"><small>${escapeHtml(item.tag)}</small><h2>${escapeHtml(item.title)}</h2></article>`).join("");
-    document.getElementById("portal-promo-dots").innerHTML = promoData.map((_, i) => `<button type="button" class="portal-dot${i === 1 ? " is-active" : ""}" data-portal-promo="${i}" aria-label="Promo ${i + 1}"></button>`).join("");
     document.getElementById("portal-story-list").innerHTML = stories.map((story) => `<button type="button" class="portal-story" data-open-recipe="${escapeHtml(story.id)}" aria-label="Lihat resep ${escapeHtml(story.label)}"><span><img src="${escapeHtml(asset(story.img))}" alt="" loading="lazy"></span><small>${escapeHtml(story.label)}</small></button>`).join("");
     document.getElementById("portal-favorites").innerHTML = recipes.slice(0, 6).map(card).join("");
     document.getElementById("portal-today").innerHTML = recipes.filter((recipe) => recipe.cookTime <= 45).sort((a, b) => a.cookTime - b.cookTime).slice(0, 6).map(card).join("");
@@ -54,18 +46,6 @@
       results.innerHTML = matches.map(card).join("");
       empty.hidden = selected.length > 0;
     };
-    const setActivePromo = (i) => {
-      promoTrack.children[i]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      document.querySelectorAll("[data-promo-card]").forEach((el, index) => el.classList.toggle("is-active", i === index));
-      document.querySelectorAll("[data-portal-promo]").forEach((dot, index) => dot.classList.toggle("is-active", i === index));
-    };
-    let promoIndex = 1;
-    setInterval(() => {
-      const r = promoTrack.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) return;
-      promoIndex = (promoIndex + 1) % promoTrack.children.length;
-      setActivePromo(promoIndex);
-    }, 4000);
     document.addEventListener("click", (event) => {
       const carousel = event.target.closest("[data-portal-scroll]");
       if (carousel) {
@@ -77,8 +57,6 @@
         }
         return;
       }
-      const promoDot = event.target.closest("[data-portal-promo]");
-      if (promoDot) { setActivePromo(Number(promoDot.dataset.portalPromo)); return; }
     });
 
     /* Hasil pencarian global (?cari=...) selalu dirender di halaman ini,

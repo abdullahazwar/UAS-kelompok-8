@@ -83,3 +83,23 @@
 .tips-article-card h3 { margin: 0; color: #fff; font-size: 1.05rem; line-height: 1.35; }
 .tips-article-card img[src$='.svg'] { background: #f0f1eb; }
 @media (max-width: 619px) { .tips-article-card { display: block; } .tips-article-card > img { height: auto; aspect-ratio: 16 / 9; } .tips-article-card__body { padding: 40px 12px 12px; } .tips-article-card h3 { margin: 0; color: #fff; font-size: .95rem; } }
+
+/* Kartu bisa diklik untuk membuka penjelasan */
+.tips-article-card { cursor: pointer; }
+.tips-article-card:focus-visible { outline: 3px solid var(--clr-primary); outline-offset: 2px; }
+.tips-article-card__body::after { content: "Klik untuk penjelasan ›"; margin-top: 6px; color: rgba(255, 255, 255, .85); font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
+
+/* Modal penjelasan tips */
+.tips-modal-backdrop { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .55); }
+.tips-modal-backdrop[hidden] { display: none; }
+.tips-modal { position: relative; width: min(640px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); }
+.tips-modal__close { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.tips-modal__close:hover { background: var(--clr-primary); }
+.tips-modal > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #f0f1eb; }
+.tips-modal > img[src$=".svg"] { padding: 22px; object-fit: contain; }
+.tips-modal__body { padding: 20px 24px 26px; }
+.tips-modal__body h2 { margin: 0 0 10px; font: 750 1.5rem/1.25 var(--font-display, Georgia, serif); }
+.tips-modal__body p { margin: 0 0 14px; color: var(--tips-muted); line-height: 1.6; }
+.tips-modal__body ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; line-height: 1.6; }
+.tips-modal__body ol li::marker { color: var(--clr-primary); font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .tips-article-card { transition: none; } }
